@@ -9,16 +9,18 @@ import { IMAGENES } from '../data/placeholders';
 interface Props {
   titulo: string;
   descripcion: string;
+  /** Título para buscadores sin el sufijo « | SALAC» (por defecto, `titulo`). */
+  tituloSeo?: string;
   /** Imagen para redes sociales (Open Graph). */
   imagen?: ImageMetadata;
   tipo?: 'website' | 'article';
 }
 
-const { titulo, descripcion, imagen = IMAGENES.tubos.src, tipo = 'website' } = Astro.props;
+const { titulo, descripcion, tituloSeo = titulo, imagen = IMAGENES.laboratorio.src, tipo = 'website' } = Astro.props;
 
 // Hasta el lanzamiento oficial, ninguna página se indexa (vistas previas incluidas).
 const indexable = import.meta.env.PUBLIC_LANZADO === 'true';
-const tituloCompleto = Astro.url.pathname === '/' ? `${SITIO.siglas} · ${SITIO.nombre}` : `${titulo} | ${SITIO.siglas}`;
+const tituloCompleto = Astro.url.pathname === '/' ? `${SITIO.siglas} | ${SITIO.nombre}` : `${tituloSeo} | ${SITIO.siglas}`;
 const canonica = new URL(Astro.url.pathname, Astro.site);
 const og = await getImage({ src: imagen, width: 1200, height: 630, format: 'jpg' });
 const urlOg = new URL(og.src, Astro.site);
@@ -29,6 +31,7 @@ const organizacion = {
   name: SITIO.nombre,
   alternateName: SITIO.siglas,
   url: SITIO.url,
+  description: SITIO.descripcionCorta,
   areaServed: 'Aragón, España',
 };
 ---

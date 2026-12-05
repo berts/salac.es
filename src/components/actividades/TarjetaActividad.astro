@@ -1,0 +1,124 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icono from '../ui/Icono.astro';
+import { LINEAS } from '../../data/lineas';
+import { MODALIDADES, TIPOS_ACTIVIDAD } from '../../data/actividades';
+import { formatearRango } from '../../lib/fechas';
+
+interface Props {
+  actividad: CollectionEntry<'actividades'>;
+  nivel?: 'h2' | 'h3';
+}
+
+const { actividad, nivel: Titulo = 'h3' } = Astro.props;
+const { title, description, tipo, linea, inicio, fin, modalidad, lugar } = actividad.data;
+const color = linea ? LINEAS[linea].color : 'var(--color-linea-fuerte)';
+const fmtMes = new Intl.DateTimeFormat('es-ES', { month: 'short', timeZone: 'UTC' });
+---
+
+<article class="actividad" style={`--color: ${color}`}>
+  <time class="actividad__fecha" datetime={inicio.toISOString().slice(0, 10)}>
+    <span class="actividad__dia">{inicio.getUTCDate()}</span>
+    <span>{fmtMes.format(inicio)}</span>
+  </time>
+  <div class="actividad__cuerpo">
+    <p class="actividad__tipo">
+      {TIPOS_ACTIVIDAD[tipo]}{linea && <span> · {LINEAS[linea].nombre}</span>}
+    </p>
+    <Titulo class="actividad__titulo"><a href={`/actividades/${actividad.id}/`}>{title}</a></Titulo>
+    <p class="actividad__desc">{description}</p>
+    <p class="actividad__datos">
+      <span><Icono nombre="calendario" tamano={16} /> {formatearRango(inicio, fin)}</span>
+      <span><Icono nombre="ubicacion" tamano={16} /> {MODALIDADES[modalidad]} · {lugar}</span>
+    </p>
+  </div>
+</article>
+
+<style>
+  .actividad {
+    position: relative;
+    display: grid;
+    grid-template-columns: 4.25rem 1fr;
+    gap: var(--esp-4);
+    padding: var(--esp-4);
+    background: var(--color-superficie);
+    border-radius: var(--radio-md);
+    box-shadow: inset 0 0 0 1px var(--color-linea);
+    transition: box-shadow var(--duracion-rapida) ease;
+  }
+
+  .actividad:has(a:hover) {
+    box-shadow: inset 0 0 0 1px var(--color-linea-fuerte), var(--sombra-elevada);
+  }
+
+  .actividad:has(a:focus-visible) {
+    outline: 3px solid var(--color-acento);
+    outline-offset: 3px;
+  }
+
+  .actividad__fecha {
+    display: grid;
+    place-content: center;
+    align-self: start;
+    padding: var(--esp-2) 0;
+    text-align: center;
+    line-height: 1.1;
+    font-size: var(--texto-sm);
+    border-radius: var(--radio-sm);
+    background: var(--color-tinta);
+    color: #fff;
+    box-shadow: inset 0 5px 0 var(--color);
+    padding-top: calc(var(--esp-2) + 5px);
+  }
+
+  .actividad__dia {
+    font-family: var(--fuente-titulo);
+    font-size: 1.75rem;
+  }
+
+  .actividad__tipo {
+    font-size: var(--texto-sm);
+    font-weight: 700;
+    color: var(--color-acento);
+  }
+
+  .actividad__titulo {
+    font-size: var(--texto-lg);
+    margin: var(--esp-1) 0 var(--esp-2);
+  }
+
+  .actividad__titulo a {
+    color: var(--color-tinta);
+    text-decoration: none;
+  }
+
+  .actividad__titulo a:focus-visible {
+    outline: none;
+  }
+
+  .actividad__titulo a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .actividad__desc {
+    color: var(--color-tinta-suave);
+    font-size: var(--texto-sm);
+  }
+
+  .actividad__datos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--esp-1) var(--esp-4);
+    margin-top: var(--esp-3);
+    font-size: var(--texto-sm);
+    color: var(--color-tinta-suave);
+  }
+
+  .actividad__datos span {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--esp-1);
+  }
+</style>

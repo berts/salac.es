@@ -6,7 +6,7 @@ tubo: oro
 muestra: Sangre venosa (suero)
 ayunas: segun-centro
 revision:
-  autor: Pendiente de revisión por la SALAC
+  autor: Pendiente de revisión por SALAC
   fecha: 2026-12-05
   fuentes:
     - titulo: MedlinePlus en español (Biblioteca Nacional de Medicina de EE. UU.)

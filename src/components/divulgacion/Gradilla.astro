@@ -43,12 +43,12 @@ const claves = Object.keys(TUBOS) as ClaveTubo[];
       const tubo = TUBOS[clave];
       return (
         <section class="panel" id={`panel-${clave}`} style={`--tapon: ${tubo.color}`} data-oculto={i === 0 ? undefined : ''}>
-          <h2 class="panel__titulo">{tubo.nombre}</h2>
+          <h3 class="panel__titulo">{tubo.nombre}</h3>
           <p class="panel__aditivo">{tubo.aditivo}</p>
           <p>{tubo.uso}</p>
           <p class="panel__detalle">{tubo.detalle}</p>
           {tubo.ficha && (
-            <a class="panel__enlace" href={`/divulgacion/${tubo.ficha}/`}>
+            <a class="panel__enlace" href={`/recursos/pacientes/${tubo.ficha}/`}>
               Leer la ficha completa
               <Icono nombre="flecha" tamano={18} />
             </a>

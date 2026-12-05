@@ -1,11 +1,12 @@
 ---
 import { getCollection } from 'astro:content';
-import Base from '../../layouts/Base.astro';
-import EncabezadoPagina from '../../components/ui/EncabezadoPagina.astro';
-import TarjetaFicha from '../../components/divulgacion/TarjetaFicha.astro';
-import AvisoSanitario from '../../components/ui/AvisoSanitario.astro';
-import Icono from '../../components/ui/Icono.astro';
-import { AREAS, type ClaveArea } from '../../data/areas';
+import Base from '../../../layouts/Base.astro';
+import EncabezadoPagina from '../../../components/ui/EncabezadoPagina.astro';
+import TarjetaFicha from '../../../components/divulgacion/TarjetaFicha.astro';
+import AvisoSanitario from '../../../components/ui/AvisoSanitario.astro';
+import Icono from '../../../components/ui/Icono.astro';
+import Gradilla from '../../../components/divulgacion/Gradilla.astro';
+import { AREAS, type ClaveArea } from '../../../data/areas';
 
 const fichas = (await getCollection('divulgacion')).toSorted((a, b) => a.data.title.localeCompare(b.data.title, 'es'));
 const grupos = (Object.keys(AREAS) as ClaveArea[])
@@ -14,14 +15,14 @@ const grupos = (Object.keys(AREAS) as ClaveArea[])
 ---
 
 <Base
-  titulo="Pruebas de laboratorio explicadas"
-  descripcion="Fichas divulgativas sobre las pruebas de laboratorio más frecuentes: qué miden, para qué se piden y cómo prepararse."
+  titulo="Información para pacientes"
+  descripcion="Qué miden las pruebas de laboratorio más frecuentes, cómo prepararse para un análisis y qué hace el laboratorio clínico."
 >
   <EncabezadoPagina
-    titulo="Pruebas de laboratorio explicadas"
+    titulo="Información para pacientes"
     entradilla="Qué mide cada prueba, para qué se pide y cómo prepararte. Cada ficha indica quién la ha revisado y cuándo."
     icono="libro"
-    migas={[{ href: '/divulgacion/', texto: 'Divulgación' }]}
+    migas={[{ href: '/recursos/', texto: 'Recursos' }, { href: '/recursos/pacientes/', texto: 'Información para pacientes' }]}
   >
     <nav aria-label="Áreas" class="areas">
       <ul>
@@ -39,6 +40,21 @@ const grupos = (Object.keys(AREAS) as ClaveArea[])
       </ul>
     </nav>
   </EncabezadoPagina>
+
+  <section class="contenedor tubos" aria-labelledby="tubos-titulo">
+    <div class="tubos__texto">
+      <h2 id="tubos-titulo">¿Por qué te sacan sangre en tubos de colores?</h2>
+      <p>
+        Cada color de tapón lleva un aditivo distinto y sirve para un tipo de análisis. Los tubos se llenan siempre en el
+        mismo orden para que el aditivo de uno no contamine el siguiente. Selecciona un tubo para ver para qué se usa.
+      </p>
+      <p class="tubos__guias">
+        <a href="/recursos/pacientes/antes-del-analisis/">Cómo prepararte para un análisis</a>
+        <a href="/recursos/pacientes/el-laboratorio/">Qué hace el laboratorio clínico</a>
+      </p>
+    </div>
+    <Gradilla />
+  </section>
 
   <div class="contenedor">
     <AvisoSanitario />
@@ -97,6 +113,36 @@ const grupos = (Object.keys(AREAS) as ClaveArea[])
 
   .grupo {
     margin-top: var(--esp-12);
+  }
+
+  .tubos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 1rem + 4vw, 5rem);
+    align-items: center;
+    margin-bottom: var(--esp-seccion);
+  }
+
+  .tubos h2 {
+    font-size: var(--texto-2xl);
+  }
+
+  .tubos__texto p {
+    margin-top: var(--esp-4);
+    color: var(--color-tinta-suave);
+    max-width: 48ch;
+  }
+
+  .tubos__guias {
+    display: grid;
+    gap: var(--esp-2);
+    font-weight: 700;
+  }
+
+  @media (max-width: 58rem) {
+    .tubos {
+      grid-template-columns: 1fr;
+    }
   }
 
   .grupo__cabecera {

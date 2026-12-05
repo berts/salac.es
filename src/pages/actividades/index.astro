@@ -1,0 +1,101 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import EncabezadoPagina from '../../components/ui/EncabezadoPagina.astro';
+import TarjetaActividad from '../../components/actividades/TarjetaActividad.astro';
+import { formatearFecha, separarEventos } from '../../lib/fechas';
+
+const actividades = (await getCollection('actividades')).map((a) => ({ ...a, evento: { inicio: a.data.inicio, fin: a.data.fin } }));
+const { proximos, pasados } = separarEventos(actividades, new Date());
+---
+
+<Base
+  titulo="Actividades"
+  tituloSeo="Actividades y formación"
+  descripcion="Agenda de jornadas, sesiones, cursos y actividades de laboratorio clínico en Aragón."
+>
+  <EncabezadoPagina
+    titulo="Actividades"
+    entradilla="Jornadas, sesiones, cursos y actividades para residentes organizadas por SALAC o con su participación."
+    icono="calendario"
+    migas={[{ href: '/actividades/', texto: 'Actividades' }]}
+  />
+
+  <div class="contenedor">
+    <section aria-labelledby="proximas-titulo">
+      <h2 id="proximas-titulo">Próximas actividades</h2>
+      {
+        proximos.length === 0 ? (
+          <p class="vacio">No hay actividades convocadas en este momento. Las nuevas convocatorias se publicarán aquí.</p>
+        ) : (
+          <div class="lista">{proximos.map((a) => <TarjetaActividad actividad={a} />)}</div>
+        )
+      }
+    </section>
+
+    {
+      pasados.length > 0 && (
+        <section class="archivo" aria-labelledby="archivo-titulo">
+          <h2 id="archivo-titulo">Actividades realizadas</h2>
+          <ul>
+            {pasados.map((a) => (
+              <li>
+                <time datetime={a.data.inicio.toISOString().slice(0, 10)}>{formatearFecha(a.data.inicio)}</time>
+                <a href={`/actividades/${a.id}/`}>{a.data.title}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </div>
+</Base>
+
+<style>
+  h2 {
+    font-size: var(--texto-xl);
+    padding-bottom: var(--esp-3);
+    margin-bottom: var(--esp-6);
+    border-bottom: 1px solid var(--color-linea);
+  }
+
+  .lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+    gap: var(--esp-4);
+  }
+
+  .vacio {
+    color: var(--color-tinta-suave);
+  }
+
+  .archivo {
+    margin-top: var(--esp-seccion);
+  }
+
+  .archivo ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--esp-3);
+  }
+
+  .archivo li {
+    display: grid;
+    grid-template-columns: 12rem 1fr;
+    gap: var(--esp-4);
+  }
+
+  .archivo time {
+    color: var(--color-tinta-suave);
+    font-size: var(--texto-sm);
+  }
+
+  @media (max-width: 36rem) {
+    .archivo li {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+</style>

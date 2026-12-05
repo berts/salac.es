@@ -29,6 +29,7 @@ export const ICONOS = {
   flecha: '<path d="M4 12h15M13 6l6 6-6 6"/>',
   menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
   cerrar: '<path d="M6 6l12 12M18 6 6 18"/>',
+  institucion: '<path d="M3 21h18M4 10h16M12 3l8 5H4z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/>',
   enlace: '<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/>',
 } as const;
 

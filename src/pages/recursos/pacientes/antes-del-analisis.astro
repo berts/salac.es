@@ -1,9 +1,9 @@
 ---
-import Base from '../layouts/Base.astro';
-import EncabezadoPagina from '../components/ui/EncabezadoPagina.astro';
-import AvisoSanitario from '../components/ui/AvisoSanitario.astro';
-import Icono from '../components/ui/Icono.astro';
-import type { NombreIcono } from '../components/ui/iconos';
+import Base from '../../../layouts/Base.astro';
+import EncabezadoPagina from '../../../components/ui/EncabezadoPagina.astro';
+import AvisoSanitario from '../../../components/ui/AvisoSanitario.astro';
+import Icono from '../../../components/ui/Icono.astro';
+import type { NombreIcono } from '../../../components/ui/iconos';
 
 // Secuencia real: del día anterior a después de la extracción.
 const pasos: { icono: NombreIcono; cuando: string; titulo: string; puntos: string[] }[] = [
@@ -46,7 +46,7 @@ const pasos: { icono: NombreIcono; cuando: string; titulo: string; puntos: strin
     titulo="Cómo prepararte para un análisis"
     entradilla="Una buena preparación evita repeticiones y resultados engañosos. Estos son los pasos, en el orden en que te los encontrarás."
     icono="reloj"
-    migas={[{ href: '/antes-del-analisis/', texto: 'Antes del análisis' }]}
+    migas={[{ href: '/recursos/', texto: 'Recursos' }, { href: '/recursos/pacientes/', texto: 'Información para pacientes' }]}
   />
 
   <div class="contenedor">

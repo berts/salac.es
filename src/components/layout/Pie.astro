@@ -10,7 +10,8 @@ const anio = new Date().getFullYear();
   <div class="contenedor pie__rejilla">
     <div class="pie__identidad">
       <Logo />
-      <p>{SITIO.lema}. La información de esta web es divulgativa y no sustituye la consulta con tu médico.</p>
+      <p>{SITIO.descripcionCorta}</p>
+      <p class="pie__dominio">www.salac.es</p>
     </div>
 
     <nav aria-label="Secciones">
@@ -24,7 +25,7 @@ const anio = new Date().getFullYear();
       <h2 class="pie__titulo">Contacto</h2>
       <ul>
         <li class="pie__dato"><Icono nombre="sobre" tamano={18} /><a href={`mailto:${SITIO.email}`}>{SITIO.email}</a></li>
-        <li class="pie__dato"><Icono nombre="ubicacion" tamano={18} /><span>{SITIO.domicilio}</span></li>
+        <li><a href="/contacto/">Página de contacto</a></li>
       </ul>
     </div>
 
@@ -65,6 +66,10 @@ const anio = new Date().getFullYear();
     display: grid;
     grid-template-columns: 1.6fr repeat(3, 1fr);
     gap: var(--esp-8);
+  }
+
+  .pie__dominio {
+    color: #a9bfbe;
   }
 
   .pie__identidad p {

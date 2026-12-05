@@ -6,7 +6,7 @@ tubo: azul-claro
 muestra: Sangre venosa (plasma citratado)
 ayunas: no
 revision:
-  autor: Pendiente de revisión por la SALAC
+  autor: Pendiente de revisión por SALAC
   fecha: 2026-12-05
   fuentes:
     - titulo: MedlinePlus en español (Biblioteca Nacional de Medicina de EE. UU.)

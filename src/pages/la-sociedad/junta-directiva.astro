@@ -1,0 +1,80 @@
+---
+import Base from '../../layouts/Base.astro';
+import EncabezadoPagina from '../../components/ui/EncabezadoPagina.astro';
+import { JUNTA } from '../../data/site';
+
+const completa = JUNTA.every((m) => m.nombre);
+---
+
+<Base titulo="Junta Directiva" descripcion="Composición de la Junta Directiva de SALAC.">
+  <EncabezadoPagina
+    titulo="Junta Directiva"
+    entradilla="Órgano de gobierno y representación de la Sociedad."
+    icono="personas"
+    migas={[
+      { href: '/la-sociedad/', texto: 'Quiénes somos' },
+      { href: '/la-sociedad/junta-directiva/', texto: 'Junta Directiva' },
+    ]}
+  />
+
+  <div class="contenedor">
+    {!completa && <p class="aviso">La composición se publicará cuando esté formalmente elegida y se autorice la publicación de los perfiles.</p>}
+    <ul class="junta">
+      {
+        JUNTA.map(({ cargo, nombre, centro, perfil }) => (
+          <li class="miembro">
+            <p class="miembro__cargo">{cargo}</p>
+            <h2 class="miembro__nombre">{nombre ?? 'Por confirmar'}</h2>
+            {centro && <p class="miembro__centro">{centro}</p>}
+            {perfil && <p class="miembro__perfil">{perfil}</p>}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .aviso {
+    margin-bottom: var(--esp-8);
+    color: var(--color-aviso);
+    font-size: var(--texto-sm);
+  }
+
+  .junta {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: var(--esp-4);
+  }
+
+  .miembro {
+    padding: var(--esp-6);
+    background: var(--color-superficie);
+    border-top: 3px solid var(--color-tinta);
+  }
+
+  .miembro__cargo {
+    font-size: var(--texto-sm);
+    font-weight: 700;
+    color: var(--color-acento);
+  }
+
+  .miembro__nombre {
+    font-size: var(--texto-lg);
+    margin-top: var(--esp-1);
+  }
+
+  .miembro__centro {
+    margin-top: var(--esp-1);
+    color: var(--color-tinta-suave);
+    font-size: var(--texto-sm);
+  }
+
+  .miembro__perfil {
+    margin-top: var(--esp-3);
+    font-size: var(--texto-sm);
+  }
+</style>

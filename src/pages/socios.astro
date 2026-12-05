@@ -1,0 +1,153 @@
+---
+import Base from '../layouts/Base.astro';
+import EncabezadoPagina from '../components/ui/EncabezadoPagina.astro';
+import Icono from '../components/ui/Icono.astro';
+import { SITIO } from '../data/site';
+
+const ventajas = [
+  'Participación en actividades y órganos de la sociedad conforme a los estatutos.',
+  'Información preferente sobre jornadas, cursos, proyectos y convocatorias.',
+  'Posibilidad de integrarse en grupos de trabajo y proyectos colaborativos.',
+  'Participación en la definición de las prioridades científicas y profesionales de SALAC.',
+];
+
+const datosSolicitud = [
+  'Nombre y apellidos',
+  'Correo electrónico (teléfono opcional)',
+  'Titulación, especialidad y categoría profesional',
+  'Centro de trabajo, localidad y provincia',
+  'Si eres residente: año de residencia y especialidad',
+];
+
+const asunto = encodeURIComponent('Solicitud de incorporación a SALAC');
+---
+
+<Base titulo="Hazte socio" descripcion="Información y solicitud de incorporación a SALAC.">
+  <EncabezadoPagina
+    titulo="Hazte socio"
+    entradilla="Formar parte de SALAC permite participar en una red profesional cercana, contribuir a sus actividades y colaborar en el desarrollo del laboratorio clínico en Aragón."
+    icono="personas"
+    migas={[{ href: '/socios/', texto: 'Hazte socio' }]}
+  />
+
+  <div class="contenedor socios">
+    <section aria-labelledby="ventajas-titulo">
+      <h2 id="ventajas-titulo">Qué supone ser socio</h2>
+      <ul class="ventajas">
+        {ventajas.map((v) => <li><Icono nombre="check" tamano={20} /><span>{v}</span></li>)}
+      </ul>
+      <p class="nota">
+        La admisión, los derechos y las obligaciones se regirán por los estatutos y por los acuerdos válidamente adoptados por
+        la sociedad.
+      </p>
+      <!-- PENDIENTE: categorías de socios, requisitos, derechos, voto, elegibilidad y cuotas según estatutos -->
+      <p class="nota nota--pendiente">Las categorías de socios, requisitos y cuotas se publicarán cuando estén aprobados.</p>
+    </section>
+
+    <aside class="solicitud" aria-labelledby="solicitud-titulo">
+      <h2 id="solicitud-titulo">Solicitar la incorporación</h2>
+      <p>Escríbenos indicando:</p>
+      <ul>
+        {datosSolicitud.map((d) => <li>{d}</li>)}
+      </ul>
+      <a class="boton" href={`mailto:${SITIO.email}?subject=${asunto}`}>
+        <Icono nombre="sobre" tamano={20} /> Enviar solicitud por correo
+      </a>
+      <p class="solicitud__privacidad">
+        No envíes documentos de identidad ni datos de salud. Trataremos tus datos solo para gestionar la solicitud, según la
+        <a href="/privacidad/">política de privacidad</a>.
+      </p>
+    </aside>
+  </div>
+</Base>
+
+<style>
+  .socios {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: clamp(2rem, 1rem + 4vw, 5rem);
+    align-items: start;
+  }
+
+  h2 {
+    font-size: var(--texto-xl);
+    margin-bottom: var(--esp-6);
+  }
+
+  .ventajas {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--esp-4);
+  }
+
+  .ventajas li {
+    display: flex;
+    gap: var(--esp-3);
+    align-items: flex-start;
+  }
+
+  .ventajas :global(.icono) {
+    color: var(--color-acento);
+    margin-top: 0.15em;
+  }
+
+  .nota {
+    margin-top: var(--esp-8);
+    color: var(--color-tinta-suave);
+    font-size: var(--texto-sm);
+    max-width: 60ch;
+  }
+
+  .nota--pendiente {
+    margin-top: var(--esp-3);
+    color: var(--color-aviso);
+  }
+
+  .solicitud {
+    display: grid;
+    gap: var(--esp-4);
+    justify-items: start;
+    padding: var(--esp-8);
+    background: var(--color-tinta);
+    color: #dce8e7;
+    border-radius: var(--radio-md);
+  }
+
+  .solicitud h2 {
+    color: #fff;
+    margin: 0;
+  }
+
+  .solicitud ul {
+    margin: 0;
+    padding-left: 1.2em;
+    display: grid;
+    gap: var(--esp-1);
+  }
+
+  .solicitud .boton {
+    background: #fff;
+    color: var(--color-tinta);
+  }
+
+  .solicitud .boton:hover {
+    background: var(--color-acento-fondo);
+  }
+
+  .solicitud__privacidad {
+    font-size: var(--texto-sm);
+    color: #b7cbca;
+  }
+
+  .solicitud__privacidad a {
+    color: #fff;
+  }
+
+  @media (max-width: 58rem) {
+    .socios {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

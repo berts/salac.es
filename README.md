@@ -1,6 +1,6 @@
 # salac.es
 
-Web divulgativa de la **Sociedad Aragonesa de Laboratorio Clínico (SALAC)**.
+Web institucional de la **Sociedad Aragonesa de Laboratorio Clínico (SALAC)**, según el documento «Contenidos propuestos para la web de SALAC».
 Sitio 100 % estático hecho con [Astro 7](https://astro.build), alojado en Cloudflare Pages.
 
 ## Desarrollo
@@ -18,9 +18,10 @@ npm run check:placeholders   # lista lo que queda provisional
 
 | Ruta | Qué contiene |
 |------|--------------|
-| `src/content/divulgacion/` | Fichas de pruebas (Markdown). La revisión (autor, fecha, fuentes) es obligatoria |
-| `src/content/actualidad/` | Noticias, jornadas, cursos y congresos |
-| `src/data/site.ts` | Datos institucionales, navegación y Junta Directiva |
+| `src/content/actividades/` | Agenda y archivo de actividades (campos de la «ficha de cada actividad») |
+| `src/content/divulgacion/` | Fichas para pacientes (Recursos). La revisión (autor, fecha, fuentes) es obligatoria |
+| `src/data/site.ts` | Datos y textos institucionales, navegación y Junta Directiva |
+| `src/data/lineas.ts` | Líneas de actuación y su color |
 | `src/data/tubos.ts` | Tubos de extracción en orden CLSI (portada y fichas) |
 | `src/data/areas.ts` | Áreas del laboratorio |
 | `src/data/placeholders.ts` | Manifiesto de imágenes provisionales (Unsplash) |

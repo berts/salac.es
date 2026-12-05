@@ -1,12 +1,12 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
-import Base from '../../layouts/Base.astro';
-import EncabezadoPagina from '../../components/ui/EncabezadoPagina.astro';
-import AvisoSanitario from '../../components/ui/AvisoSanitario.astro';
-import Icono from '../../components/ui/Icono.astro';
-import { AREAS } from '../../data/areas';
-import { TUBOS } from '../../data/tubos';
-import { formatearFecha } from '../../lib/fechas';
+import Base from '../../../layouts/Base.astro';
+import EncabezadoPagina from '../../../components/ui/EncabezadoPagina.astro';
+import AvisoSanitario from '../../../components/ui/AvisoSanitario.astro';
+import Icono from '../../../components/ui/Icono.astro';
+import { AREAS } from '../../../data/areas';
+import { TUBOS } from '../../../data/tubos';
+import { formatearFecha } from '../../../lib/fechas';
 
 export async function getStaticPaths() {
   const fichas = await getCollection('divulgacion');
@@ -29,17 +29,14 @@ const mostrarProvisional = placeholder && import.meta.env.PUBLIC_LANZADO !== 'tr
     titulo={title}
     entradilla={description}
     icono={AREAS[area].icono}
-    migas={[
-      { href: '/divulgacion/', texto: 'Divulgación' },
-      { href: `/divulgacion/#${area}`, texto: AREAS[area].nombre },
-    ]}
+    migas={[{ href: '/recursos/', texto: 'Recursos' }, { href: '/recursos/pacientes/', texto: 'Información para pacientes' }]}
   />
 
   <div class="contenedor ficha">
     <article class="prosa">
       {mostrarProvisional && (
         <p class="provisional">
-          <Icono nombre="alerta" tamano={18} /> Texto de ejemplo pendiente de revisión por la SALAC.
+          <Icono nombre="alerta" tamano={18} /> Texto de ejemplo pendiente de revisión por SALAC.
         </p>
       )}
       <Content />

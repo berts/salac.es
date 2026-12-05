@@ -1,0 +1,88 @@
+---
+import Base from '../../layouts/Base.astro';
+import EncabezadoPagina from '../../components/ui/EncabezadoPagina.astro';
+import Icono from '../../components/ui/Icono.astro';
+import type { NombreIcono } from '../../components/ui/iconos';
+
+// Solo se listan los recursos que existen: el documento pide no crear secciones
+// vacías (Documentos SALAC, Biblioteca, Formación especializada, Convocatorias…
+// se añadirán aquí cuando tengan contenido).
+const recursos: { href: string; titulo: string; texto: string; icono: NombreIcono }[] = [
+  {
+    href: '/recursos/pacientes/',
+    titulo: 'Información para pacientes',
+    texto: 'Fichas sobre las pruebas de laboratorio más frecuentes, cómo prepararse para un análisis y qué hace el laboratorio clínico.',
+    icono: 'libro',
+  },
+];
+---
+
+<Base titulo="Recursos" descripcion="Documentos, materiales y contenidos útiles sobre el laboratorio clínico.">
+  <EncabezadoPagina
+    titulo="Recursos"
+    entradilla="Materiales y contenidos útiles sobre el laboratorio clínico."
+    icono="documento"
+    migas={[{ href: '/recursos/', texto: 'Recursos' }]}
+  />
+
+  <div class="contenedor">
+    <ul class="recursos">
+      {
+        recursos.map(({ href, titulo, texto, icono }) => (
+          <li>
+            <a href={href}>
+              <span class="recursos__icono"><Icono nombre={icono} tamano={28} /></span>
+              <span>
+                <strong>{titulo}</strong>
+                <span class="recursos__texto">{texto}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .recursos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
+    gap: var(--esp-4);
+  }
+
+  .recursos a {
+    display: flex;
+    gap: var(--esp-4);
+    padding: var(--esp-6);
+    background: var(--color-superficie);
+    border-radius: var(--radio-md);
+    box-shadow: inset 0 0 0 1px var(--color-linea);
+    color: var(--color-tinta);
+    text-decoration: none;
+  }
+
+  .recursos a:hover {
+    box-shadow: inset 0 0 0 2px var(--color-acento);
+  }
+
+  .recursos__icono {
+    color: var(--color-acento);
+  }
+
+  .recursos strong {
+    display: block;
+    font-family: var(--fuente-titulo);
+    font-weight: 400;
+    font-size: var(--texto-lg);
+  }
+
+  .recursos__texto {
+    display: block;
+    margin-top: var(--esp-2);
+    color: var(--color-tinta-suave);
+  }
+</style>

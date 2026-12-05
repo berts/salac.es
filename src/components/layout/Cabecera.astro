@@ -1,10 +1,11 @@
 ---
 import Logo from './Logo.astro';
 import Icono from '../ui/Icono.astro';
-import { NAVEGACION } from '../../data/site';
+import { HAZTE_SOCIO, NAVEGACION } from '../../data/site';
 
 const ruta = Astro.url.pathname;
-const esActual = (href: string) => ruta === href || ruta.startsWith(href);
+// La Sociedad tiene subpágina (Junta): solo coincidencia exacta para no marcar ambas.
+const esActual = (href: string) => ruta === href || (href !== '/la-sociedad/' && ruta.startsWith(href));
 ---
 
 <header class="cabecera">
@@ -24,10 +25,11 @@ const esActual = (href: string) => ruta === href || ruta.startsWith(href);
             </li>
           ))
         }
-        <li><a href="/contacto/" class="cabecera__contacto" aria-current={esActual('/contacto/') ? 'page' : undefined}>Contacto</a></li>
+        <li><a href={HAZTE_SOCIO.href} class="cabecera__socio" aria-current={esActual(HAZTE_SOCIO.href) ? 'page' : undefined}>{HAZTE_SOCIO.texto}</a></li>
       </ul>
     </nav>
 
+    <a href={HAZTE_SOCIO.href} class="boton cabecera__socio-movil">{HAZTE_SOCIO.texto}</a>
     <details class="menu-movil">
       <summary>
         <span class="solo-lector">Menú</span>
@@ -37,7 +39,7 @@ const esActual = (href: string) => ruta === href || ruta.startsWith(href);
       <nav aria-label="Principal (móvil)">
         <ul>
           {NAVEGACION.map(({ href, texto }) => <li><a href={href} aria-current={esActual(href) ? 'page' : undefined}>{texto}</a></li>)}
-          <li><a href="/contacto/" aria-current={esActual('/contacto/') ? 'page' : undefined}>Contacto</a></li>
+          <li><a href={HAZTE_SOCIO.href} class="menu-movil__socio">{HAZTE_SOCIO.texto}</a></li>
         </ul>
       </nav>
     </details>
@@ -111,9 +113,31 @@ const esActual = (href: string) => ruta === href || ruta.startsWith(href);
     border-radius: 0;
   }
 
-  .cabecera__contacto {
-    margin-left: var(--esp-2);
-    box-shadow: inset 0 0 0 1.5px var(--color-tinta);
+  /* «Hazte socio» siempre visible (documento de contenidos, apartado 1) */
+  .cabecera__nav .cabecera__socio {
+    margin-left: var(--esp-3);
+    padding-inline: var(--esp-4);
+    background: var(--color-tinta);
+    color: #fff;
+    border-radius: var(--radio-sm);
+  }
+
+  .cabecera__nav .cabecera__socio:hover,
+  .cabecera__nav .cabecera__socio[aria-current='page'] {
+    background: var(--color-acento);
+    box-shadow: none;
+    border-radius: var(--radio-sm);
+  }
+
+  .menu-movil .menu-movil__socio {
+    margin-top: var(--esp-2);
+    background: var(--color-tinta);
+    color: #fff;
+    text-align: center;
+  }
+
+  .cabecera__socio-movil {
+    display: none;
   }
 
   .menu-movil {
@@ -168,6 +192,15 @@ const esActual = (href: string) => ruta === href || ruta.startsWith(href);
     }
     .menu-movil {
       display: block;
+    }
+    .cabecera__socio-movil {
+      display: inline-flex;
+      margin-left: auto;
+      padding: 0.55em 0.9em;
+      font-size: var(--texto-sm);
+    }
+    .cabecera__fila {
+      gap: var(--esp-3);
     }
   }
 

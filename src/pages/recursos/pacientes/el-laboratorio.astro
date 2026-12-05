@@ -1,9 +1,9 @@
 ---
-import Base from '../layouts/Base.astro';
-import EncabezadoPagina from '../components/ui/EncabezadoPagina.astro';
-import Figura from '../components/ui/Figura.astro';
-import Icono from '../components/ui/Icono.astro';
-import { AREAS, type ClaveArea } from '../data/areas';
+import Base from '../../../layouts/Base.astro';
+import EncabezadoPagina from '../../../components/ui/EncabezadoPagina.astro';
+import Figura from '../../../components/ui/Figura.astro';
+import Icono from '../../../components/ui/Icono.astro';
+import { AREAS, type ClaveArea } from '../../../data/areas';
 
 const areas = Object.keys(AREAS) as ClaveArea[];
 const profesionales = [
@@ -21,7 +21,7 @@ const profesionales = [
     titulo="Qué hace un laboratorio clínico"
     entradilla="Analiza muestras biológicas, sobre todo sangre y orina, para ayudar a prevenir, diagnosticar y seguir enfermedades. Trabaja de forma discreta, pero interviene en buena parte de las decisiones médicas."
     icono="microscopio"
-    migas={[{ href: '/el-laboratorio/', texto: 'El laboratorio' }]}
+    migas={[{ href: '/recursos/', texto: 'Recursos' }, { href: '/recursos/pacientes/', texto: 'Información para pacientes' }]}
   />
 
   <section class="contenedor areas" aria-labelledby="areas-titulo">
