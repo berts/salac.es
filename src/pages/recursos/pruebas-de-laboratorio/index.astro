@@ -13,27 +13,27 @@ const pruebas = await getCollection('pruebas');
 const destacadas = ordenarEs(pruebas.filter((p) => p.data.destacada), (p) => p.data.title).slice(0, 6);
 
 const accesos: { href: string; titulo: string; texto: string; icono: NombreIcono }[] = [
-  { href: '/recursos/pacientes/pruebas/', titulo: 'Pruebas de la A a la Z', texto: `${pruebas.length} pruebas explicadas`, icono: 'libro' },
-  { href: '/recursos/pacientes/enfermedades/', titulo: 'Enfermedades y situaciones', texto: 'Qué pruebas se usan en cada caso', icono: 'documento' },
-  { href: '/recursos/pacientes/antes-del-analisis/', titulo: 'Antes del análisis', texto: 'Cómo prepararte, paso a paso', icono: 'reloj' },
-  { href: '/recursos/pacientes/el-laboratorio/', titulo: 'El laboratorio clínico', texto: 'Qué hace y quién trabaja en él', icono: 'microscopio' },
+  { href: '/recursos/pruebas-de-laboratorio/catalogo/', titulo: 'Pruebas de la A a la Z', texto: `${pruebas.length} pruebas explicadas`, icono: 'libro' },
+  { href: '/recursos/pruebas-de-laboratorio/enfermedades/', titulo: 'Enfermedades y situaciones', texto: 'Qué pruebas se usan en cada caso', icono: 'documento' },
+  { href: '/recursos/pruebas-de-laboratorio/antes-del-analisis/', titulo: 'Antes del análisis', texto: 'Preparación habitual, paso a paso', icono: 'reloj' },
+  { href: '/recursos/pruebas-de-laboratorio/el-laboratorio/', titulo: 'El laboratorio clínico', texto: 'Qué hace y quién trabaja en él', icono: 'microscopio' },
 ];
 ---
 
 <Base
-  titulo="Información para pacientes"
-  descripcion="Qué miden las pruebas de laboratorio, cuándo se solicitan, cómo prepararse para un análisis y qué hace el laboratorio clínico."
+  titulo="Pruebas de laboratorio"
+  descripcion="Información general sobre las pruebas de laboratorio: qué miden, cuándo se solicitan, qué muestra requieren y qué hace el laboratorio clínico."
 >
   <EncabezadoPagina
-    titulo="Información para pacientes"
-    entradilla="Qué mide cada prueba, cuándo se pide y cómo prepararte. Cada ficha indica quién la ha revisado y cuándo."
+    titulo="Pruebas de laboratorio"
+    entradilla="Información general sobre qué mide cada prueba, cuándo se solicita y qué muestra requiere. Cada ficha indica quién la ha revisado y cuándo."
     icono="libro"
     migas={[
       { href: '/recursos/', texto: 'Recursos' },
-      { href: '/recursos/pacientes/', texto: 'Información para pacientes' },
+      { href: '/recursos/pruebas-de-laboratorio/', texto: 'Pruebas de laboratorio' },
     ]}
   >
-    <form class="buscar" role="search" action="/recursos/pacientes/pruebas/">
+    <form class="buscar" role="search" action="/recursos/pruebas-de-laboratorio/catalogo/">
       <label for="buscar-prueba" class="solo-lector">Buscar una prueba</label>
       <Icono nombre="lupa" tamano={20} />
       <input id="buscar-prueba" name="q" type="search" placeholder="Busca una prueba: glucosa, PCR, colesterol…" />

@@ -10,7 +10,7 @@ general:
   porQue: Para valorar el estado general de salud y detectar alteraciones como anemia, infecciones o trastornos de la coagulación.
   cuando: En revisiones rutinarias, ante síntomas como cansancio, fiebre o hematomas sin causa aparente, y para seguir algunos tratamientos.
   muestra: Sangre venosa extraída del brazo, en tubo de tapón lila (EDTA).
-  preparacion: Por sí solo no requiere ayuno, pero suele pedirse junto a otras pruebas que sí lo necesitan. Sigue las indicaciones de tu centro.
+  preparacion: Por sí solo no requiere ayuno, pero suele pedirse junto a otras pruebas que sí lo necesitan. Prevalecen las indicaciones de cada centro.
 relacionadas: [coagulacion]
 enfermedades: [Anemia, Infecciones]
 revision:
@@ -34,4 +34,4 @@ placeholder: true
 
 ### ¿Qué significa el resultado?
 
-Cada laboratorio indica sus intervalos de referencia junto a tus valores. Un resultado fuera de ese intervalo no significa necesariamente que haya una enfermedad: tu médico lo valora junto con tus síntomas y tu historia clínica.
+Cada laboratorio indica sus intervalos de referencia junto a cada valor. Un resultado fuera de ese intervalo no implica necesariamente una enfermedad; su valoración corresponde al profesional que solicita la prueba, junto con los síntomas y la historia clínica.

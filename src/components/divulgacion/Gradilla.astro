@@ -48,7 +48,7 @@ const claves = Object.keys(TUBOS) as ClaveTubo[];
           <p>{tubo.uso}</p>
           <p class="panel__detalle">{tubo.detalle}</p>
           {tubo.ficha && (
-            <a class="panel__enlace" href={`/recursos/pacientes/pruebas/${tubo.ficha}/`}>
+            <a class="panel__enlace" href={`/recursos/pruebas-de-laboratorio/catalogo/${tubo.ficha}/`}>
               Leer la ficha completa
               <Icono nombre="flecha" tamano={18} />
             </a>

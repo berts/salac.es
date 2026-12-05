@@ -19,7 +19,7 @@ npm run check:placeholders   # lista lo que queda provisional
 | Ruta | Qué contiene |
 |------|--------------|
 | `src/content/actividades/` | Agenda y archivo de actividades (campos de la «ficha de cada actividad») |
-| `src/content/divulgacion/` | Fichas para pacientes (Recursos). La revisión (autor, fecha, fuentes) es obligatoria |
+| `src/content/pruebas/` | Catálogo de pruebas de laboratorio (Recursos). La revisión (autor, fecha, fuentes) es obligatoria |
 | `src/data/site.ts` | Datos y textos institucionales, navegación y Junta Directiva |
 | `src/data/lineas.ts` | Líneas de actuación y su color |
 | `src/data/tubos.ts` | Tubos de extracción en orden CLSI (portada y fichas) |

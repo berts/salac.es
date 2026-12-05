@@ -17,8 +17,8 @@ const indice = indiceDeEnfermedades(await getCollection('pruebas'));
     icono="documento"
     migas={[
       { href: '/recursos/', texto: 'Recursos' },
-      { href: '/recursos/pacientes/', texto: 'Información para pacientes' },
-      { href: '/recursos/pacientes/enfermedades/', texto: 'Enfermedades' },
+      { href: '/recursos/pruebas-de-laboratorio/', texto: 'Pruebas de laboratorio' },
+      { href: '/recursos/pruebas-de-laboratorio/enfermedades/', texto: 'Enfermedades' },
     ]}
   />
 
@@ -31,7 +31,7 @@ const indice = indiceDeEnfermedades(await getCollection('pruebas'));
             <dd>
               <ul>
                 {pruebas.map((p) => (
-                  <li><a href={`/recursos/pacientes/pruebas/${p.id}/`}>{p.data.title}</a></li>
+                  <li><a href={`/recursos/pruebas-de-laboratorio/catalogo/${p.id}/`}>{p.data.title}</a></li>
                 ))}
               </ul>
             </dd>

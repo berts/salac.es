@@ -8,45 +8,45 @@ import type { NombreIcono } from '../../../components/ui/iconos';
 // Secuencia real: del día anterior a después de la extracción.
 const pasos: { icono: NombreIcono; cuando: string; titulo: string; puntos: string[] }[] = [
   {
-    icono: 'documento', cuando: 'Unos días antes', titulo: 'Lee el volante y las instrucciones',
-    puntos: ['Comprueba qué pruebas te han pedido y si requieren preparación especial.', 'Si tienes dudas, consulta a tu centro de salud o al centro de extracción.'],
+    icono: 'documento', cuando: 'Unos días antes', titulo: 'Volante e instrucciones',
+    puntos: ['El volante indica qué pruebas se han solicitado y si alguna requiere preparación especial.', 'Las dudas sobre la preparación se resuelven en el centro de salud o en el centro de extracción.'],
   },
   {
-    icono: 'zapatilla', cuando: 'El día anterior', titulo: 'Haz vida normal, sin excesos',
-    puntos: ['Evita el ejercicio intenso y el alcohol: pueden alterar algunos resultados.', 'Cena de forma ligera si al día siguiente debes ir en ayunas.'],
+    icono: 'zapatilla', cuando: 'El día anterior', titulo: 'Actividad habitual',
+    puntos: ['El ejercicio intenso y el alcohol pueden alterar algunos resultados.', 'Cuando se requiere ayuno, se suele recomendar una cena ligera.'],
   },
   {
-    icono: 'ayuno', cuando: 'Si te piden ayuno', titulo: 'Ayuna el tiempo indicado',
-    puntos: ['Lo habitual son 8 horas sin comer. Puedes beber agua.', 'No tomes café, zumos, infusiones ni chicle. Tampoco fumes.'],
+    icono: 'ayuno', cuando: 'Si se requiere ayuno', titulo: 'Periodo de ayuno',
+    puntos: ['Lo habitual son unas 8 horas sin comer; el agua suele estar permitida.', 'Café, zumos, infusiones, chicle o tabaco pueden interferir con el ayuno.'],
   },
   {
-    icono: 'pastilla', cuando: 'Esa mañana', titulo: 'Tu medicación, como siempre',
-    puntos: ['No la suspendas por tu cuenta: sigue lo que te haya indicado tu médico.', 'Informa en la extracción de lo que tomas, sobre todo anticoagulantes o suplementos como la biotina.'],
+    icono: 'pastilla', cuando: 'El día de la extracción', titulo: 'Medicación',
+    puntos: ['Cualquier cambio en la medicación corresponde al médico que la prescribe.', 'Conviene informar en la extracción de los tratamientos en curso, en especial anticoagulantes o suplementos como la biotina.'],
   },
   {
-    icono: 'frasco', cuando: 'Si llevas orina', titulo: 'Recoge bien la muestra',
-    puntos: ['Usa un frasco estéril y, salvo otra indicación, la primera orina de la mañana.', 'Desecha el primer chorro y recoge la parte media.'],
+    icono: 'frasco', cuando: 'Muestras de orina', titulo: 'Recogida de la muestra',
+    puntos: ['Se utiliza un frasco estéril y, salvo otra indicación, la primera orina de la mañana.', 'Se desecha el primer chorro y se recoge la parte media.'],
   },
   {
-    icono: 'brazo', cuando: 'En la extracción', titulo: 'Relájate y avisa si te mareas',
-    puntos: ['Lleva ropa con mangas fáciles de subir y tu documentación sanitaria.', 'Si alguna vez te has mareado en una extracción, dilo: podrán hacerla tumbado.'],
+    icono: 'brazo', cuando: 'En la extracción', titulo: 'Durante la extracción',
+    puntos: ['Una prenda con mangas fáciles de subir facilita la extracción.', 'Si hay antecedentes de mareo, el personal puede realizarla en posición tumbada.'],
   },
   {
-    icono: 'check', cuando: 'Después', titulo: 'Presiona unos minutos',
-    puntos: ['Aprieta el algodón sobre la zona 3 a 5 minutos, sin doblar el brazo.', 'Si ibas en ayunas, desayuna en cuanto puedas.'],
+    icono: 'check', cuando: 'Después', titulo: 'Tras la extracción',
+    puntos: ['Se presiona la zona de punción unos minutos, sin doblar el brazo.', 'Tras un análisis en ayunas, se puede comer con normalidad.'],
   },
 ];
 ---
 
 <Base
   titulo="Antes del análisis"
-  descripcion="Guía paso a paso para preparar un análisis de sangre u orina: ayuno, medicación, recogida de muestras y qué hacer después."
+  descripcion="Cómo se prepara habitualmente un análisis de sangre u orina: ayuno, medicación, recogida de muestras y después de la extracción."
 >
   <EncabezadoPagina
-    titulo="Cómo prepararte para un análisis"
+    titulo="Preparación para un análisis"
     entradilla="Una buena preparación evita repeticiones y resultados engañosos. Estos son los pasos, en el orden en que te los encontrarás."
     icono="reloj"
-    migas={[{ href: '/recursos/', texto: 'Recursos' }, { href: '/recursos/pacientes/', texto: 'Información para pacientes' }]}
+    migas={[{ href: '/recursos/', texto: 'Recursos' }, { href: '/recursos/pruebas-de-laboratorio/', texto: 'Pruebas de laboratorio' }]}
   />
 
   <div class="contenedor">

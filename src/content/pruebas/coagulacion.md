@@ -9,7 +9,7 @@ general:
   porQue: Para valorar la capacidad de coagulación de la sangre y controlar tratamientos anticoagulantes.
   cuando: Antes de algunas cirugías o procedimientos, ante hemorragias o hematomas sin causa clara, y en el control de anticoagulantes.
   muestra: Sangre venosa en tubo de tapón azul claro (citrato sódico), que debe llenarse exactamente hasta la marca.
-  preparacion: No suele requerir ayuno. Informa de cualquier anticoagulante o antiagregante que tomes y no lo suspendas sin indicación médica.
+  preparacion: No suele requerir ayuno. Conviene informar en la extracción de los tratamientos anticoagulantes o antiagregantes; cualquier cambio corresponde al médico que los prescribe.
 relacionadas: [hemograma]
 enfermedades: [Trastornos de la coagulación]
 revision:

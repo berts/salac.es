@@ -10,7 +10,7 @@ general:
   porQue: Para estimar el riesgo de enfermedad cardiovascular y valorar la respuesta a cambios de estilo de vida o tratamientos.
   cuando: En revisiones periódicas de adultos y con más frecuencia si hay factores de riesgo o tratamiento hipolipemiante.
   muestra: Sangre venosa (suero), en tubo de tapón amarillo/oro.
-  preparacion: Las recomendaciones actuales permiten en muchos casos hacerlo sin ayunar, pero algunos centros piden ayuno por los triglicéridos. Sigue las instrucciones de tu centro.
+  preparacion: Las recomendaciones actuales permiten en muchos casos hacerlo sin ayunar, pero algunos centros piden ayuno por los triglicéridos. Prevalecen las indicaciones de cada centro.
 enfermedades: [Riesgo cardiovascular]
 revision:
   autor: Pendiente de revisión por SALAC

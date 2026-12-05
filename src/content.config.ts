@@ -9,7 +9,7 @@ const claves = <T extends Record<string, unknown>>(obj: T) =>
   Object.keys(obj) as [keyof T & string, ...(keyof T & string)[]];
 
 /**
- * Catálogo de pruebas para pacientes. La estructura de secciones sigue el modelo
+ * Catálogo de pruebas de laboratorio (información general). La estructura de secciones sigue el modelo
  * de Lab Tests Online España; `origen` distingue el contenido importado con
  * autorización de SEMEDLAB del redactado por SALAC. Como es información
  * sanitaria, la revisión (autor, fecha y fuentes) es obligatoria.

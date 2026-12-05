@@ -10,7 +10,7 @@ general:
   porQue: Para detectar y controlar la diabetes y otras alteraciones del metabolismo de la glucosa.
   cuando: En chequeos rutinarios, ante síntomas como sed o necesidad de orinar con frecuencia, y en el seguimiento de la diabetes.
   muestra: Sangre venosa. Puede usarse un tubo de tapón gris (fluoruro), que frena el consumo de glucosa por las células de la muestra.
-  preparacion: Habitualmente, ayuno de al menos 8 horas; puedes beber agua. No suspendas tu medicación sin indicación médica.
+  preparacion: Habitualmente, ayuno de al menos 8 horas; el agua suele estar permitida. Cualquier cambio en la medicación corresponde al médico que la prescribe.
 enfermedades: [Diabetes]
 revision:
   autor: Pendiente de revisión por SALAC

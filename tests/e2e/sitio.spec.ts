@@ -2,9 +2,9 @@ import { expect, test } from '@playwright/test';
 
 const PAGINAS = [
   '/', '/la-sociedad/', '/la-sociedad/junta-directiva/', '/actividades/', '/actividades/jornada-anual-2027/',
-  '/socios/', '/recursos/', '/recursos/pacientes/', '/recursos/pacientes/pruebas/', '/recursos/pacientes/pruebas/hemograma/',
-  '/recursos/pacientes/enfermedades/',
-  '/recursos/pacientes/antes-del-analisis/', '/recursos/pacientes/el-laboratorio/', '/contacto/',
+  '/socios/', '/recursos/', '/recursos/pruebas-de-laboratorio/', '/recursos/pruebas-de-laboratorio/catalogo/', '/recursos/pruebas-de-laboratorio/catalogo/hemograma/',
+  '/recursos/pruebas-de-laboratorio/enfermedades/',
+  '/recursos/pruebas-de-laboratorio/antes-del-analisis/', '/recursos/pruebas-de-laboratorio/el-laboratorio/', '/contacto/',
   '/aviso-legal/', '/privacidad/', '/cookies/', '/accesibilidad/', '/creditos/',
 ];
 
@@ -25,7 +25,7 @@ for (const ruta of PAGINAS) {
 }
 
 test('la gradilla cambia de tubo con clic y con flechas del teclado', async ({ page }) => {
-  await page.goto('/recursos/pacientes/');
+  await page.goto('/recursos/pruebas-de-laboratorio/');
   const lila = page.getByRole('tab', { name: /Tapón lila/ });
   await lila.click();
   await expect(lila).toHaveAttribute('aria-selected', 'true');
@@ -79,7 +79,7 @@ test.describe('sin JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
   test('la gradilla no expone pestañas y todos los paneles son legibles', async ({ page }) => {
-    await page.goto('/recursos/pacientes/');
+    await page.goto('/recursos/pruebas-de-laboratorio/');
     await expect(page.getByRole('tab')).toHaveCount(0);
     await expect(page.locator('.panel')).toHaveCount(5);
     for (const panel of await page.locator('.panel').all()) await expect(panel).toBeVisible();
@@ -87,7 +87,7 @@ test.describe('sin JavaScript', () => {
 });
 
 test('el buscador del catálogo filtra sin tildes y admite ?q=', async ({ page }) => {
-  await page.goto('/recursos/pacientes/pruebas/?q=COAGULACION');
+  await page.goto('/recursos/pruebas-de-laboratorio/catalogo/?q=COAGULACION');
   await expect(page.getByRole('link', { name: /Pruebas de coagulación/ })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Hemograma', exact: true })).toBeHidden();
   await page.getByLabel('Buscar una prueba').fill('zzzz');
@@ -97,7 +97,7 @@ test('el buscador del catálogo filtra sin tildes y admite ?q=', async ({ page }
 });
 
 test('la ficha muestra los aspectos generales y enlaza el índice de enfermedades', async ({ page }) => {
-  await page.goto('/recursos/pacientes/pruebas/glucosa/');
+  await page.goto('/recursos/pruebas-de-laboratorio/catalogo/glucosa/');
   await expect(page.getByRole('heading', { name: 'Aspectos generales' })).toBeVisible();
   await expect(page.getByText('¿Qué muestra se requiere?')).toBeVisible();
   await page.getByRole('link', { name: 'Diabetes' }).click();

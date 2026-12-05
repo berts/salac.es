@@ -34,8 +34,8 @@ const generales: { icono: NombreIcono; titulo: string; texto: string }[] = [
 ];
 const migas = [
   { href: '/recursos/', texto: 'Recursos' },
-  { href: '/recursos/pacientes/', texto: 'Información para pacientes' },
-  { href: '/recursos/pacientes/pruebas/', texto: 'Pruebas A–Z' },
+  { href: '/recursos/pruebas-de-laboratorio/', texto: 'Pruebas de laboratorio' },
+  { href: '/recursos/pruebas-de-laboratorio/catalogo/', texto: 'Catálogo de pruebas' },
 ];
 ---
 
@@ -111,7 +111,7 @@ const migas = [
         relacionadas.length > 0 && (
           <section>
             <h2>Pruebas relacionadas</h2>
-            <ul>{relacionadas.map((r) => <li><a href={`/recursos/pacientes/pruebas/${r.id}/`}>{r.data.title}</a></li>)}</ul>
+            <ul>{relacionadas.map((r) => <li><a href={`/recursos/pruebas-de-laboratorio/catalogo/${r.id}/`}>{r.data.title}</a></li>)}</ul>
           </section>
         )
       }
@@ -121,7 +121,7 @@ const migas = [
             <h2>Enfermedades y situaciones</h2>
             <ul>
               {d.enfermedades.map((e) => (
-                <li><a href={`/recursos/pacientes/enfermedades/#${slugificar(e)}`}>{e}</a></li>
+                <li><a href={`/recursos/pruebas-de-laboratorio/enfermedades/#${slugificar(e)}`}>{e}</a></li>
               ))}
             </ul>
           </section>

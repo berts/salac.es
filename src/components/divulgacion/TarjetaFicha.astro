@@ -24,7 +24,7 @@ const marca = tubo ? TUBOS[tubo].color : 'var(--color-linea-fuerte)';
     )
   }
   <Titulo class="ficha__titulo">
-    <a href={`/recursos/pacientes/pruebas/${prueba.id}/`}>{title}</a>
+    <a href={`/recursos/pruebas-de-laboratorio/catalogo/${prueba.id}/`}>{title}</a>
   </Titulo>
   {alias.length > 0 && <p class="ficha__alias">También: {alias.slice(0, 3).join(', ')}</p>}
   <p class="ficha__desc">{description}</p>

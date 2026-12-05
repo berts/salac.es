@@ -15,21 +15,21 @@ const textoBusqueda = (p: (typeof pruebas)[number]) =>
 
 <Base
   titulo="Pruebas de laboratorio de la A a la Z"
-  descripcion="Catálogo de pruebas de laboratorio: qué miden, cuándo se solicitan, qué muestra requieren y cómo prepararse."
+  descripcion="Catálogo de pruebas de laboratorio: qué miden, cuándo se solicitan, qué muestra y qué preparación requieren."
 >
   <EncabezadoPagina
     titulo="Pruebas de la A a la Z"
-    entradilla={`${pruebas.length} pruebas explicadas: qué miden, cuándo se piden y cómo prepararte.`}
+    entradilla={`${pruebas.length} pruebas explicadas: qué miden, cuándo se solicitan y qué muestra requieren.`}
     icono="libro"
     migas={[
       { href: '/recursos/', texto: 'Recursos' },
-      { href: '/recursos/pacientes/', texto: 'Información para pacientes' },
-      { href: '/recursos/pacientes/pruebas/', texto: 'Pruebas A–Z' },
+      { href: '/recursos/pruebas-de-laboratorio/', texto: 'Pruebas de laboratorio' },
+      { href: '/recursos/pruebas-de-laboratorio/catalogo/', texto: 'Catálogo de pruebas' },
     ]}
   />
 
   <div class="contenedor catalogo" data-catalogo>
-    <form class="buscador" role="search" action="/recursos/pacientes/pruebas/" data-buscador hidden>
+    <form class="buscador" role="search" action="/recursos/pruebas-de-laboratorio/catalogo/" data-buscador hidden>
       <label for="q">Buscar una prueba</label>
       <div class="buscador__campo">
         <Icono nombre="lupa" tamano={20} />
@@ -61,7 +61,7 @@ const textoBusqueda = (p: (typeof pruebas)[number]) =>
           <ul>
             {elementos.map((p) => (
               <li data-busqueda={textoBusqueda(p)}>
-                <a href={`/recursos/pacientes/pruebas/${p.id}/`}>{p.data.title}</a>
+                <a href={`/recursos/pruebas-de-laboratorio/catalogo/${p.id}/`}>{p.data.title}</a>
                 {p.data.alias.length > 0 && <span class="alias">{p.data.alias.slice(0, 3).join(', ')}</span>}
               </li>
             ))}
