@@ -59,7 +59,7 @@ Regla única (decisión mía): una ficha se publica si `origen.fuente` es `salac
 
 Elegidas por variedad de tipo de prueba y de dificultad (decisión mía; se pueden cambiar):
 
-`hemograma`, `glucosa`, `colesterol`, `creatinina`, `ferritina`, `tsh`, `psa`, `urocultivo` (microbiología), `mutacion-del-factor-v-leiden-y-mutacion-20210` (genética), `marcadores-tumorales` (ficha panorámica, no una prueba concreta).
+`hemograma`, `glucosa`, `colesterol`, `creatinina`, `ferritina`, `tirotropina-tsh`, `psa`, `urocultivo` (microbiología), `mutacion-del-factor-v-leiden-y-mutacion-20210` (genética), `marcadores-tumorales` (ficha panorámica, no una prueba concreta).
 
 ### Forma de la ficha
 

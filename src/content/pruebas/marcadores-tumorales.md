@@ -1,53 +1,72 @@
 ---
 title: "Marcadores tumorales"
 alias: []
-description: "Los marcadores tumorales son sustancias, en general proteínas producidas por el tejido cancerígeno o algunas veces por el organismo en respuesta a un crecimiento de tipo canceroso. Algunos de ellos se pueden detectar en sangre, orina, otros líquidos…"
+description: "Los marcadores tumorales son sustancias producidas por las células de un cáncer, o por el organismo en respuesta a él, que pueden medirse en sangre, orina o tejidos. Por sí solos no sirven para diagnosticar ni descartar un cáncer."
 relacionadas: ["alfa-fetoproteina-marcador-tumoral","psa","cea","ca-125","ca-15-3-0","ca-19-9","calcitonina"]
 enfermedades: ["Cáncer de ovario","Cáncer de mama","Cáncer de colon","Cáncer de páncreas","Cáncer de próstata","Cáncer de tiroides","Cáncer testicular","Cáncer de pulmón","Cáncer de cuello de útero"]
 origen:
   fuente: "labtestsonline"
   url: "https://www.labtestsonline.es/tests/marcadores-tumorales"
   actualizado: 2021-12-26
+  adaptada: true
 revision:
-  autor: "Lab Tests Online España (SEMEDLAB)"
-  fecha: 2021-12-26
+  autor: "SALAC (borrador pendiente de revisión)"
+  fecha: 2026-12-05
+  estado: "pendiente"
   fuentes:
-    - titulo: "Lab Tests Online España"
+    - titulo: "Lab Tests Online España (SEMEDLAB): Marcadores tumorales"
       url: "https://www.labtestsonline.es/tests/marcadores-tumorales"
+    - titulo: "National Cancer Institute (NIH): Tumor Markers"
+      url: "https://www.cancer.gov/about-cancer/diagnosis-staging/diagnosis/tumor-markers-fact-sheet"
+    - titulo: "MedlinePlus (National Library of Medicine, NIH): Tumor Marker Tests"
+      url: "https://medlineplus.gov/lab-tests/tumor-marker-tests/"
 ---
 
-## ¿En qué consisten los marcadores tumorales?
+## Qué son
 
-Los marcadores tumorales son sustancias, en general proteínas producidas por el tejido cancerígeno o algunas veces por el organismo en respuesta a un crecimiento de tipo canceroso. Algunos de ellos se pueden detectar en sangre, orina, otros líquidos biológicos o en muestras de tejido, de modo que estos marcadores se pueden emplear, aisladamente o junto con otras pruebas y procedimientos, para detectar y contribuir al diagnóstico de ciertos tipos de cáncer, para predecir y monitorizar la respuesta al tratamiento y para detectar las recurrencias de la enfermedad.
+Los marcadores tumorales son sustancias, casi siempre proteínas, que producen las células de un cáncer o las células normales del organismo en respuesta a él. Algunos pueden medirse en la sangre, en la orina o en otros líquidos del cuerpo; otros se estudian en una muestra del propio tumor obtenida mediante una biopsia.
 
-Últimamente, la idea de marcador tumoral ha adquirido un concepto más amplio. Se han desarrollado nuevos tipos de pruebas que evalúan alteraciones en el material genético ( ADN, ARN ) de un individuo. Se sabe que algunas alteraciones genéticas se asocian a ciertos tipos de cáncer y pueden emplearse como un marcador tumoral para determinar el pronóstico de la enfermedad, establecer un tratamiento dirigido a dianas específicas y/o detectar algunos tipos de cáncer de manera precoz. Además, los avances tecnológicos han permitido desarrollar pruebas con capacidad para evaluar varios marcadores genéticos o paneles de marcadores simultáneamente, y por lo tanto, se obtiene mucha más información acerca de las características del tumor.
+En los últimos años el concepto se ha ampliado. También se consideran marcadores tumorales ciertas alteraciones del material genético del tumor, que ayudan a conocer sus características y a elegir tratamientos dirigidos.
 
-Solo unos pocos marcadores tumorales están bien establecidos para su utilización en la práctica clínica diaria. También hay otros que se solicitan mucho menos frecuentemente por ser menos sensibles y específicos, y finalmente existen algunos marcadores que siguen siendo objeto de investigación. Lo más probable es que, a medida que se alcancen nuevos objetivos en investigación, aparezcan nuevos marcadores tumorales y más eficaces.
+Son muchos los marcadores descritos, pero solo unos pocos están bien establecidos en la práctica habitual. Otros se utilizan poco o siguen en investigación.
 
-Limitaciones
+## Para qué se utilizan
 
-A pesar de que la información que proporcionan los marcadores tumorales puede ser muy útil, presentan algunas limitaciones como:
+Se usan sobre todo cuando ya hay un cáncer diagnosticado, y casi siempre junto con otras pruebas. Pueden ayudar a:
 
-- Pueden aumentar en alteraciones distintas al cáncer.
-- Algunos son específicos de un tipo concreto de cáncer y otros se observan en distintos tipos de cáncer.
-- No todas las personas con un determinado tipo de cáncer presentan concentraciones aumentadas del marcador tumoral correspondiente.
-- No todos los tipos de cáncer tienen un marcador tumoral identificado o asociado al tumor.
+- Seguir el tratamiento: las mediciones repetidas orientan sobre si el tumor está respondiendo. Un descenso suele ir a favor de que el tratamiento funciona.
+- Vigilar una posible reaparición: un marcador que bajó con el tratamiento y vuelve a subir puede ser un aviso de que el cáncer ha reaparecido.
+- Conocer la extensión y el pronóstico: algunos orientan sobre si la enfermedad se ha extendido o sobre su grado de agresividad.
+- Elegir el tratamiento: ciertos marcadores indican si un tumor puede responder a un tratamiento concreto.
+- Apoyar el diagnóstico: cuando hay síntomas, pueden aportar pistas sobre el origen de un tumor, siempre como complemento de otras pruebas.
 
-Por consiguiente, los marcadores tumorales no son diagnósticos de cáncer por sí solos; en algunos casos, proporcionan información adicional que debe considerarse junto con la historia clínica del individuo, la exploración física y otras pruebas de laboratorio o ajenas al laboratorio como las pruebas de imagen.
+Su papel en el cribado, es decir, en la búsqueda de un cáncer en personas sin síntomas, es muy limitado. En la población general, la mayoría deja sin identificar a parte de las personas con cáncer (poca sensibilidad) o da resultados altos en personas que no lo tienen (poca especificidad), y solo algunos se emplean en personas con un riesgo alto de un cáncer determinado, por ejemplo por antecedentes familiares.
 
-## ¿Cómo se utilizan los marcadores tumorales?
+## Algunos ejemplos
 
-Los marcadores tumorales pueden emplearse con distintas finalidades, y normalmente se utilizan junto con otras pruebas. En función del tipo de cáncer se pueden emplear junto con otras pruebas como por ejemplo una biopsia, una [extensión de sangre](/recursos/pruebas-de-laboratorio/catalogo/extension-de-sangre/) o un [aspirado de la médula ósea](/recursos/pruebas-de-laboratorio/catalogo/estudio-de-la-medula-osea-d/), y/o junto con otros marcadores tumorales. La información que proporcionan no es definitiva, pero constituye una información adicional valiosa para:
+Algunos marcadores se asocian a un solo tipo de cáncer y otros a varios. Entre los más conocidos:
 
-- Cribado. La mayoría de los marcadores tumorales no son adecuados para el cribado general en la población ya que no son suficientemente sensibles y específicos. Sin embargo, algunos pueden utilizarse para evaluar a las personas que tienen un alto riesgo, porque tienen una historia familiar de un determinado tipo de cáncer en particular.
-- Ayuda al diagnóstico. En una persona que presenta síntomas, los marcadores tumorales pueden facilitar información sobre el origen del cáncer, o bien pueden ayudar a diferenciarlo de otras situaciones.
-- Estadio. En una persona con cáncer, las elevaciones del marcador tumoral pueden ser útiles para determinar el grado de propagación a otros tejidos y órganos.
-- Determinación del pronóstico. Algunos marcadores tumorales pueden servir de ayuda para determinar el grado de agresividad del cáncer.
-- Guía de tratamiento. Se sabe que algunos marcadores tumorales ofrecen información sobre el tipo de tratamiento al que puede responder una persona determinada. Para más información consultar el artículo titulado “ [pruebas genéticas para el tratamiento dirigido del cáncer”](/recursos/pruebas-de-laboratorio/catalogo/pruebas-geneticas-para-el-tratamiento-dirigido-del-cancer/).
-- Monitorización del tratamiento y detección de recurrencias. Los marcadores tumorales se pueden utilizar para monitorizar la efectividad del tratamiento, especialmente en los casos más avanzados. Si la concentración del marcador tumoral disminuye, el tratamiento está funcionando; si se mantiene elevada, son necesarias algunas modificaciones. Sin embargo, esta información se tiene que usar con precaución, porque otras situaciones pueden a veces producir aumentos o disminuciones de la concentración del marcador tumoral. Una de las principales aplicaciones del uso de los marcadores tumorales es monitorizar la recurrencia de la enfermedad. Si el marcador tumoral está elevado antes del tratamiento, disminuye con el tratamiento y posteriormente vuelve a aumentar, seguramente el cáncer estará recidivando. Si después de la extirpación quirúrgica del cáncer las concentraciones siguen siendo elevadas, lo más probable es que no se haya extirpado la totalidad de tejido tumoral.
+- [PSA](/recursos/pruebas-de-laboratorio/catalogo/psa/) (antígeno prostático específico): cáncer de próstata.
+- CA 125: cáncer de ovario.
+- CA 15-3: cáncer de mama.
+- CEA (antígeno carcinoembrionario): cáncer de colon y recto, y otros tumores.
+- AFP (alfa-fetoproteína): cáncer de hígado y algunos tumores de ovario y de testículo.
 
-En la tabla siguiente se presentan algunas características de la utilización de diversos marcadores tumorales.
+Que un marcador se asocie a un tipo de cáncer no significa que sirva para buscarlo en cualquier persona. La mayoría de los de esta lista se utilizan para el seguimiento de un cáncer ya conocido.
 
-### Tabla con algunos ejemplos de marcadores tumorales
+## Qué limitaciones tienen
 
-Los marcadores tumorales pueden asociarse a más de un tipo de cáncer. En esta tabla se describen algunos ejemplos de marcadores tumorales y sus posibles aplicaciones.
+Por sí solos, los marcadores tumorales no sirven para diagnosticar un cáncer ni para descartarlo:
+
+- Pueden estar elevados sin que haya cáncer: algunas enfermedades benignas y otras situaciones también los aumentan, y la prueba no distingue de dónde procede el marcador.
+- Pueden ser normales aunque haya cáncer: no todas las personas con un determinado tumor tienen elevado el marcador que suele asociarse a él.
+- No todos los tipos de cáncer tienen un marcador conocido.
+- Muchos no son exclusivos de un tipo de tumor: un mismo marcador puede elevarse en cánceres distintos.
+
+Por eso un valor alto solo indica que hacen falta más estudios, y un valor normal no garantiza que no haya enfermedad. El diagnóstico de un cáncer se apoya en otras pruebas, como las de imagen y, sobre todo, la biopsia.
+
+## Cómo se valoran los resultados
+
+Cada laboratorio indica en el informe sus propios valores de referencia, que cambian con el método utilizado. En el seguimiento importa más la evolución a lo largo del tiempo que una cifra aislada, y también los cambios deben tomarse con prudencia, porque otras situaciones pueden hacer subir o bajar un marcador.
+
+El resultado se valora siempre junto con la historia clínica, la exploración y las demás pruebas, y su interpretación corresponde al profesional que lo ha solicitado.

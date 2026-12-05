@@ -13,7 +13,7 @@
 ## Global Constraints
 
 - Todo el código, nombres y textos en español. Tono neutro e impersonal; nunca «usted/tú» ni «el paciente».
-- Fichas del piloto: `hemograma`, `glucosa`, `colesterol`, `creatinina`, `ferritina`, `tsh`, `psa`, `urocultivo`, `mutacion-del-factor-v-leiden-y-mutacion-20210`, `marcadores-tumorales` (esta última es panorámica).
+- Fichas del piloto: `hemograma`, `glucosa`, `colesterol`, `creatinina`, `ferritina`, `tirotropina-tsh`, `psa`, `urocultivo`, `mutacion-del-factor-v-leiden-y-mutacion-20210`, `marcadores-tumorales` (esta última es panorámica).
 - Se conservan idénticos al commit `bb35624`: `title`, `alias`, `relacionadas`, `enfermedades`, `origen.url`, `origen.actualizado`.
 - Cuerpo ≤ 600 palabras (≤ 800 la panorámica). Encabezados `##`, en este orden: «Qué se analiza», «Para qué se solicita», «Qué puede indicar el resultado» y, opcional, «Qué puede influir en el resultado». Sin «Preguntas comunes».
 - Fuentes: la ficha de LTO más ≥ 2 externas con URL, abiertas y leídas. No admitidas: Wikipedia, laboratorios comerciales, blogs, prensa.
