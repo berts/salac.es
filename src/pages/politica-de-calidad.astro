@@ -1,0 +1,90 @@
+---
+import PaginaTexto from '../layouts/PaginaTexto.astro';
+
+// Compromisos propios de SALAC (no es una política de un sistema certificado).
+const compromisos = [
+  {
+    titulo: 'Rigor científico',
+    texto: 'Basar la formación, los documentos y la información divulgativa en la mejor evidencia disponible, con fuentes identificadas.',
+  },
+  {
+    titulo: 'Información sanitaria revisada',
+    texto: 'Indicar en cada ficha su procedencia, la fecha de la versión y quién la ha revisado. La información es general y nunca interpreta resultados individuales.',
+  },
+  {
+    titulo: 'Independencia',
+    texto: 'Evitar que intereses comerciales condicionen los contenidos. Las colaboraciones y patrocinios se identifican y los conflictos de interés se declaran.',
+  },
+  {
+    titulo: 'Calidad de las actividades',
+    texto: 'Programar actividades útiles para la práctica profesional, recoger la valoración de quienes asisten y solicitar la acreditación de formación continuada cuando proceda.',
+  },
+  {
+    titulo: 'Buenas prácticas y seguridad del paciente',
+    texto: 'Promover el uso adecuado de las pruebas de laboratorio, la seguridad del paciente y la mejora continua en los laboratorios clínicos.',
+  },
+  {
+    titulo: 'Transparencia',
+    texto: 'Publicar de forma clara la información sobre la Sociedad, su órgano de gobierno y sus actividades, distinguiendo entre información institucional, actividad científica y documentación oficial.',
+  },
+  {
+    titulo: 'Privacidad y accesibilidad',
+    texto: 'Tratar solo los datos necesarios, sin herramientas de seguimiento, y mantener una web accesible para todas las personas.',
+  },
+  {
+    titulo: 'Mejora continua',
+    texto: 'Revisar periódicamente estos compromisos y atender las sugerencias de socios y usuarios.',
+  },
+];
+---
+
+<PaginaTexto
+  titulo="Política de calidad"
+  descripcion="Compromisos de calidad de la Sociedad Aragonesa de Laboratorio Clínico en su formación, información y actividades."
+  actualizado="5 de diciembre de 2026"
+>
+  <!-- PENDIENTE: aprobación de la política de calidad por la Junta Directiva -->
+  <p>
+    La Sociedad Aragonesa de Laboratorio Clínico promueve la calidad como una de sus líneas de actuación. Esta política
+    recoge los compromisos que orientan su formación, la información que publica y las actividades que organiza.
+  </p>
+
+  <h2>Compromisos</h2>
+  <dl class="compromisos">
+    {
+      compromisos.map(({ titulo, texto }) => (
+        <div>
+          <dt>{titulo}</dt>
+          <dd>{texto}</dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  <h2>Responsabilidad y revisión</h2>
+  <p>
+    La Junta Directiva aprueba esta política, vela por su cumplimiento y la revisa periódicamente. Cualquier sugerencia
+    puede dirigirse a la Sociedad a través de la página de <a href="/contacto/">contacto</a>.
+  </p>
+</PaginaTexto>
+
+<style>
+  .compromisos {
+    display: grid;
+    gap: var(--esp-4);
+    margin: var(--esp-6) 0 0;
+  }
+
+  .compromisos > div {
+    padding-left: var(--esp-4);
+    border-left: 3px solid var(--tapon-oro);
+  }
+
+  .compromisos dt {
+    font-weight: 700;
+  }
+
+  .compromisos dd {
+    margin: var(--esp-1) 0 0;
+  }
+</style>

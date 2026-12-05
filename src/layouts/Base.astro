@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import Cabecera from '../components/layout/Cabecera.astro';
 import Pie from '../components/layout/Pie.astro';
+import AvisoCookies from '../components/layout/AvisoCookies.astro';
 import { SITIO } from '../data/site';
 import { IMAGENES } from '../data/placeholders';
 
@@ -67,5 +68,6 @@ const organizacion = {
       <slot />
     </main>
     <Pie />
+    <AvisoCookies />
   </body>
 </html>

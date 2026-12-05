@@ -1,18 +1,68 @@
 ---
 import PaginaTexto from '../layouts/PaginaTexto.astro';
+import { CLAVE_AVISO_COOKIES } from '../data/cookies';
 ---
 
-<PaginaTexto titulo="Política de cookies" descripcion="Esta web no utiliza cookies propias ni de terceros." actualizado="5 de diciembre de 2026">
-  <h2>Esta web no usa cookies</h2>
-  <p>
-    No instalamos cookies propias ni de terceros: no hay publicidad, ni redes sociales incrustadas, ni analítica que
-    requiera tu consentimiento. Por eso no verás ningún aviso de cookies.
+<PaginaTexto
+  titulo="Política de cookies"
+  descripcion="Esta web no utiliza cookies ni tecnologías de seguimiento. Qué se guarda en el navegador y por qué no hace falta consentimiento."
+  actualizado="5 de diciembre de 2026"
+>
+  <p class="resumen">
+    <strong>Esta web no utiliza cookies</strong>, ni propias ni de terceros, ni ninguna otra tecnología de seguimiento.
+    Por eso no se pide consentimiento.
   </p>
-  <h2>Tipografías e imágenes</h2>
-  <p>Las tipografías y las imágenes se sirven desde nuestro propio dominio, sin conexiones a servicios externos.</p>
-  <h2>Medición de audiencia</h2>
+
+  <h2>Qué son las cookies</h2>
   <p>
-    Si en el futuro se activa una herramienta de medición, será una solución sin cookies que no identifique a las
-    personas usuarias, y se informará en esta página.
+    Las cookies son pequeños archivos que un sitio web guarda en el navegador para recordar información entre visitas.
+    Se usan, por ejemplo, para mantener una sesión iniciada, medir la audiencia o mostrar publicidad personalizada. La
+    normativa (artículo 22.2 de la LSSI-CE y Reglamento General de Protección de Datos) exige consentimiento para las que
+    no son estrictamente necesarias.
+  </p>
+
+  <h2>Qué no utiliza esta web</h2>
+  <ul>
+    <li><strong>Analítica:</strong> no hay Google Analytics ni otras herramientas de medición de audiencia.</li>
+    <li><strong>Publicidad:</strong> no hay anuncios ni seguimiento con fines publicitarios.</li>
+    <li><strong>Redes sociales y vídeos:</strong> no hay botones, publicaciones ni vídeos incrustados de otras plataformas.</li>
+    <li><strong>Servicios externos:</strong> las tipografías y las imágenes se sirven desde el propio dominio, sin conexiones a terceros.</li>
+    <li><strong>Sesiones:</strong> no hay áreas de registro ni formularios que requieran mantener una sesión.</li>
+  </ul>
+
+  <h2>Lo único que se guarda en el navegador</h2>
+  <p>
+    Al cerrar el aviso «Esta web no usa cookies», el navegador guarda en su almacenamiento local una marca
+    (<code>{CLAVE_AVISO_COOKIES}</code>) para no volver a mostrarlo. No es una cookie, no contiene datos personales, no se
+    envía a ningún servidor y se puede borrar desde la configuración del navegador. Responde a una acción expresa de la
+    persona usuaria, por lo que no requiere consentimiento.
+  </p>
+
+  <h2>Alojamiento</h2>
+  <!-- PENDIENTE: comprobar en Cloudflare que la zona salac.es no tiene activados Bot Fight Mode ni desafíos que instalen la cookie técnica __cf_bm; si se activan, declararla aquí como cookie técnica necesaria -->
+  <p>
+    El sitio se aloja en Cloudflare Pages, configurado para no instalar cookies. Si en algún momento fuera necesario
+    activar una protección frente a tráfico automatizado que use una cookie técnica, se indicará en esta página con su
+    nombre, finalidad y duración.
+  </p>
+
+  <h2>Sitios enlazados</h2>
+  <p>
+    Algunos enlaces llevan a sitios de terceros, como Lab Tests Online España. Al visitarlos se aplican sus propias
+    políticas de cookies.
+  </p>
+
+  <h2>Cambios</h2>
+  <p>
+    Si en el futuro se incorporara una herramienta que utilizase cookies, se actualizará esta página y, cuando la ley lo
+    exija, se pedirá consentimiento antes de instalarlas.
   </p>
 </PaginaTexto>
+
+<style>
+  .resumen {
+    padding: var(--esp-4) var(--esp-6);
+    background: var(--color-acento-fondo);
+    border-radius: var(--radio-sm);
+  }
+</style>

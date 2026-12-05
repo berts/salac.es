@@ -1,0 +1,119 @@
+---
+// Aviso informativo: la web no usa cookies. No bloquea ni pide consentimiento (no hace falta).
+// Oculto por defecto: solo se muestra con JS y si no se ha cerrado antes (almacenamiento local, no cookie).
+import Icono from '../ui/Icono.astro';
+---
+
+<aside class="aviso-cookies" aria-label="Aviso sobre cookies" data-aviso-cookies hidden>
+  <Icono nombre="info" tamano={22} />
+  <p>
+    <strong>Esta web no usa cookies</strong> ni herramientas de seguimiento.
+    <a href="/cookies/">Más información</a>
+  </p>
+  <button type="button" class="aviso-cookies__cerrar" data-cerrar>Entendido</button>
+</aside>
+
+<script>
+  import { CLAVE_AVISO_COOKIES } from '../../data/cookies';
+
+  const aviso = document.querySelector<HTMLElement>('[data-aviso-cookies]');
+  const leer = () => {
+    try {
+      return localStorage.getItem(CLAVE_AVISO_COOKIES);
+    } catch {
+      return null; // almacenamiento bloqueado: se muestra y se cierra solo para esta página
+    }
+  };
+  if (aviso && !leer()) {
+    aviso.hidden = false;
+    aviso.querySelector('[data-cerrar]')?.addEventListener('click', () => {
+      try {
+        localStorage.setItem(CLAVE_AVISO_COOKIES, '1');
+      } catch {
+        /* sin almacenamiento: no se recuerda, pero el aviso se cierra */
+      }
+      aviso.hidden = true;
+    });
+  }
+</script>
+
+<style>
+  .aviso-cookies {
+    position: fixed;
+    left: var(--esp-6);
+    bottom: var(--esp-6);
+    z-index: 50;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--esp-2) var(--esp-3);
+    align-items: start;
+    max-width: 24rem;
+    padding: var(--esp-4) var(--esp-6) var(--esp-4) var(--esp-4);
+    background: var(--color-superficie);
+    border-radius: var(--radio-md);
+    box-shadow: inset 0 0 0 1px var(--color-linea), var(--sombra-elevada);
+    font-size: var(--texto-sm);
+    animation: aviso-entra var(--duracion-normal) var(--curva-salida) both;
+  }
+
+  .aviso-cookies[hidden] {
+    display: none;
+  }
+
+  .aviso-cookies :global(.icono) {
+    color: var(--color-acento);
+  }
+
+  .aviso-cookies p {
+    margin: 0;
+  }
+
+  .aviso-cookies a {
+    margin-left: var(--esp-1);
+    font-weight: 700;
+  }
+
+  .aviso-cookies__cerrar {
+    grid-column: 2;
+    justify-self: start;
+    padding: var(--esp-2) var(--esp-4);
+    border: 0;
+    border-radius: var(--radio-sm);
+    background: var(--color-tinta);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .aviso-cookies__cerrar:hover {
+    background: var(--color-acento);
+  }
+
+  .aviso-cookies__cerrar:focus-visible {
+    outline: 3px solid var(--color-acento);
+    outline-offset: 2px;
+  }
+
+  @keyframes aviso-entra {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .aviso-cookies {
+      animation: none;
+    }
+  }
+
+  @media (max-width: 36rem) {
+    .aviso-cookies {
+      left: var(--esp-3);
+      right: var(--esp-3);
+      bottom: var(--esp-3);
+      max-width: none;
+    }
+  }
+</style>

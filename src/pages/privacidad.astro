@@ -1,31 +1,157 @@
 ---
 import PaginaTexto from '../layouts/PaginaTexto.astro';
 import { SITIO } from '../data/site';
+
+// Tratamientos que SALAC realiza realmente a través de esta web o de la relación con sus socios.
+const tratamientos = [
+  {
+    titulo: 'Consultas recibidas por correo electrónico',
+    finalidad: 'Atender las consultas y solicitudes de información dirigidas a la Sociedad.',
+    base: 'Consentimiento de la persona interesada al escribir (art. 6.1.a RGPD).',
+    conservacion: 'El tiempo necesario para atender la consulta y, después, durante los plazos de prescripción de las responsabilidades que pudieran derivarse.',
+    destinatarios: 'No se ceden datos a terceros, salvo obligación legal.',
+  },
+  {
+    titulo: 'Solicitudes de alta y gestión de socios',
+    finalidad: 'Tramitar la incorporación a la Sociedad, gestionar la relación asociativa y las cuotas, y enviar la información propia de la condición de socio.',
+    base: 'Relación asociativa y medidas precontractuales a petición de la persona interesada (art. 6.1.b RGPD); cumplimiento de obligaciones legales contables y fiscales (art. 6.1.c RGPD).',
+    conservacion: 'Mientras se mantenga la condición de socio. Tras la baja, los datos se conservan bloqueados durante los plazos legales aplicables.',
+    destinatarios: 'Entidades financieras para el cobro de cuotas, en su caso, y administraciones públicas cuando lo exija la ley.',
+  },
+  {
+    titulo: 'Inscripción y asistencia a actividades',
+    finalidad: 'Gestionar la inscripción, la asistencia y la expedición de certificados de las jornadas, sesiones y cursos.',
+    base: 'Ejecución de la inscripción solicitada (art. 6.1.b RGPD).',
+    conservacion: 'El tiempo necesario para gestionar la actividad y expedir los certificados y, después, durante los plazos legales aplicables.',
+    destinatarios: 'Entidades de acreditación de la formación continuada, cuando la actividad esté acreditada.',
+  },
+  {
+    titulo: 'Seguridad y funcionamiento del sitio web',
+    finalidad: 'Servir las páginas y proteger el sitio frente a usos abusivos, mediante registros técnicos de acceso (dirección IP, fecha y página solicitada).',
+    base: 'Interés legítimo de la Sociedad en la seguridad del sitio (art. 6.1.f RGPD).',
+    conservacion: 'Los registros técnicos se conservan durante un periodo breve fijado por el proveedor de alojamiento.',
+    destinatarios: 'Proveedor de alojamiento (encargado del tratamiento).',
+  },
+];
 ---
 
-<PaginaTexto titulo="Política de privacidad" descripcion="Cómo trata la Sociedad los datos personales de quienes contactan a través de esta web." actualizado="5 de diciembre de 2026">
+<PaginaTexto
+  titulo="Política de privacidad"
+  descripcion="Cómo trata la Sociedad Aragonesa de Laboratorio Clínico los datos personales: finalidades, bases jurídicas, conservación y derechos."
+  actualizado="5 de diciembre de 2026"
+>
   <h2>Responsable del tratamiento</h2>
-  <p>{SITIO.nombre}, con domicilio en {SITIO.domicilio} y correo <a href={`mailto:${SITIO.email}`}>{SITIO.email}</a>.</p>
-
-  <h2>Qué datos tratamos</h2>
+  <ul>
+    <li><strong>Identidad:</strong> {SITIO.nombre} ({SITIO.siglas})</li>
+    <li><strong>NIF:</strong> {SITIO.cif}</li>
+    <li><strong>Domicilio:</strong> {SITIO.domicilio}</li>
+    <li><strong>Correo electrónico:</strong> <a href={`mailto:${SITIO.email}`}>{SITIO.email}</a></li>
+  </ul>
   <p>
-    Esta web no tiene formularios ni áreas de registro. Solo tratamos los datos que nos facilitas voluntariamente al
-    escribirnos por correo electrónico (nombre, dirección de correo y el contenido del mensaje).
+    Esta web no tiene formularios, áreas de registro ni herramientas de seguimiento. Los datos personales solo llegan a
+    la Sociedad cuando alguien escribe por correo electrónico o solicita su alta como socio o su inscripción en una
+    actividad.
   </p>
 
-  <h2>Finalidad y base jurídica</h2>
-  <p>Responder a tu consulta o gestionar tu solicitud de alta como socio, con base en tu consentimiento y, en su caso, en la relación asociativa (art. 6.1.a y 6.1.b del RGPD).</p>
+  <h2>Tratamientos de datos</h2>
+  {
+    tratamientos.map((t) => (
+      <section class="tratamiento">
+        <h3>{t.titulo}</h3>
+        <dl>
+          <dt>Finalidad</dt>
+          <dd>{t.finalidad}</dd>
+          <dt>Base jurídica</dt>
+          <dd>{t.base}</dd>
+          <dt>Conservación</dt>
+          <dd>{t.conservacion}</dd>
+          <dt>Destinatarios</dt>
+          <dd>{t.destinatarios}</dd>
+        </dl>
+      </section>
+    ))
+  }
 
-  <h2>Conservación</h2>
-  <p>Conservaremos los datos el tiempo necesario para atender tu solicitud y, en el caso de los socios, mientras dure la relación asociativa y los plazos legales aplicables.</p>
-
-  <h2>Destinatarios</h2>
-  <p>No cedemos datos a terceros salvo obligación legal.</p>
-
-  <h2>Tus derechos</h2>
+  <h2>Encargados del tratamiento y transferencias internacionales</h2>
+  <!-- PENDIENTE: confirmar proveedor de correo electrónico y las garantías de transferencia de Cloudflare -->
   <p>
-    Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a
-    {' '}<a href={`mailto:${SITIO.email}`}>{SITIO.email}</a>. Si consideras que no hemos atendido correctamente tu solicitud, puedes
-    reclamar ante la <a href="https://www.aepd.es/" rel="noopener">Agencia Española de Protección de Datos</a>.
+    El sitio web se aloja en Cloudflare Pages (Cloudflare, Inc.). Algunos datos técnicos pueden tratarse fuera del
+    Espacio Económico Europeo; en ese caso, con las garantías previstas en el RGPD, como el Marco de Privacidad de Datos
+    UE-EE. UU. o las cláusulas contractuales tipo de la Comisión Europea. El proveedor de correo electrónico de la
+    Sociedad actúa también como encargado del tratamiento.
+  </p>
+
+  <h2>¿Es obligatorio facilitar los datos?</h2>
+  <p>
+    Solo se piden los datos necesarios para cada finalidad. Si no se facilitan, la Sociedad no podrá atender la consulta,
+    tramitar el alta o gestionar la inscripción correspondiente. Quien facilita los datos garantiza que son ciertos y se
+    compromete a comunicar cualquier cambio.
+  </p>
+
+  <h2>Derechos de las personas interesadas</h2>
+  <p>
+    Cualquier persona puede ejercer sus derechos de acceso, rectificación, supresión, oposición, limitación del
+    tratamiento y portabilidad, así como retirar en cualquier momento el consentimiento prestado, sin que ello afecte a
+    la licitud del tratamiento anterior.
+  </p>
+  <p>
+    La solicitud se dirige a <a href={`mailto:${SITIO.email}`}>{SITIO.email}</a> o por correo postal al domicilio de la
+    Sociedad, indicando el derecho que se ejerce. La Sociedad puede pedir que se acredite la identidad. La respuesta se
+    da en el plazo de un mes, prorrogable dos meses más cuando la complejidad o el número de solicitudes lo requiera,
+    informando de la prórroga dentro del primer mes.
+  </p>
+  <p>
+    Si se considera que el tratamiento no se ajusta a la normativa, puede presentarse una reclamación ante la{' '}
+    <a href="https://www.aepd.es" rel="noopener">Agencia Española de Protección de Datos</a>.
+  </p>
+
+  <h2>Menores de edad</h2>
+  <p>
+    Los servicios de la Sociedad se dirigen a profesionales. No se recogen a sabiendas datos de menores de 14 años.
+  </p>
+
+  <h2>Cambios en esta política</h2>
+  <p>
+    La Sociedad puede actualizar esta política para adaptarla a cambios normativos o en sus tratamientos. La fecha de la
+    última actualización figura al principio de la página.
   </p>
 </PaginaTexto>
+
+<style>
+  .tratamiento {
+    margin-top: var(--esp-6);
+    padding: var(--esp-6);
+    background: var(--color-superficie);
+    border-radius: var(--radio-md);
+    box-shadow: inset 0 0 0 1px var(--color-linea);
+  }
+
+  .tratamiento h3 {
+    margin-top: 0;
+  }
+
+  .tratamiento dl {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: var(--esp-2) var(--esp-4);
+    margin: var(--esp-4) 0 0;
+  }
+
+  .tratamiento dt {
+    font-weight: 700;
+  }
+
+  .tratamiento dd {
+    margin: 0;
+  }
+
+  @media (max-width: 36rem) {
+    .tratamiento dl {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .tratamiento dd + dt {
+      margin-top: var(--esp-3);
+    }
+  }
+</style>

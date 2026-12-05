@@ -1,35 +1,81 @@
 ---
 import PaginaTexto from '../layouts/PaginaTexto.astro';
 import { SITIO } from '../data/site';
+import { ATRIBUCION_LTO } from '../data/atribucion';
 ---
 
-<PaginaTexto titulo="Aviso legal" descripcion="Datos identificativos del titular de la web y condiciones de uso." actualizado="5 de diciembre de 2026">
+<PaginaTexto
+  titulo="Aviso legal"
+  descripcion="Datos identificativos del titular de la web, condiciones de uso, responsabilidad y legislación aplicable."
+  actualizado="5 de diciembre de 2026"
+>
   <h2>Titular del sitio web</h2>
-  <p>En cumplimiento del artículo 10 de la Ley 34/2002, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE):</p>
+  <p>
+    En cumplimiento del artículo 10 de la Ley 34/2002, de Servicios de la Sociedad de la Información y de Comercio
+    Electrónico (LSSI-CE):
+  </p>
   <ul>
     <li><strong>Titular:</strong> {SITIO.nombre} ({SITIO.siglas})</li>
-    <li><strong>CIF:</strong> {SITIO.cif}</li>
+    <li><strong>NIF:</strong> {SITIO.cif}</li>
     <li><strong>Domicilio:</strong> {SITIO.domicilio}</li>
     <li><strong>Inscripción:</strong> {SITIO.registro}</li>
     <li><strong>Correo electrónico:</strong> <a href={`mailto:${SITIO.email}`}>{SITIO.email}</a></li>
   </ul>
 
-  <h2>Finalidad</h2>
-  <p>Este sitio web informa sobre SALAC, sus actividades y la incorporación de socios, y ofrece contenidos de carácter informativo sobre el laboratorio clínico.</p>
-
-  <h2>Carácter de los contenidos</h2>
+  <h2>Objeto y aceptación</h2>
   <p>
-    Los contenidos sobre pruebas de laboratorio son de carácter general y educativo y no sustituyen en ningún caso la valoración de un profesional
-    sanitario. SALAC no interpreta resultados individuales ni presta asistencia sanitaria a través de esta web. Se
-    distingue en todo momento entre información institucional, actividad científica y documentación oficial.
+    Este sitio web informa sobre la Sociedad, sus actividades y la incorporación de socios, y ofrece información general
+    sobre el laboratorio clínico y las pruebas de laboratorio. El acceso es libre y gratuito, e implica la aceptación de
+    estas condiciones en la versión publicada en cada momento.
+  </p>
+
+  <h2>Condiciones de uso</h2>
+  <p>El sitio web debe utilizarse de forma diligente y conforme a la ley. En particular, no está permitido:</p>
+  <ul>
+    <li>Utilizar los contenidos con fines ilícitos o contrarios a la buena fe.</li>
+    <li>Reproducir o distribuir los contenidos con fines comerciales sin autorización.</li>
+    <li>Introducir programas o datos que puedan dañar los sistemas de la Sociedad o de terceros.</li>
+    <li>Intentar acceder a áreas o sistemas no públicos.</li>
+  </ul>
+
+  <h2>Carácter de los contenidos sanitarios</h2>
+  <p>
+    La información sobre pruebas de laboratorio es general y educativa. No constituye consejo médico, no sirve para
+    interpretar resultados individuales y no sustituye la valoración de un profesional sanitario. La Sociedad no presta
+    asistencia sanitaria a través de esta web. Se distingue en todo momento entre información institucional, actividad
+    científica y documentación oficial.
+  </p>
+
+  <h2>Exclusión de garantías y responsabilidad</h2>
+  <p>
+    La Sociedad procura que la información sea exacta y esté actualizada, y cada ficha indica su procedencia y su fecha,
+    pero no garantiza la ausencia de errores ni la disponibilidad ininterrumpida del sitio. No responde de los daños
+    derivados del uso de la información fuera de su finalidad divulgativa, ni de interrupciones del servicio por causas
+    ajenas a su control.
   </p>
 
   <h2>Propiedad intelectual</h2>
   <p>
-    Los textos y elementos gráficos propios de esta web pertenecen a la Sociedad. Las imágenes de terceros se utilizan
-    conforme a sus licencias, detalladas en la página de <a href="/creditos/">créditos</a>.
+    Los textos, la identidad visual y los elementos gráficos propios de esta web pertenecen a la Sociedad. Las imágenes
+    de terceros se utilizan conforme a sus licencias, detalladas en la página de <a href="/creditos/">créditos</a>.
+  </p>
+  <p>{ATRIBUCION_LTO.texto} Su reproducción por terceros requiere la autorización de su titular.</p>
+
+  <h2>Enlaces a otros sitios web</h2>
+  <p>
+    Los enlaces a sitios de terceros se ofrecen como información complementaria. La Sociedad no controla esos sitios ni
+    responde de sus contenidos ni de sus políticas de privacidad o cookies.
   </p>
 
-  <h2>Enlaces externos</h2>
-  <p>La Sociedad no se responsabiliza del contenido de los sitios web de terceros enlazados desde esta web.</p>
+  <h2>Protección de datos y cookies</h2>
+  <p>
+    El tratamiento de datos personales se describe en la <a href="/privacidad/">política de privacidad</a>. Esta web no
+    utiliza cookies, como se explica en la <a href="/cookies/">política de cookies</a>.
+  </p>
+
+  <h2>Legislación aplicable</h2>
+  <p>
+    Estas condiciones se rigen por la legislación española. Cualquier controversia se someterá a los juzgados y
+    tribunales que correspondan conforme a la normativa aplicable.
+  </p>
 </PaginaTexto>

@@ -5,7 +5,7 @@ const PAGINAS = [
   '/socios/', '/recursos/', '/recursos/pruebas-de-laboratorio/', '/recursos/pruebas-de-laboratorio/catalogo/', '/recursos/pruebas-de-laboratorio/catalogo/hemograma/',
   '/recursos/pruebas-de-laboratorio/enfermedades/',
   '/recursos/pruebas-de-laboratorio/antes-del-analisis/', '/recursos/pruebas-de-laboratorio/el-laboratorio/', '/contacto/',
-  '/aviso-legal/', '/privacidad/', '/cookies/', '/accesibilidad/', '/creditos/',
+  '/aviso-legal/', '/privacidad/', '/cookies/', '/politica-de-calidad/', '/accesibilidad/', '/creditos/',
 ];
 
 for (const ruta of PAGINAS) {
@@ -130,4 +130,16 @@ test('sin actividades publicadas se muestra la ficha «No hay actividades progra
   }
   // Las actividades de ejemplo son borradores: no se publican
   expect((await page.request.get('/actividades/jornada-anual-2027/')).status()).toBe(404);
+});
+
+test('la web no crea cookies y el aviso informativo se cierra y no reaparece', async ({ page, context }) => {
+  await page.goto('/');
+  const aviso = page.getByRole('complementary', { name: 'Aviso sobre cookies' });
+  await expect(aviso).toBeVisible();
+  await expect(aviso).toContainText('Esta web no usa cookies');
+  await aviso.getByRole('button', { name: 'Entendido' }).click();
+  await expect(aviso).toBeHidden();
+  await page.goto('/recursos/pruebas-de-laboratorio/catalogo/hemograma/');
+  await expect(page.getByRole('complementary', { name: 'Aviso sobre cookies' })).toBeHidden();
+  expect(await context.cookies()).toEqual([]);
 });
