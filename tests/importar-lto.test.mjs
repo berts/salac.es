@@ -20,7 +20,10 @@ const registro = (extra = {}) => ({
   ...extra,
 });
 
-const existentes = new Map([['creatinina', 'labtestsonline'], ['hemograma', 'salac']]);
+const existentes = new Map([
+  ['creatinina', { fuente: 'labtestsonline' }],
+  ['hemograma', { fuente: 'salac' }],
+]);
 
 describe('transformarExportacion', () => {
   test('genera una ficha Markdown con frontmatter válido y secciones del modelo LTO', () => {
@@ -55,4 +58,23 @@ describe('transformarExportacion', () => {
     const { fichas } = transformarExportacion([registro({ resumen: 'Texto con "comillas" y\nsalto de línea suficiente para validar.' })], existentes);
     expect(fichas[0].contenido).toContain('description: "Texto con \\"comillas\\" y salto de línea suficiente para validar."');
   });
+
+  test('no sobrescribe fichas adaptadas y avisa si el original es más reciente', () => {
+    const adaptadas = new Map([['acido-urico', { fuente: 'labtestsonline', adaptada: true, actualizado: '2023-06-01' }]]);
+    const { fichas, avisos } = transformarExportacion([registro()], adaptadas);
+    expect(fichas).toHaveLength(0);
+    expect(avisos).toContain(
+      'acido-urico: ficha adaptada por SALAC (basada en el original de 2023-06-01); el original se actualizó el 2024-03-01, conviene revisar la adaptación',
+    );
+  });
+
+  test('una ficha adaptada al día no genera aviso de revisión', () => {
+    const adaptadas = new Map([['acido-urico', { fuente: 'labtestsonline', adaptada: true, actualizado: '2024-03-01' }]]);
+    const { fichas, avisos } = transformarExportacion([registro()], adaptadas);
+    expect(fichas).toHaveLength(0);
+    expect(avisos.filter((a) => a.startsWith('acido-urico:') && !a.includes('relacionada'))).toEqual([
+      'acido-urico: ficha adaptada por SALAC, no se sobrescribe',
+    ]);
+  });
 });
+

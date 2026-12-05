@@ -88,7 +88,8 @@ function componer(r, id, relacionadas) {
 
 /**
  * @param {unknown[]} registros  Exportación de SEMEDLAB (array JSON).
- * @param {Map<string, 'salac' | 'labtestsonline'>} existentes  id → origen de las fichas ya presentes.
+ * @param {Map<string, { fuente: 'salac' | 'labtestsonline', adaptada?: boolean, actualizado?: string }>} existentes
+ *   id → origen de las fichas ya presentes. Las propias de SALAC y las adaptadas nunca se sobrescriben.
  * @returns {{ fichas: { id: string, contenido: string }[], avisos: string[] }}
  */
 export function transformarExportacion(registros, existentes) {
@@ -105,8 +106,17 @@ export function transformarExportacion(registros, existentes) {
   const avisos = [];
   const fichas = [];
   for (const { r, id } of conId) {
-    if (existentes.get(id) === 'salac') {
+    const actual = existentes.get(id);
+    if (actual?.fuente === 'salac') {
       avisos.push(`${id}: ya existe una ficha propia de SALAC, no se sobrescribe`);
+      continue;
+    }
+    if (actual?.adaptada) {
+      avisos.push(
+        actual.actualizado && r.actualizado > actual.actualizado
+          ? `${id}: ficha adaptada por SALAC (basada en el original de ${actual.actualizado}); el original se actualizó el ${r.actualizado}, conviene revisar la adaptación`
+          : `${id}: ficha adaptada por SALAC, no se sobrescribe`,
+      );
       continue;
     }
     const relacionadas = [];

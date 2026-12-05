@@ -35,7 +35,14 @@ const pruebas = defineCollection({
     destacada: z.boolean().default(false),
     origen: z.discriminatedUnion('fuente', [
       z.object({ fuente: z.literal('salac') }),
-      z.object({ fuente: z.literal('labtestsonline'), url: z.url(), actualizado: z.coerce.date() }),
+      z.object({
+        fuente: z.literal('labtestsonline'),
+        url: z.url(),
+        // Fecha del original de Lab Tests Online en que se basa la ficha
+        actualizado: z.coerce.date(),
+        // true = texto adaptado por SALAC a su política de comunicación; el importador no la sobrescribe
+        adaptada: z.boolean().default(false),
+      }),
     ]),
     revision: z.object({
       autor: z.string().min(3),

@@ -16,7 +16,10 @@ npm run build                                          # valida esquema y refere
 ```
 
 - Las fichas propias de SALAC (`origen.fuente: salac`) **nunca se sobrescriben**.
-- Reimportar actualiza las fichas que ya venían de Lab Tests Online.
+- Reimportar actualiza las fichas que ya venían de Lab Tests Online, **salvo las adaptadas**.
+- **Fichas adaptadas.** Al adaptar una ficha a la política de comunicación de SALAC, añadir `adaptada: true` dentro de `origen`
+  y dejar en `origen.actualizado` la fecha del original del que se partió. El importador no la toca y, si llega una
+  versión más reciente del original, avisa para revisar la adaptación. La ficha muestra «Adaptado por SALAC a partir de…».
 - Las pruebas relacionadas se resuelven por slug o por título; las desconocidas se omiten con aviso.
 
 ## Contrato de la exportación

@@ -139,7 +139,7 @@ const migas = [
       {
         d.origen.fuente === 'labtestsonline' && (
           <section class="lateral__origen">
-            <p>{ATRIBUCION_LTO.texto}</p>
+            <p>{d.origen.adaptada ? ATRIBUCION_LTO.textoAdaptado : ATRIBUCION_LTO.texto}</p>
             <a href={d.origen.url} rel="noopener">
               Ver la ficha original en {ATRIBUCION_LTO.nombre} <Icono nombre="enlace" tamano={16} />
             </a>

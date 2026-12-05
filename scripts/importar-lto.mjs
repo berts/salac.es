@@ -13,8 +13,10 @@ async function fichasExistentes() {
   const pares = await Promise.all(
     ficheros.map(async (f) => {
       const texto = await readFile(join(DIR_PRUEBAS, f), 'utf8');
-      const origen = /fuente:\s*"?labtestsonline"?/.test(texto) ? 'labtestsonline' : 'salac';
-      return [f.replace(/\.md$/, ''), origen];
+      const fuente = /fuente:\s*"?labtestsonline"?/.test(texto) ? 'labtestsonline' : 'salac';
+      const adaptada = /^\s*adaptada:\s*true\s*$/m.test(texto);
+      const actualizado = texto.match(/^\s*actualizado:\s*"?(\d{4}-\d{2}-\d{2})/m)?.[1];
+      return [f.replace(/\.md$/, ''), { fuente, adaptada, actualizado }];
     }),
   );
   return new Map(pares);
