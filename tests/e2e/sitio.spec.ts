@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 const PAGINAS = [
-  '/', '/la-sociedad/', '/la-sociedad/junta-directiva/', '/actividades/', '/actividades/jornada-anual-2027/',
+  '/', '/la-sociedad/', '/la-sociedad/junta-directiva/', '/actividades/',
   '/socios/', '/recursos/', '/recursos/pruebas-de-laboratorio/', '/recursos/pruebas-de-laboratorio/catalogo/', '/recursos/pruebas-de-laboratorio/catalogo/hemograma/',
   '/recursos/pruebas-de-laboratorio/enfermedades/',
   '/recursos/pruebas-de-laboratorio/antes-del-analisis/', '/recursos/pruebas-de-laboratorio/el-laboratorio/', '/contacto/',
@@ -121,4 +121,13 @@ test('en móvil el índice se pliega en «En esta ficha»', async ({ page }) => 
   await expect(page.getByRole('navigation', { name: 'En esta ficha' })).toBeHidden();
   await page.locator('.indice-movil summary').click();
   await expect(page.locator('.indice-movil').getByRole('link', { name: 'Aspectos generales' })).toBeVisible();
+});
+
+test('sin actividades publicadas se muestra la ficha «No hay actividades programadas»', async ({ page }) => {
+  for (const ruta of ['/', '/actividades/']) {
+    await page.goto(ruta);
+    await expect(page.getByRole('heading', { name: 'No hay actividades programadas' })).toBeVisible();
+  }
+  // Las actividades de ejemplo son borradores: no se publican
+  expect((await page.request.get('/actividades/jornada-anual-2027/')).status()).toBe(404);
 });

@@ -1,11 +1,12 @@
 ---
-import { getCollection } from 'astro:content';
+import { actividadesVisibles } from '../../lib/actividades';
 import Base from '../../layouts/Base.astro';
 import EncabezadoPagina from '../../components/ui/EncabezadoPagina.astro';
+import SinActividades from '../../components/actividades/SinActividades.astro';
 import TarjetaActividad from '../../components/actividades/TarjetaActividad.astro';
 import { formatearFecha, separarEventos } from '../../lib/fechas';
 
-const actividades = (await getCollection('actividades')).map((a) => ({ ...a, evento: { inicio: a.data.inicio, fin: a.data.fin } }));
+const actividades = (await actividadesVisibles()).map((a) => ({ ...a, evento: { inicio: a.data.inicio, fin: a.data.fin } }));
 const { proximos, pasados } = separarEventos(actividades, new Date());
 ---
 
@@ -26,7 +27,7 @@ const { proximos, pasados } = separarEventos(actividades, new Date());
       <h2 id="proximas-titulo">Próximas actividades</h2>
       {
         proximos.length === 0 ? (
-          <p class="vacio">No hay actividades convocadas en este momento. Las nuevas convocatorias se publicarán aquí.</p>
+          <SinActividades />
         ) : (
           <div class="lista">{proximos.map((a) => <TarjetaActividad actividad={a} />)}</div>
         )
@@ -63,10 +64,6 @@ const { proximos, pasados } = separarEventos(actividades, new Date());
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
     gap: var(--esp-4);
-  }
-
-  .vacio {
-    color: var(--color-tinta-suave);
   }
 
   .archivo {

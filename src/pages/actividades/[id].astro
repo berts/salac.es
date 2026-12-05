@@ -1,5 +1,6 @@
 ---
-import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { render, type CollectionEntry } from 'astro:content';
+import { actividadesVisibles } from '../../lib/actividades';
 import Base from '../../layouts/Base.astro';
 import EncabezadoPagina from '../../components/ui/EncabezadoPagina.astro';
 import Icono from '../../components/ui/Icono.astro';
@@ -8,7 +9,7 @@ import { MODALIDADES, TIPOS_ACTIVIDAD } from '../../data/actividades';
 import { formatearRango } from '../../lib/fechas';
 
 export async function getStaticPaths() {
-  const actividades = await getCollection('actividades');
+  const actividades = await actividadesVisibles();
   return actividades.map((actividad) => ({ params: { id: actividad.id }, props: { actividad } }));
 }
 

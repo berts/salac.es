@@ -10,7 +10,7 @@ lugar: Zaragoza (sede por confirmar)
 destinatarios: Socios y profesionales del laboratorio clínico.
 acreditacion:
   estado: solicitada
-placeholder: true
+borrador: true
 ---
 
 **Actividad de ejemplo.** Fecha, sede y programa pendientes de aprobación por la Junta Directiva.

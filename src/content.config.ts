@@ -89,6 +89,8 @@ const actividades = defineCollection({
       .default({ estado: 'no-solicitada' }),
     organizacion: z.string().optional(),
     documentos: z.array(z.object({ titulo: z.string(), url: z.string() })).default([]),
+    // Borrador: no se publica (solo se ve en desarrollo, marcado como tal)
+    borrador: z.boolean().default(false),
     placeholder: z.boolean().default(false),
   }),
 });

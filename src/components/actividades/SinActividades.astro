@@ -1,0 +1,91 @@
+---
+// Ficha que sustituye a la agenda cuando no hay actividades programadas.
+// La gradilla con huecos vacíos, en los colores de las líneas de actuación, sigue el concepto de la web.
+import Icono from '../ui/Icono.astro';
+import { LINEAS } from '../../data/lineas';
+
+interface Props {
+  nivel?: 'h2' | 'h3';
+}
+
+const { nivel: Titulo = 'h3' } = Astro.props;
+const colores = Object.values(LINEAS).map((l) => l.color);
+---
+
+<article class="sin-actividades">
+  <svg class="sin-actividades__gradilla" viewBox="0 0 120 64" aria-hidden="true">
+    {
+      colores.map((color, i) => (
+        <g transform={`translate(${12 + i * 26} 6)`}>
+          <rect width="16" height="9" rx="3" fill="none" stroke={color} stroke-width="2" stroke-dasharray="3 2.5" />
+          <rect y="12" width="16" height="36" rx="8" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.28" />
+        </g>
+      ))
+    }
+    <rect x="4" y="44" width="112" height="7" rx="2" fill="currentColor" opacity="0.14" />
+  </svg>
+  <div class="sin-actividades__texto">
+    <Titulo class="sin-actividades__titulo">No hay actividades programadas</Titulo>
+    <p>
+      Las próximas jornadas, sesiones y cursos se publicarán aquí en cuanto se convoquen.
+    </p>
+    <p class="sin-actividades__acciones">
+      <a href="/socios/" class="boton">Hazte socio</a>
+      <a href="/contacto/">Proponer una actividad <Icono nombre="flecha" tamano={16} /></a>
+    </p>
+  </div>
+</article>
+
+<style>
+  .sin-actividades {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: var(--esp-6) var(--esp-8);
+    align-items: center;
+    padding: var(--esp-8);
+    background: var(--color-superficie);
+    border-radius: var(--radio-md);
+    box-shadow: inset 0 0 0 1px var(--color-linea);
+    color: var(--color-tinta);
+  }
+
+  .sin-actividades__gradilla {
+    width: 100%;
+    height: auto;
+  }
+
+  .sin-actividades__titulo {
+    font-size: var(--texto-lg);
+    margin-bottom: var(--esp-2);
+  }
+
+  .sin-actividades__texto > p {
+    max-width: 56ch;
+    color: var(--color-tinta-suave);
+  }
+
+  .sin-actividades__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--esp-3) var(--esp-6);
+    margin-top: var(--esp-4);
+  }
+
+  .sin-actividades__acciones a:not(.boton) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--esp-1);
+    font-weight: 700;
+  }
+
+  @media (max-width: 36rem) {
+    .sin-actividades {
+      grid-template-columns: 1fr;
+      padding: var(--esp-6);
+    }
+    .sin-actividades__gradilla {
+      max-width: 8rem;
+    }
+  }
+</style>

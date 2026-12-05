@@ -8,7 +8,7 @@ horario: 17:00–18:30 (hora peninsular)
 modalidad: en-linea
 lugar: Enlace a las personas inscritas
 destinatarios: Residentes y tutores de especialidades del laboratorio clínico.
-placeholder: true
+borrador: true
 ---
 
 **Actividad de ejemplo.** Programa y ponentes pendientes de confirmar.

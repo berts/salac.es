@@ -11,7 +11,7 @@ interface Props {
 }
 
 const { actividad, nivel: Titulo = 'h3' } = Astro.props;
-const { title, description, tipo, linea, inicio, fin, modalidad, lugar } = actividad.data;
+const { title, description, tipo, linea, inicio, fin, modalidad, lugar, borrador } = actividad.data;
 const color = linea ? LINEAS[linea].color : 'var(--color-linea-fuerte)';
 const fmtMes = new Intl.DateTimeFormat('es-ES', { month: 'short', timeZone: 'UTC' });
 ---
@@ -23,6 +23,7 @@ const fmtMes = new Intl.DateTimeFormat('es-ES', { month: 'short', timeZone: 'UTC
   </time>
   <div class="actividad__cuerpo">
     <p class="actividad__tipo">
+      {borrador && <span class="actividad__borrador">Borrador</span>}
       {TIPOS_ACTIVIDAD[tipo]}{linea && <span> · {LINEAS[linea].nombre}</span>}
     </p>
     <Titulo class="actividad__titulo"><a href={`/actividades/${actividad.id}/`}>{title}</a></Titulo>
@@ -35,6 +36,15 @@ const fmtMes = new Intl.DateTimeFormat('es-ES', { month: 'short', timeZone: 'UTC
 </article>
 
 <style>
+  .actividad__borrador {
+    margin-right: var(--esp-2);
+    padding: 0.05rem 0.45rem;
+    border-radius: var(--radio-sm);
+    background: var(--color-aviso-fondo);
+    color: var(--color-aviso);
+    font-weight: 700;
+  }
+
   .actividad {
     position: relative;
     display: grid;

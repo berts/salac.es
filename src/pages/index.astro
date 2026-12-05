@@ -1,14 +1,15 @@
 ---
-import { getCollection } from 'astro:content';
+import { actividadesVisibles } from '../lib/actividades';
 import Base from '../layouts/Base.astro';
 import Figura from '../components/ui/Figura.astro';
 import Icono from '../components/ui/Icono.astro';
+import SinActividades from '../components/actividades/SinActividades.astro';
 import TarjetaActividad from '../components/actividades/TarjetaActividad.astro';
 import { LINEAS, type ClaveLinea } from '../data/lineas';
 import { HAZTE_SOCIO, SITIO } from '../data/site';
 import { separarEventos } from '../lib/fechas';
 
-const actividades = (await getCollection('actividades')).map((a) => ({ ...a, evento: { inicio: a.data.inicio, fin: a.data.fin } }));
+const actividades = (await actividadesVisibles()).map((a) => ({ ...a, evento: { inicio: a.data.inicio, fin: a.data.fin } }));
 const { proximos } = separarEventos(actividades, new Date());
 const lineas = Object.keys(LINEAS) as ClaveLinea[];
 ---
@@ -63,19 +64,19 @@ const lineas = Object.keys(LINEAS) as ClaveLinea[];
     </ul>
   </section>
 
-  {
-    proximos.length > 0 && (
-      <section class="contenedor bloque" aria-labelledby="agenda-titulo">
-        <div class="bloque__cabecera">
-          <h2 id="agenda-titulo">Próximas actividades</h2>
-          <a href="/actividades/" class="enlace-flecha">Toda la agenda <Icono nombre="flecha" tamano={18} /></a>
-        </div>
-        <div class="agenda">
-          {proximos.slice(0, 3).map((a) => <TarjetaActividad actividad={a} />)}
-        </div>
-      </section>
-    )
-  }
+  <section class="contenedor bloque" aria-labelledby="agenda-titulo">
+    <div class="bloque__cabecera">
+      <h2 id="agenda-titulo">Próximas actividades</h2>
+      {proximos.length > 0 && <a href="/actividades/" class="enlace-flecha">Toda la agenda <Icono nombre="flecha" tamano={18} /></a>}
+    </div>
+    {
+      proximos.length > 0 ? (
+        <div class="agenda">{proximos.slice(0, 3).map((a) => <TarjetaActividad actividad={a} />)}</div>
+      ) : (
+        <SinActividades />
+      )
+    }
+  </section>
 
   <section class="contenedor bloque cierre" aria-labelledby="cierre-titulo">
     <Figura imagen="laboratorio" ancho={1000} alto={760} class="cierre__imagen" />
@@ -199,6 +200,7 @@ const lineas = Object.keys(LINEAS) as ClaveLinea[];
   }
 
   .bloque__cabecera {
+    margin-bottom: var(--esp-8);
     display: flex;
     justify-content: space-between;
     align-items: baseline;
@@ -237,7 +239,6 @@ const lineas = Object.keys(LINEAS) as ClaveLinea[];
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
     gap: var(--esp-4);
-    margin-top: var(--esp-8);
   }
 
   .cierre {
