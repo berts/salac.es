@@ -50,6 +50,9 @@ const procedencia =
       ? `Adaptado por SALAC a partir de ${ATRIBUCION_LTO.nombre}`
       : `Fuente: ${ATRIBUCION_LTO.nombre}`;
 
+// Las fichas importadas sin adaptar solo tienen como fuente el propio original, ya enlazado
+const mostrarFuentes = d.origen.fuente === 'salac' || d.origen.adaptada;
+
 const migas = [
   { href: '/recursos/', texto: 'Recursos' },
   { href: '/recursos/pruebas-de-laboratorio/', texto: 'Pruebas de laboratorio' },
@@ -87,6 +90,18 @@ const migas = [
         mostrarProvisional && (
           <p class="provisional">
             <Icono nombre="alerta" tamano={18} /> Texto de ejemplo pendiente de revisión por SALAC.
+          </p>
+        )
+      }
+
+      {
+        d.revision.estado === 'pendiente' && (
+          <p class="provisional" role="note">
+            <Icono nombre="alerta" tamano={18} />
+            <span>
+              <strong>Borrador pendiente de revisión por SALAC.</strong> El contenido de esta ficha todavía no ha sido validado por la
+              Sociedad.
+            </span>
           </p>
         )
       }
@@ -184,11 +199,15 @@ const migas = [
                 Ver la ficha original <Icono nombre="enlace" tamano={16} />
               </a>
             </>
-          ) : (
+          ) : null
+        }
+        {
+          mostrarFuentes && (
             <>
               <p>
                 {d.revision.autor} · <time datetime={fechaIso(d.revision.fecha)}>{formatearFecha(d.revision.fecha)}</time>
               </p>
+              <h4 class="revision__subtitulo">Fuentes consultadas</h4>
               <ul>
                 {d.revision.fuentes.map((f) => <li>{f.url ? <a href={f.url} rel="noopener">{f.titulo}</a> : f.titulo}</li>)}
               </ul>
@@ -307,6 +326,10 @@ const migas = [
     border-radius: var(--radio-sm);
     font-size: var(--texto-sm);
     font-weight: 700;
+  }
+
+  .provisional span {
+    font-weight: 400;
   }
 
   /* Aspectos generales */
@@ -519,6 +542,13 @@ const migas = [
   .revision ul {
     margin: 0;
     padding-left: 1.1em;
+  }
+
+  .revision__subtitulo {
+    margin: var(--esp-2) 0 0;
+    font: inherit;
+    font-weight: 700;
+    color: var(--color-tinta);
   }
 
   .revision__original {

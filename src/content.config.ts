@@ -49,6 +49,8 @@ const pruebas = defineCollection({
     revision: z.object({
       autor: z.string().min(3),
       fecha: z.coerce.date(),
+      // pendiente = redactada pero aún sin validar por SALAC: se avisa en la ficha y bloquea el lanzamiento
+      estado: z.enum(['pendiente', 'revisada']).default('revisada'),
       fuentes: z.array(z.object({ titulo: z.string(), url: z.url().optional() })).min(1),
     }),
     placeholder: z.boolean().default(false),

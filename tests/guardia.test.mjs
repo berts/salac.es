@@ -48,4 +48,19 @@ describe('detectarProvisionales', () => {
     });
     expect(resultado).toEqual([{ ruta: 'site.ts', motivo: 'dato marcado como PENDIENTE' }]);
   });
+
+  test('detecta fichas con revision.estado pendiente', () => {
+    const texto = md('title: A\nrevision:\n  autor: "SALAC"\n  estado: "pendiente"');
+    expect(detectarProvisionales({ contenidos: [{ ruta: 'a.md', texto }], imagenesProvisionales: [], datos: [] })).toEqual([
+      { ruta: 'a.md', motivo: 'ficha pendiente de revisión por SALAC' },
+    ]);
+  });
+
+  test('no marca fichas revisadas ni las que no declaran estado', () => {
+    const contenidos = [
+      { ruta: 'a.md', texto: md('title: A\nrevision:\n  estado: revisada') },
+      { ruta: 'b.md', texto: md('title: B', 'estado: pendiente') },
+    ];
+    expect(detectarProvisionales({ contenidos, imagenesProvisionales: [], datos: [] })).toEqual([]);
+  });
 });
