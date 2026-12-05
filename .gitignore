@@ -1,0 +1,28 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+
+# environment
+.env
+.env.*
+!.env.example
+
+# cloudflare / wrangler
+.wrangler/
+.dev.vars
+
+# OS / editor
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+
+# herramientas locales
+.remember/
+playwright-report/
+test-results/
