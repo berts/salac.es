@@ -7,12 +7,29 @@ El contenido **no se descarga de su web**: se importa desde una exportación que
 > AACC/ADLM), texto exacto de atribución (`src/data/atribucion.ts`, marcado PENDIENTE) y si hay que enlazar
 > cada ficha original (el sitio ya lo hace).
 
+## Formatos de entrada
+
+El importador detecta el formato automáticamente:
+
+1. **Exportación según el contrato** de abajo (array JSON).
+2. **Descarga de las fichas de labtestsonline.es** (`{ source, scraped_at, tests: [...] }`, con `sections[]`), que
+   `scripts/lto/desde-web.mjs` convierte al contrato:
+   - repara textos con codificación rota (UTF-8 leído como MacRoman, «¬øQu√©»);
+   - «Aspectos generales» → las cuatro preguntas fijas; el resto de secciones, en Markdown y en su orden (sin «Enlaces»);
+   - enlaces del texto a otras pruebas → enlaces a nuestro catálogo; glosario y webs externas, como texto;
+   - páginas que solo redirigen («Ver …») → nombre alternativo de la prueba destino;
+   - nombres de enfermedad normalizados por su URL (se elige la grafía más frecuente);
+   - **las imágenes se omiten** (están alojadas en Lab Tests Online) y se avisa del número.
+
+Importación inicial: 5 de diciembre de 2026, 334 fichas (descarga de 335 páginas, una era redirección).
+
 ## Uso
 
 ```bash
 npm run importar:lto -- ruta/exportacion.json --seco   # simulación: qué crearía y avisos
 npm run importar:lto -- ruta/exportacion.json          # escribe en src/content/pruebas/
 npm run build                                          # valida esquema y referencias
+npm run check:enlaces                                  # comprueba los enlaces internos de dist/
 ```
 
 - Las fichas propias de SALAC (`origen.fuente: salac`) **nunca se sobrescriben**.

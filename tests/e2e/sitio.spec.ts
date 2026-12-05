@@ -87,12 +87,12 @@ test.describe('sin JavaScript', () => {
 });
 
 test('el buscador del catálogo filtra sin tildes y admite ?q=', async ({ page }) => {
-  await page.goto('/recursos/pruebas-de-laboratorio/catalogo/?q=COAGULACION');
-  await expect(page.getByRole('link', { name: /Pruebas de coagulación/ })).toBeVisible();
+  await page.goto('/recursos/pruebas-de-laboratorio/catalogo/?q=PROTROMBINA');
+  await expect(page.getByRole('link', { name: /Tiempo de protrombina/ })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Hemograma', exact: true })).toBeHidden();
   await page.getByLabel('Buscar una prueba').fill('zzzz');
   await expect(page.getByText('No hay ninguna prueba con ese nombre')).toBeVisible();
-  await page.getByLabel('Buscar una prueba').fill('glucemia');
+  await page.getByLabel('Buscar una prueba').fill('azucar en sangre');
   await expect(page.getByRole('link', { name: 'Glucosa', exact: true })).toBeVisible();
 });
 
@@ -100,6 +100,6 @@ test('la ficha muestra los aspectos generales y enlaza el índice de enfermedade
   await page.goto('/recursos/pruebas-de-laboratorio/catalogo/glucosa/');
   await expect(page.getByRole('heading', { name: 'Aspectos generales' })).toBeVisible();
   await expect(page.getByText('¿Qué muestra se requiere?')).toBeVisible();
-  await page.getByRole('link', { name: 'Diabetes' }).click();
+  await page.getByRole('complementary').getByRole('link', { name: 'Diabetes', exact: true }).click();
   await expect(page).toHaveURL(/enfermedades\/#diabetes$/);
 });

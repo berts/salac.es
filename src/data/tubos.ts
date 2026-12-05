@@ -11,7 +11,7 @@ export const TUBOS = {
     uso: 'Coagulación: tiempo de protrombina (INR), TTPA, fibrinógeno.',
     detalle: 'Debe llenarse hasta la marca: la proporción sangre/anticoagulante (9:1) altera el resultado si no es exacta.',
     color: 'var(--tapon-azul-claro)',
-    ficha: 'coagulacion',
+    ficha: 'tiempo-de-protrombina-tp-y-ratio-internacional-normalizada-inr',
   },
   oro: {
     nombre: 'Tapón amarillo / oro',

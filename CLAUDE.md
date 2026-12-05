@@ -11,7 +11,7 @@ Todo el código, los nombres y los textos están en español.
 
 - **Audiencia: profesionales del laboratorio clínico** (cambio tras el documento de contenidos; antes era divulgativa). «Hazte socio» siempre visible en la cabecera.
 - **Divulgación** reubicada en Recursos → Pruebas de laboratorio (`/recursos/pruebas-de-laboratorio/`), incluida la gradilla de tubos. **Tono neutro** (decisión 2026-12-05): no usar «pacientes» como etiqueta ni tutear con instrucciones; registro impersonal de información general («lo habitual es…», «prevalecen las indicaciones del centro»), para que no parezca consejo médico.
-- **Catálogo de pruebas** (colección `pruebas`, `/recursos/pruebas-de-laboratorio/catalogo/`) con el modelo de Lab Tests Online España (A–Z, buscador, «Aspectos generales», índice de enfermedades). SEMEDLAB ha autorizado reproducir su contenido (2026-12-05): se importa **solo desde la exportación que facilite SEMEDLAB** (`npm run importar:lto`, contrato en `docs/importacion-lto.md`), nunca descargando su web. Las fichas `origen.fuente: salac` no se sobrescriben. Texto de atribución en `src/data/atribucion.ts` (PENDIENTE de confirmar por escrito).
+- **Catálogo de pruebas** (colección `pruebas`, `/recursos/pruebas-de-laboratorio/catalogo/`) con el modelo de Lab Tests Online España (A–Z, buscador, «Aspectos generales», índice de enfermedades). SEMEDLAB ha autorizado reproducir su contenido (2026-12-05): se importa **solo desde la exportación que facilite SEMEDLAB** (`npm run importar:lto`, contrato en `docs/importacion-lto.md`), nunca descargando su web. Las fichas `origen.fuente: salac` y las `origen.adaptada: true` no se sobrescriben. Importadas 334 fichas el 2026-12-05 (descarga facilitada por el usuario). Tras reimportar: `npm run build && npm run check:enlaces`. Texto de atribución en `src/data/atribucion.ts` (PENDIENTE de confirmar por escrito).
 - **Contacto y alta de socios por `mailto:`** hasta que exista el buzón institucional; el formulario (Pages Function + Turnstile) es fase 2.
 - **No crear secciones vacías**: Recursos solo lista lo que existe; Actualidad, grupos de trabajo y área privada son fase 2. La agenda de la portada se oculta si no hay actividades.
 - **Contenido sanitario**: cada ficha exige `revision.autor`, `revision.fecha` y `revision.fuentes` (Zod en `src/content.config.ts`). Nunca interpretar resultados individuales; mantener el `AvisoSanitario`.
@@ -29,5 +29,5 @@ Todo el código, los nombres y los textos están en español.
 
 ## Comandos
 
-`npm run dev` · `npm test` · `npm run importar:lto -- <json> [--seco]` · `npm run test:e2e` · `npm run build` · `npm run check:placeholders`
+`npm run dev` · `npm test` · `npm run check:enlaces` · `npm run importar:lto -- <json> [--seco]` · `npm run test:e2e` · `npm run build` · `npm run check:placeholders`
 Capturas de revisión: `node scripts/capturas.mjs <carpeta> / /ruta/` (con `astro preview` en marcha).

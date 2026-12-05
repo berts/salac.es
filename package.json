@@ -14,7 +14,8 @@
     "test": "vitest run",
     "check:placeholders": "node scripts/guardia-lanzamiento.mjs",
     "test:e2e": "playwright test",
-    "importar:lto": "node scripts/importar-lto.mjs"
+    "importar:lto": "node scripts/importar-lto.mjs",
+    "check:enlaces": "node scripts/comprobar-enlaces.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",

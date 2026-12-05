@@ -26,12 +26,14 @@ const relacionadas = await getEntries(d.relacionadas);
 const mostrarProvisional = d.placeholder && import.meta.env.PUBLIC_LANZADO !== 'true';
 
 // «Aspectos generales»: las cuatro preguntas rápidas del modelo de Lab Tests Online
-const generales: { icono: NombreIcono; titulo: string; texto: string }[] = [
-  { icono: 'info', titulo: '¿Por qué hacer el análisis?', texto: d.general.porQue },
-  { icono: 'calendario', titulo: '¿Cuándo hacer el análisis?', texto: d.general.cuando },
-  { icono: 'gota', titulo: '¿Qué muestra se requiere?', texto: d.general.muestra },
-  { icono: 'reloj', titulo: '¿Es necesaria alguna preparación previa?', texto: d.general.preparacion },
-];
+const generales = (
+  [
+    { icono: 'info', titulo: '¿Por qué hacer el análisis?', texto: d.general.porQue },
+    { icono: 'calendario', titulo: '¿Cuándo hacer el análisis?', texto: d.general.cuando },
+    { icono: 'gota', titulo: '¿Qué muestra se requiere?', texto: d.general.muestra },
+    { icono: 'reloj', titulo: '¿Es necesaria alguna preparación previa?', texto: d.general.preparacion },
+  ] satisfies { icono: NombreIcono; titulo: string; texto?: string }[]
+).filter((g): g is typeof g & { texto: string } => Boolean(g.texto));
 const migas = [
   { href: '/recursos/', texto: 'Recursos' },
   { href: '/recursos/pruebas-de-laboratorio/', texto: 'Pruebas de laboratorio' },
@@ -71,6 +73,7 @@ const migas = [
         )
       }
 
+      {generales.length > 0 && (
       <section aria-labelledby="generales-titulo">
         <h2 id="generales-titulo" class="ficha__h2">Aspectos generales</h2>
         <dl class="generales">
@@ -87,6 +90,7 @@ const migas = [
           }
         </dl>
       </section>
+      )}
 
       <article class="prosa">
         <Content />

@@ -78,3 +78,32 @@ describe('transformarExportacion', () => {
   });
 });
 
+
+describe('transformarExportacion · formato flexible', () => {
+  const base = {
+    titulo: 'Prueba libre',
+    resumen: 'Registro inventado sin las cuatro preguntas fijas, solo con secciones libres.',
+    url: 'https://www.labtestsonline.es/tests/prueba-libre',
+    actualizado: '2025-01-01',
+    formato: 'markdown',
+  };
+
+  test('admite secciones libres y omite «general» si no hay aspectos generales', () => {
+    const { fichas } = transformarExportacion(
+      [{ ...base, secciones: [{ contenido: 'Introducción.' }, { titulo: 'Detalles', contenido: '- uno\n- dos' }] }],
+      new Map(),
+    );
+    const c = fichas[0].contenido;
+    expect(c).not.toContain('general:');
+    expect(c).toContain('---\n\nIntroducción.\n\n## Detalles\n\n- uno\n- dos\n');
+  });
+
+  test('incluye solo los aspectos generales presentes', () => {
+    const { fichas } = transformarExportacion([{ ...base, aspectosGenerales: { muestra: 'Sangre.' } }], new Map());
+    expect(fichas[0].contenido).toContain('general:\n  muestra: "Sangre."\nrelacionadas');
+  });
+
+  test('rechaza una ficha sin contenido', () => {
+    expect(() => transformarExportacion([base], new Map())).toThrow(/sin contenido|no tiene contenido/);
+  });
+});

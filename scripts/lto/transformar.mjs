@@ -18,12 +18,20 @@ const Registro = z.object({
   url: z.url(),
   actualizado: z.iso.date(),
   formato: z.enum(['html', 'markdown']).default('html'),
-  aspectosGenerales: z.object({ porQue: texto, cuando: texto, muestra: texto, preparacion: texto }),
-  queSeAnaliza: texto,
+  aspectosGenerales: z
+    .object({ porQue: texto.optional(), cuando: texto.optional(), muestra: texto.optional(), preparacion: texto.optional() })
+    .optional(),
+  queSeAnaliza: texto.optional(),
   preguntasComunes: z.array(z.object({ pregunta: texto, respuesta: texto })).default([]),
+  // Secciones libres, tras las anteriores; sin título = texto introductorio
+  secciones: z.array(z.object({ titulo: texto.optional(), contenido: texto })).default([]),
   relacionadas: z.array(texto).default([]),
   enfermedades: z.array(texto).default([]),
+}).refine((r) => r.queSeAnaliza || r.preguntasComunes.length || r.secciones.length || r.aspectosGenerales, {
+  message: 'la ficha no tiene contenido',
 });
+
+const CAMPOS_GENERALES = ['porQue', 'cuando', 'muestra', 'preparacion'];
 
 const aMarkdown = (valor, formato) => (formato === 'html' ? turndown.turndown(valor) : valor).trim();
 
@@ -53,7 +61,7 @@ function validar(registros) {
   });
 }
 
-function componer(r, id, relacionadas) {
+function componer(r, relacionadas) {
   const f = r.formato;
   const g = r.aspectosGenerales;
   const frontmatter = [
@@ -61,11 +69,9 @@ function componer(r, id, relacionadas) {
     `alias: ${yaml(r.alias)}`,
     ...(r.nombreSistematico ? [`nombreSistematico: ${yaml(r.nombreSistematico)}`] : []),
     `description: ${yaml(recortar(aTextoPlano(r.resumen, f)))}`,
-    'general:',
-    `  porQue: ${yaml(aTextoPlano(g.porQue, f))}`,
-    `  cuando: ${yaml(aTextoPlano(g.cuando, f))}`,
-    `  muestra: ${yaml(aTextoPlano(g.muestra, f))}`,
-    `  preparacion: ${yaml(aTextoPlano(g.preparacion, f))}`,
+    ...(g && CAMPOS_GENERALES.some((c) => g[c])
+      ? ['general:', ...CAMPOS_GENERALES.filter((c) => g[c]).map((c) => `  ${c}: ${yaml(aTextoPlano(g[c], f))}`)]
+      : []),
     `relacionadas: ${yaml(relacionadas)}`,
     `enfermedades: ${yaml(r.enfermedades)}`,
     'origen:',
@@ -82,7 +88,9 @@ function componer(r, id, relacionadas) {
   const preguntas = r.preguntasComunes.length
     ? ['## Preguntas comunes', ...r.preguntasComunes.flatMap((p) => [`### ${aTextoPlano(p.pregunta, f)}`, aMarkdown(p.respuesta, f)])]
     : [];
-  const cuerpo = ['## ¿Qué es lo que se analiza?', aMarkdown(r.queSeAnaliza, f), ...preguntas].join('\n\n');
+  const analiza = r.queSeAnaliza ? ['## ¿Qué es lo que se analiza?', aMarkdown(r.queSeAnaliza, f)] : [];
+  const libres = r.secciones.flatMap((sec) => [...(sec.titulo ? [`## ${aTextoPlano(sec.titulo, f)}`] : []), aMarkdown(sec.contenido, f)]);
+  const cuerpo = [...analiza, ...preguntas, ...libres].join('\n\n');
   return `---\n${frontmatter.join('\n')}\n---\n\n${cuerpo}\n`;
 }
 
@@ -125,7 +133,7 @@ export function transformarExportacion(registros, existentes) {
       if (destino && destino !== id) relacionadas.push(destino);
       else if (!destino) avisos.push(`${id}: relacionada desconocida «${ref}», se omite`);
     }
-    fichas.push({ id, contenido: componer(r, id, [...new Set(relacionadas)]) });
+    fichas.push({ id, contenido: componer(r, [...new Set(relacionadas)]) });
   }
   return { fichas, avisos };
 }

@@ -1,10 +1,11 @@
 // Importa la exportación de Lab Tests Online España facilitada por SEMEDLAB.
-// Uso: npm run importar:lto -- <exportacion.json> [--seco]
+// Uso: npm run importar:lto -- <exportacion.json | descarga.json> [--seco]
 //   --seco  muestra lo que haría sin escribir ficheros.
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { transformarExportacion } from './lto/transformar.mjs';
+import { convertirDescarga } from './lto/desde-web.mjs';
 
 const DIR_PRUEBAS = fileURLToPath(new URL('../src/content/pruebas/', import.meta.url));
 
@@ -31,9 +32,19 @@ const seco = opciones.includes('--seco');
 
 try {
   const datos = JSON.parse(await readFile(ruta, 'utf8'));
-  if (!Array.isArray(datos)) throw new Error('La exportación debe ser un array JSON de pruebas.');
+  // Dos formatos: el contrato de docs/importacion-lto.md (array) o la descarga de la web ({ tests: [...] })
+  const previos = [];
+  let registros = datos;
+  if (!Array.isArray(datos)) {
+    const convertido = convertirDescarga(datos);
+    registros = convertido.registros;
+    previos.push(...convertido.avisos);
+    console.log(`Descarga de Lab Tests Online: ${registros.length} fichas.`);
+  }
   const existentes = await fichasExistentes();
-  const { fichas, avisos } = transformarExportacion(datos, existentes);
+  const resultado = transformarExportacion(registros, existentes);
+  const fichas = resultado.fichas;
+  const avisos = [...previos, ...resultado.avisos];
 
   if (!seco) await Promise.all(fichas.map((f) => writeFile(join(DIR_PRUEBAS, `${f.id}.md`), f.contenido)));
 

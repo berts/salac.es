@@ -7,10 +7,11 @@ import AvisoSanitario from '../../../components/ui/AvisoSanitario.astro';
 import Icono from '../../../components/ui/Icono.astro';
 import Gradilla from '../../../components/divulgacion/Gradilla.astro';
 import type { NombreIcono } from '../../../components/ui/iconos';
-import { ordenarEs } from '../../../lib/catalogo';
+import { PRUEBAS_FRECUENTES } from '../../../data/destacadas';
 
 const pruebas = await getCollection('pruebas');
-const destacadas = ordenarEs(pruebas.filter((p) => p.data.destacada), (p) => p.data.title).slice(0, 6);
+const porId = new Map(pruebas.map((p) => [p.id, p]));
+const destacadas = PRUEBAS_FRECUENTES.flatMap((id) => porId.get(id) ?? []);
 
 const accesos: { href: string; titulo: string; texto: string; icono: NombreIcono }[] = [
   { href: '/recursos/pruebas-de-laboratorio/catalogo/', titulo: 'Pruebas de la A a la Z', texto: `${pruebas.length} pruebas explicadas`, icono: 'libro' },
@@ -61,7 +62,7 @@ const accesos: { href: string; titulo: string; texto: string; icono: NombreIcono
     {
       destacadas.length > 0 && (
         <section class="bloque" aria-labelledby="destacadas-titulo">
-          <h2 id="destacadas-titulo">Pruebas más consultadas</h2>
+          <h2 id="destacadas-titulo">Pruebas frecuentes</h2>
           <div class="destacadas">{destacadas.map((prueba) => <TarjetaFicha prueba={prueba} />)}</div>
         </section>
       )

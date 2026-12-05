@@ -24,15 +24,17 @@ const pruebas = defineCollection({
     area: z.enum(claves(AREAS)).optional(),
     tubo: z.enum(claves(TUBOS)).optional(),
     ayunas: z.enum(['no', 'si', 'segun-centro']).optional(),
-    general: z.object({
-      porQue: z.string().min(1),
-      cuando: z.string().min(1),
-      muestra: z.string().min(1),
-      preparacion: z.string().min(1),
-    }),
+    // «Aspectos generales»: las cuatro preguntas rápidas; alguna ficha de Lab Tests Online no las tiene
+    general: z
+      .object({
+        porQue: z.string().min(1).optional(),
+        cuando: z.string().min(1).optional(),
+        muestra: z.string().min(1).optional(),
+        preparacion: z.string().min(1).optional(),
+      })
+      .default({}),
     relacionadas: z.array(reference('pruebas')).default([]),
     enfermedades: z.array(z.string()).default([]),
-    destacada: z.boolean().default(false),
     origen: z.discriminatedUnion('fuente', [
       z.object({ fuente: z.literal('salac') }),
       z.object({
