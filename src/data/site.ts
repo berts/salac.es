@@ -12,7 +12,8 @@ export const SITIO = {
     'SALAC reúne a profesionales del laboratorio clínico en Aragón para promover la formación, la colaboración, la calidad y la representación científica y profesional.',
   descripcionAmpliada:
     'SALAC es una sociedad científica y profesional de ámbito aragonés orientada al desarrollo del laboratorio clínico. Promueve actividades formativas, proyectos colaborativos, mejora de la calidad, participación de residentes e interlocución con instituciones y otras sociedades científicas.',
-  email: 'secretaria@salac.es', // PENDIENTE: buzón institucional definitivo (secretaria@ o contacto@)
+  // Nulo mientras no exista el buzón: la web lo muestra como pendiente y no enlaza ninguna dirección
+  email: null as string | null, // PENDIENTE: buzón institucional definitivo (secretaria@ o contacto@)
   domicilio: 'Por confirmar', // PENDIENTE: domicilio social que se publica
   cif: 'Por confirmar', // PENDIENTE: NIF de la asociación
   registro: 'Por confirmar', // PENDIENTE: número y sección registral

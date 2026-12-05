@@ -14,13 +14,25 @@ import { SITIO } from '../data/site';
   />
 
   <div class="contenedor contacto">
-    <a class="contacto__correo" href={`mailto:${SITIO.email}`}>
-      <Icono nombre="sobre" tamano={28} />
-      <span>
-        <span class="contacto__etiqueta">Correo electrónico</span>
-        <span class="contacto__valor">{SITIO.email}</span>
-      </span>
-    </a>
+    {
+      SITIO.email ? (
+        <a class="contacto__correo" href={`mailto:${SITIO.email}`}>
+          <Icono nombre="sobre" tamano={28} />
+          <span>
+            <span class="contacto__etiqueta">Correo electrónico</span>
+            <span class="contacto__valor">{SITIO.email}</span>
+          </span>
+        </a>
+      ) : (
+        <div class="contacto__dato">
+          <Icono nombre="sobre" tamano={28} />
+          <span>
+            <span class="contacto__etiqueta">Correo electrónico</span>
+            <span class="contacto__valor">Pendiente de confirmar</span>
+          </span>
+        </div>
+      )
+    }
     <div class="contacto__dato">
       <Icono nombre="ubicacion" tamano={28} />
       <span>

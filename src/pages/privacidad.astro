@@ -1,4 +1,5 @@
 ---
+import Correo from '../components/ui/Correo.astro';
 import PaginaTexto from '../layouts/PaginaTexto.astro';
 import { SITIO } from '../data/site';
 
@@ -45,7 +46,7 @@ const tratamientos = [
     <li><strong>Identidad:</strong> {SITIO.nombre} ({SITIO.siglas})</li>
     <li><strong>NIF:</strong> {SITIO.cif}</li>
     <li><strong>Domicilio:</strong> {SITIO.domicilio}</li>
-    <li><strong>Correo electrónico:</strong> <a href={`mailto:${SITIO.email}`}>{SITIO.email}</a></li>
+    <li><strong>Correo electrónico:</strong> <Correo /></li>
   </ul>
   <p>
     Esta web no tiene formularios, áreas de registro ni herramientas de seguimiento. Los datos personales solo llegan a
@@ -95,7 +96,7 @@ const tratamientos = [
     la licitud del tratamiento anterior.
   </p>
   <p>
-    La solicitud se dirige a <a href={`mailto:${SITIO.email}`}>{SITIO.email}</a> o por correo postal al domicilio de la
+    La solicitud se dirige a <Correo /> o por correo postal al domicilio de la
     Sociedad, indicando el derecho que se ejerce. La Sociedad puede pedir que se acredite la identidad. La respuesta se
     da en el plazo de un mes, prorrogable dos meses más cuando la complejidad o el número de solicitudes lo requiera,
     informando de la prórroga dentro del primer mes.

@@ -1,6 +1,6 @@
 ---
+import Correo from '../components/ui/Correo.astro';
 import PaginaTexto from '../layouts/PaginaTexto.astro';
-import { SITIO } from '../data/site';
 ---
 
 <PaginaTexto titulo="Accesibilidad" descripcion="Compromiso de accesibilidad de la web de la SALAC." actualizado="5 de diciembre de 2026">
@@ -13,5 +13,5 @@ import { SITIO } from '../data/site';
     <li>Respeto a la preferencia de movimiento reducido del sistema.</li>
   </ul>
   <h2>¿Has encontrado una barrera?</h2>
-  <p>Escríbenos a <a href={`mailto:${SITIO.email}`}>{SITIO.email}</a> indicando la página y el problema, y lo revisaremos.</p>
+  <p>Escríbenos a <Correo /> indicando la página y el problema, y lo revisaremos.</p>
 </PaginaTexto>

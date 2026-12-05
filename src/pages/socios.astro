@@ -50,9 +50,15 @@ const asunto = encodeURIComponent('Solicitud de incorporación a SALAC');
       <ul>
         {datosSolicitud.map((d) => <li>{d}</li>)}
       </ul>
-      <a class="boton" href={`mailto:${SITIO.email}?subject=${asunto}`}>
-        <Icono nombre="sobre" tamano={20} /> Enviar solicitud por correo
-      </a>
+      {
+        SITIO.email ? (
+          <a class="boton" href={`mailto:${SITIO.email}?subject=${asunto}`}>
+            <Icono nombre="sobre" tamano={20} /> Enviar solicitud por correo
+          </a>
+        ) : (
+          <p class="nota nota--pendiente">La dirección de correo para enviar la solicitud se publicará en cuanto esté confirmada.</p>
+        )
+      }
       <p class="solicitud__privacidad">
         No envíes documentos de identidad ni datos de salud. Trataremos tus datos solo para gestionar la solicitud, según la
         <a href="/privacidad/">política de privacidad</a>.

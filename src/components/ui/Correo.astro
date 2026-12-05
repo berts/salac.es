@@ -1,0 +1,14 @@
+---
+// Correo de contacto de la Sociedad. Mientras el buzón institucional no esté confirmado
+// (SITIO.email nulo) se indica como pendiente en lugar de enlazar una dirección provisional.
+import { SITIO } from '../../data/site';
+---
+
+{SITIO.email ? <a href={`mailto:${SITIO.email}`}>{SITIO.email}</a> : <span class="correo-pendiente">[correo pendiente de confirmar]</span>}
+
+<style>
+  .correo-pendiente {
+    color: var(--color-tinta-suave);
+    font-style: italic;
+  }
+</style>

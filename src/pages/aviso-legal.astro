@@ -1,4 +1,5 @@
 ---
+import Correo from '../components/ui/Correo.astro';
 import PaginaTexto from '../layouts/PaginaTexto.astro';
 import { SITIO } from '../data/site';
 import { ATRIBUCION_LTO } from '../data/atribucion';
@@ -19,7 +20,7 @@ import { ATRIBUCION_LTO } from '../data/atribucion';
     <li><strong>NIF:</strong> {SITIO.cif}</li>
     <li><strong>Domicilio:</strong> {SITIO.domicilio}</li>
     <li><strong>Inscripción:</strong> {SITIO.registro}</li>
-    <li><strong>Correo electrónico:</strong> <a href={`mailto:${SITIO.email}`}>{SITIO.email}</a></li>
+    <li><strong>Correo electrónico:</strong> <Correo /></li>
   </ul>
 
   <h2>Objeto y aceptación</h2>
