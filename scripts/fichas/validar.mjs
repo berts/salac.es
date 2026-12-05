@@ -21,8 +21,15 @@ const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/;
 const palabra = (terminos) => new RegExp(`(?<!\\p{L})(?:${terminos})(?!\\p{L})`, 'iu');
 const PACIENTE = palabra('pacientes?');
 const TUTEO = palabra('tú|tu|tus|te|ti|contigo|usted|ustedes');
-const UNIDADES = ['mg/dL', 'g/dL', 'g/L', 'mmol/L', 'µmol/L', 'umol/L', 'ng/mL', 'pg/mL', 'µg/dL', 'mUI/L', 'µUI/mL', 'UI/L', 'U/L', 'fL', 'pg'];
-const CIFRA = new RegExp(`\\d+(?:[.,]\\d+)?\\s*(?:${UNIDADES.map((u) => u.replace('/', '\\/')).join('|')})(?![\\p{L}/])`, 'iu');
+// Cifras que parecen valores de referencia o umbrales:
+//  - un número con una unidad de laboratorio («120 mg/dL», «5,5 mEq/L», «150 × 10^9/L», «90 fL»)
+//  - un número precedido de un comparativo («por encima de 200», «superior al 6,5 %»),
+//    salvo que cuente tiempo o casos («más de 8 horas», «menos de 1 de cada 10»)
+const NUMERO = String.raw`\d+(?:[.,]\d+)?`;
+const CON_UNIDAD = String.raw`${NUMERO}\s*(?:[×x]\s*10|[\p{L}µμ]+\/[\p{L}\d]|(?:fL|pg)(?![\p{L}/]))`;
+const COMPARATIVO = String.raw`(?:por encima|por debajo|superior(?:es)?|inferior(?:es)?|mayor(?:es)?|menor(?:es)?|más|menos)\s+(?:de|del|a|al|que)\s+(?:(?:los|las|un|una)\s+)?|[<>≥≤]\s*`;
+const NO_ES_MEDIDA = String.raw`(?![\d.,]*\d)(?!\s*(?:horas?|minutos?|días?|semanas?|mes(?:es)?|años?|veces|de cada|tipos?|copias?)(?!\p{L}))`;
+const CIFRA = new RegExp(`${CON_UNIDAD}|(?<!\\p{L})(?:${COMPARATIVO})${NUMERO}${NO_ES_MEDIDA}`, 'iu');
 const ENLACE_CATALOGO = /\]\(\/recursos\/pruebas-de-laboratorio\/catalogo\/([^/)#]+)\/?[^)]*\)/g;
 
 const separar = (texto) => {
@@ -100,6 +107,18 @@ function enlaces({ cuerpo, publicadas }) {
   return [...new Set([...cuerpo.matchAll(ENLACE_CATALOGO)].map(([, id]) => id))]
     .filter((id) => !publicadas.has(id))
     .map((id) => `enlace: «${id}» no es una ficha publicada`);
+}
+
+/**
+ * Origen de una ficha a partir de su Markdown, con la misma regla que `esPublicada`
+ * (src/lib/publicacion.ts): se publican las de SALAC y las adaptadas.
+ * @param {string} texto
+ * @returns {{ adaptada: boolean, publicada: boolean }}
+ */
+export function origenDe(texto) {
+  const origen = separar(texto).datos.origen ?? {};
+  const adaptada = origen.adaptada === true;
+  return { adaptada, publicada: adaptada || origen.fuente === 'salac' };
 }
 
 /**

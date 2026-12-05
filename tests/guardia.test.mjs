@@ -63,4 +63,17 @@ describe('detectarProvisionales', () => {
     ];
     expect(detectarProvisionales({ contenidos, imagenesProvisionales: [], datos: [] })).toEqual([]);
   });
+
+  test.each([
+    ['con comentario', 'title: A\nrevision:\n  estado: pendiente # falta la firma'],
+    ['en estilo de flujo', 'title: A\nrevision: { autor: x, estado: pendiente }'],
+  ])('detecta el estado pendiente escrito %s', (_, frontmatter) => {
+    const resultado = detectarProvisionales({ contenidos: [{ ruta: 'a.md', texto: md(frontmatter) }], imagenesProvisionales: [], datos: [] });
+    expect(resultado).toEqual([{ ruta: 'a.md', motivo: 'ficha pendiente de revisión por SALAC' }]);
+  });
+
+  test('no confunde el estado de otros campos con el de la revisión', () => {
+    const texto = md('title: A\nacreditacion:\n  estado: pendiente');
+    expect(detectarProvisionales({ contenidos: [{ ruta: 'a.md', texto }], imagenesProvisionales: [], datos: [] })).toEqual([]);
+  });
 });

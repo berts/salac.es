@@ -110,6 +110,27 @@ describe('validarFicha', () => {
       expect(motivos({ cuerpo: `${CUERPO_BASE}\n\n${frase}` })).toContain('cifra');
     });
 
+    test.each([
+      'Un filtrado inferior a 60 mL/min/1,73 m² se considera bajo.',
+      'Potasio de 5,5 mEq/L.',
+      'Una T4 de 2 ng/dL.',
+      'Una hemoglobina glicada superior al 6,5 %.',
+      'Un colesterol por encima de 200 es alto.',
+      'Plaquetas de 150 × 10^9/L.',
+    ])('rechaza umbrales con otras unidades o sin unidad: %s', (frase) => {
+      expect(motivos({ cuerpo: `${CUERPO_BASE}\n\n${frase}` })).toContain('cifra');
+    });
+
+    test.each([
+      'Suele estudiarse antes de los 50 años.',
+      'Se pide un ayuno de más de 8 horas.',
+      'Varía hasta un 10 % entre un análisis y otro.',
+      'Se espera al menos 6 semanas.',
+      'Ocurre en menos de 1 de cada 10 personas.',
+    ])('admite cifras que no son valores de laboratorio: %s', (frase) => {
+      expect(validar({ cuerpo: `${CUERPO_BASE}\n\n${frase}` })).toEqual([]);
+    });
+
     test('no confunde cifras sin unidad de laboratorio', () => {
       expect(validar({ cuerpo: `${CUERPO_BASE}\n\nSe recomienda un ayuno de 8 horas. Hay 3 tipos.` })).toEqual([]);
     });

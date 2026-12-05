@@ -3,18 +3,20 @@
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { COMMIT_BASE, PANORAMICAS, validarFicha } from './fichas/validar.mjs';
+import { COMMIT_BASE, PANORAMICAS, origenDe, validarFicha } from './fichas/validar.mjs';
 
 const CARPETA = 'src/content/pruebas';
-const ADAPTADA = /^\s+adaptada:\s*true\s*$/m;
-const DE_SALAC = /^\s+fuente:\s*["']?salac["']?\s*$/m;
 
 const fichas = readdirSync(CARPETA)
   .filter((nombre) => nombre.endsWith('.md'))
-  .map((nombre) => ({ id: nombre.replace(/\.md$/, ''), ruta: join(CARPETA, nombre), texto: readFileSync(join(CARPETA, nombre), 'utf8') }));
+  .map((nombre) => {
+    const ruta = join(CARPETA, nombre);
+    const texto = readFileSync(ruta, 'utf8');
+    return { id: nombre.replace(/\.md$/, ''), ruta, texto, ...origenDe(texto) };
+  });
 
-const adaptadas = fichas.filter(({ texto }) => ADAPTADA.test(texto));
-const publicadas = new Set(fichas.filter(({ texto }) => ADAPTADA.test(texto) || DE_SALAC.test(texto)).map(({ id }) => id));
+const adaptadas = fichas.filter(({ adaptada }) => adaptada);
+const publicadas = new Set(fichas.filter(({ publicada }) => publicada).map(({ id }) => id));
 
 const original = (ruta) => {
   try {
