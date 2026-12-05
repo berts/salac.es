@@ -1,0 +1,28 @@
+import { defineConfig } from 'astro/config';
+import { loadEnv } from 'vite';
+import sitemap from '@astrojs/sitemap';
+import { guardiaDeLanzamiento } from './scripts/guardia-lanzamiento.mjs';
+
+/**
+ * PUBLIC_LANZADO=true solo en el entorno de producción de Cloudflare Pages
+ * cuando la Sociedad haya entregado el contenido definitivo. Activa:
+ *  - la indexación en buscadores (sin él, todas las páginas llevan noindex)
+ *  - la guardia que hace fallar el build si queda contenido provisional
+ */
+// Misma resolución que import.meta.env (variables de entorno + ficheros .env*),
+// para que indexación y guardia nunca discrepen.
+const entorno = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), 'PUBLIC_');
+const lanzado = (process.env.PUBLIC_LANZADO ?? entorno.PUBLIC_LANZADO) === 'true';
+
+export default defineConfig({
+  site: 'https://www.salac.es',
+  trailingSlash: 'ignore',
+  integrations: [sitemap(), guardiaDeLanzamiento({ activa: lanzado })],
+  build: { format: 'directory' },
+  // Scripts siempre como fichero externo: permite una CSP estricta (script-src 'self').
+  vite: { build: { assetsInlineLimit: 0 } },
+  image: {
+    layout: 'constrained',
+    responsiveStyles: true,
+  },
+});

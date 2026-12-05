@@ -1,0 +1,30 @@
+---
+import Base from './Base.astro';
+import EncabezadoPagina from '../components/ui/EncabezadoPagina.astro';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+  actualizado?: string;
+}
+
+const { titulo, descripcion, actualizado } = Astro.props;
+---
+
+<Base titulo={titulo} descripcion={descripcion}>
+  <EncabezadoPagina titulo={titulo} migas={[{ href: Astro.url.pathname, texto: titulo }]} />
+  <article class="contenedor prosa texto">
+    <!-- PENDIENTE: retirar este aviso cuando la Sociedad valide los textos legales -->
+    <p class="texto__revision">
+      Texto base pendiente de revisión jurídica por la Sociedad.{actualizado && ` Última actualización: ${actualizado}.`}
+    </p>
+    <slot />
+  </article>
+</Base>
+
+<style>
+  .texto__revision {
+    font-size: var(--texto-sm);
+    color: var(--color-aviso);
+  }
+</style>

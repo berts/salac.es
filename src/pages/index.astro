@@ -1,0 +1,417 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Gradilla from '../components/home/Gradilla.astro';
+import TarjetaFicha from '../components/divulgacion/TarjetaFicha.astro';
+import Figura from '../components/ui/Figura.astro';
+import Icono from '../components/ui/Icono.astro';
+import { formatearFecha, formatearRango, separarEventos } from '../lib/fechas';
+
+const fichas = (await getCollection('divulgacion')).toSorted((a, b) => a.data.title.localeCompare(b.data.title, 'es'));
+const actualidad = await getCollection('actualidad');
+const conEvento = actualidad.flatMap((e) => (e.data.evento ? [{ ...e, evento: e.data.evento }] : []));
+const { proximos } = separarEventos(conEvento, new Date());
+const noticias = actualidad.filter((e) => !e.data.evento).toSorted((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime());
+
+const consejos = [
+  { icono: 'ayuno', titulo: 'Ayuno, solo si te lo piden', texto: 'Muchas pruebas no lo necesitan. Cuando sí, suelen ser 8 horas y puedes beber agua.' },
+  { icono: 'pastilla', titulo: 'No dejes tu medicación', texto: 'Tómala como siempre salvo que tu médico indique otra cosa, y avisa de lo que tomas.' },
+  { icono: 'frasco', titulo: 'Orina: el chorro medio', texto: 'Desecha el primer chorro y recoge la parte central en un frasco estéril.' },
+] as const;
+
+const fases = [
+  { nombre: 'Preanalítica', texto: 'Preparación, extracción, identificación y transporte de la muestra. Aquí se originan la mayoría de los errores evitables.' },
+  { nombre: 'Analítica', texto: 'Los analizadores miden la muestra bajo controles de calidad diarios.' },
+  { nombre: 'Postanalítica', texto: 'Especialistas validan e interpretan los resultados antes de que lleguen a tu médico.' },
+];
+---
+
+<Base
+  titulo="Inicio"
+  descripcion="Divulgación sobre análisis clínicos: qué miden las pruebas de laboratorio, cómo prepararse y quiénes trabajan en el laboratorio clínico en Aragón."
+>
+  <section class="hero contenedor" aria-labelledby="hero-titulo">
+    <div class="hero__texto">
+      <h1 id="hero-titulo">¿Por qué te sacan sangre en tubos de colores?</h1>
+      <p class="hero__entradilla">
+        Cada color de tapón lleva un aditivo distinto y sirve para un tipo de análisis. Los profesionales del laboratorio
+        clínico de Aragón te explicamos qué pasa con tu muestra, desde la extracción hasta el resultado.
+      </p>
+      <div class="hero__acciones">
+        <a class="boton" href="/divulgacion/">Ver las pruebas explicadas</a>
+        <a class="boton boton--secundario" href="/antes-del-analisis/">Preparar mi análisis</a>
+      </div>
+    </div>
+    <div class="hero__gradilla">
+      <Gradilla />
+    </div>
+  </section>
+
+  <section class="consejos" aria-labelledby="consejos-titulo">
+    <div class="contenedor consejos__rejilla">
+      <div>
+        <h2 id="consejos-titulo">Antes de tu análisis</h2>
+        <p>Tres cosas que conviene saber. La guía completa explica el resto paso a paso.</p>
+        <a href="/antes-del-analisis/" class="enlace-flecha">Leer la guía completa <Icono nombre="flecha" tamano={18} /></a>
+      </div>
+      <ul class="consejos__lista">
+        {
+          consejos.map(({ icono, titulo, texto }) => (
+            <li>
+              <span class="consejos__icono"><Icono nombre={icono} tamano={28} /></span>
+              <h3>{titulo}</h3>
+              <p>{texto}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="contenedor bloque" aria-labelledby="fichas-titulo">
+    <div class="bloque__cabecera">
+      <h2 id="fichas-titulo">Pruebas explicadas</h2>
+      <a href="/divulgacion/" class="enlace-flecha">Todas las fichas <Icono nombre="flecha" tamano={18} /></a>
+    </div>
+    <div class="fichas">
+      <Figura imagen="pipeta" ancho={900} alto={1100} class="fichas__imagen" />
+      {fichas.slice(0, 4).map((ficha) => <TarjetaFicha ficha={ficha} />)}
+    </div>
+  </section>
+
+  <section class="contenedor bloque recorrido" aria-labelledby="recorrido-titulo">
+    <Figura imagen="laboratorio" ancho={1100} alto={800} class="recorrido__imagen" />
+    <div>
+      <h2 id="recorrido-titulo">El recorrido de tu muestra</h2>
+      <ol class="fases">
+        {
+          fases.map(({ nombre, texto }) => (
+            <li>
+              <h3>{nombre}</h3>
+              <p>{texto}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <a href="/el-laboratorio/" class="enlace-flecha">Conoce el laboratorio clínico <Icono nombre="flecha" tamano={18} /></a>
+    </div>
+  </section>
+
+  <section class="contenedor bloque actividad" aria-labelledby="actividad-titulo">
+    <div class="bloque__cabecera">
+      <h2 id="actividad-titulo">Actividad de la Sociedad</h2>
+      <a href="/actualidad/" class="enlace-flecha">Toda la actualidad <Icono nombre="flecha" tamano={18} /></a>
+    </div>
+    <div class="actividad__rejilla">
+      <div>
+        <h3 class="actividad__sub">Próximas citas</h3>
+        {proximos.length === 0 && <p>No hay actividades programadas en este momento.</p>}
+        <ul class="agenda">
+          {
+            proximos.slice(0, 3).map((e) => (
+              <li>
+                <Icono nombre="calendario" />
+                <div>
+                  <a href={`/actualidad/${e.id}/`}>{e.data.title}</a>
+                  <p>{formatearRango(e.evento.inicio, e.evento.fin)} · {e.evento.lugar}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div>
+        <h3 class="actividad__sub">Noticias</h3>
+        <ul class="agenda">
+          {
+            noticias.slice(0, 3).map((n) => (
+              <li>
+                <Icono nombre="documento" />
+                <div>
+                  <a href={`/actualidad/${n.id}/`}>{n.data.title}</a>
+                  <p>{formatearFecha(n.data.fecha)}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <aside class="socio" aria-labelledby="socio-titulo">
+        <Icono nombre="personas" tamano={32} />
+        <h3 id="socio-titulo">¿Trabajas en un laboratorio clínico en Aragón?</h3>
+        <p>Facultativos, residentes y técnicos pueden unirse a la Sociedad y participar en su formación y sus jornadas.</p>
+        <a class="boton" href="/la-sociedad/#hazte-socio">Hazte socio</a>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: clamp(2rem, 1rem + 4vw, 5rem);
+    align-items: center;
+    padding-block: clamp(2.5rem, 1.5rem + 5vw, 6rem);
+  }
+
+  .hero h1 {
+    font-size: var(--texto-hero);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    max-width: 13ch;
+  }
+
+  .hero__entradilla {
+    margin-top: var(--esp-6);
+    font-size: var(--texto-lg);
+    color: var(--color-tinta-suave);
+    max-width: 44ch;
+  }
+
+  .hero__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--esp-3);
+    margin-top: var(--esp-8);
+  }
+
+  .hero__gradilla {
+    padding-top: var(--esp-8);
+  }
+
+  .enlace-flecha {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--esp-2);
+    font-weight: 700;
+  }
+
+  .consejos {
+    background: var(--color-superficie);
+    border-block: 1px solid var(--color-linea);
+    padding-block: var(--esp-12);
+  }
+
+  .consejos__rejilla {
+    display: grid;
+    grid-template-columns: minmax(14rem, 1fr) 3fr;
+    gap: var(--esp-12);
+  }
+
+  .consejos h2 {
+    font-size: var(--texto-xl);
+    margin-bottom: var(--esp-3);
+  }
+
+  .consejos__rejilla > div > p {
+    color: var(--color-tinta-suave);
+    margin-bottom: var(--esp-4);
+  }
+
+  .consejos__lista {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--esp-8);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .consejos__lista h3 {
+    font-family: var(--fuente-texto);
+    font-weight: 700;
+    font-size: var(--texto-base);
+    margin: var(--esp-3) 0 var(--esp-2);
+  }
+
+  .consejos__lista p {
+    color: var(--color-tinta-suave);
+    font-size: var(--texto-sm);
+  }
+
+  .consejos__icono {
+    color: var(--color-acento);
+  }
+
+  .bloque {
+    margin-top: var(--esp-seccion);
+  }
+
+  .bloque__cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--esp-4);
+    flex-wrap: wrap;
+    margin-bottom: var(--esp-8);
+  }
+
+  .bloque h2 {
+    font-size: var(--texto-2xl);
+  }
+
+  /* Composición asimétrica: imagen alta a la izquierda, fichas en dos columnas */
+  .fichas {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr 1fr;
+    grid-auto-rows: auto;
+    gap: var(--esp-4);
+  }
+
+  .fichas :global(.fichas__imagen) {
+    grid-row: span 2;
+    min-height: 22rem;
+  }
+
+  .recorrido {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 1rem + 4vw, 5rem);
+    align-items: center;
+  }
+
+  .recorrido :global(.recorrido__imagen) {
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radio-md) var(--radio-md) var(--radio-md) 120px;
+  }
+
+  .fases {
+    list-style: none;
+    counter-reset: fase;
+    margin: var(--esp-8) 0;
+    padding: 0;
+    display: grid;
+    gap: var(--esp-6);
+  }
+
+  .fases li {
+    counter-increment: fase;
+    display: grid;
+    grid-template-columns: 2.75rem 1fr;
+    column-gap: var(--esp-4);
+  }
+
+  .fases li::before {
+    content: counter(fase);
+    grid-row: span 2;
+    width: 2.75rem;
+    height: 2.75rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color-tinta);
+    color: #fff;
+    font-family: var(--fuente-titulo);
+    font-size: 1.25rem;
+  }
+
+  .fases h3 {
+    font-size: var(--texto-lg);
+  }
+
+  .fases p {
+    color: var(--color-tinta-suave);
+  }
+
+  .actividad__rejilla {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.1fr;
+    gap: var(--esp-8);
+    align-items: start;
+  }
+
+  .actividad__sub {
+    font-family: var(--fuente-texto);
+    font-weight: 700;
+    font-size: var(--texto-sm);
+    color: var(--color-tinta-suave);
+    margin-bottom: var(--esp-4);
+  }
+
+  .agenda {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--esp-6);
+  }
+
+  .agenda li {
+    display: flex;
+    gap: var(--esp-3);
+  }
+
+  .agenda li > :global(.icono) {
+    color: var(--color-acento);
+    margin-top: 0.15em;
+  }
+
+  .agenda a {
+    color: var(--color-tinta);
+    font-weight: 700;
+  }
+
+  .agenda p {
+    font-size: var(--texto-sm);
+    color: var(--color-tinta-suave);
+  }
+
+  .socio {
+    padding: var(--esp-8);
+    background: var(--color-tinta);
+    color: #e3eeed;
+    border-radius: var(--radio-md);
+    display: grid;
+    gap: var(--esp-4);
+    justify-items: start;
+  }
+
+  .socio h3 {
+    color: #fff;
+    font-size: var(--texto-lg);
+  }
+
+  .socio .boton {
+    background: #fff;
+    color: var(--color-tinta);
+  }
+
+  .socio .boton:hover {
+    background: var(--color-acento-fondo);
+  }
+
+  @media (max-width: 62rem) {
+    .hero,
+    .recorrido,
+    .consejos__rejilla {
+      grid-template-columns: 1fr;
+    }
+    .consejos__rejilla {
+      gap: var(--esp-6);
+    }
+    .fichas {
+      grid-template-columns: 1fr 1fr;
+    }
+    .fichas :global(.fichas__imagen) {
+      grid-column: 1 / -1;
+      grid-row: auto;
+      min-height: 0;
+      aspect-ratio: 16 / 9;
+    }
+    .actividad__rejilla {
+      grid-template-columns: 1fr 1fr;
+    }
+    .socio {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .consejos__lista,
+    .fichas,
+    .actividad__rejilla {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

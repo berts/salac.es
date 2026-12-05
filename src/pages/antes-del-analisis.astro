@@ -1,0 +1,166 @@
+---
+import Base from '../layouts/Base.astro';
+import EncabezadoPagina from '../components/ui/EncabezadoPagina.astro';
+import AvisoSanitario from '../components/ui/AvisoSanitario.astro';
+import Icono from '../components/ui/Icono.astro';
+import type { NombreIcono } from '../components/ui/iconos';
+
+// Secuencia real: del día anterior a después de la extracción.
+const pasos: { icono: NombreIcono; cuando: string; titulo: string; puntos: string[] }[] = [
+  {
+    icono: 'documento', cuando: 'Unos días antes', titulo: 'Lee el volante y las instrucciones',
+    puntos: ['Comprueba qué pruebas te han pedido y si requieren preparación especial.', 'Si tienes dudas, consulta a tu centro de salud o al centro de extracción.'],
+  },
+  {
+    icono: 'zapatilla', cuando: 'El día anterior', titulo: 'Haz vida normal, sin excesos',
+    puntos: ['Evita el ejercicio intenso y el alcohol: pueden alterar algunos resultados.', 'Cena de forma ligera si al día siguiente debes ir en ayunas.'],
+  },
+  {
+    icono: 'ayuno', cuando: 'Si te piden ayuno', titulo: 'Ayuna el tiempo indicado',
+    puntos: ['Lo habitual son 8 horas sin comer. Puedes beber agua.', 'No tomes café, zumos, infusiones ni chicle. Tampoco fumes.'],
+  },
+  {
+    icono: 'pastilla', cuando: 'Esa mañana', titulo: 'Tu medicación, como siempre',
+    puntos: ['No la suspendas por tu cuenta: sigue lo que te haya indicado tu médico.', 'Informa en la extracción de lo que tomas, sobre todo anticoagulantes o suplementos como la biotina.'],
+  },
+  {
+    icono: 'frasco', cuando: 'Si llevas orina', titulo: 'Recoge bien la muestra',
+    puntos: ['Usa un frasco estéril y, salvo otra indicación, la primera orina de la mañana.', 'Desecha el primer chorro y recoge la parte media.'],
+  },
+  {
+    icono: 'brazo', cuando: 'En la extracción', titulo: 'Relájate y avisa si te mareas',
+    puntos: ['Lleva ropa con mangas fáciles de subir y tu documentación sanitaria.', 'Si alguna vez te has mareado en una extracción, dilo: podrán hacerla tumbado.'],
+  },
+  {
+    icono: 'check', cuando: 'Después', titulo: 'Presiona unos minutos',
+    puntos: ['Aprieta el algodón sobre la zona 3 a 5 minutos, sin doblar el brazo.', 'Si ibas en ayunas, desayuna en cuanto puedas.'],
+  },
+];
+---
+
+<Base
+  titulo="Antes del análisis"
+  descripcion="Guía paso a paso para preparar un análisis de sangre u orina: ayuno, medicación, recogida de muestras y qué hacer después."
+>
+  <EncabezadoPagina
+    titulo="Cómo prepararte para un análisis"
+    entradilla="Una buena preparación evita repeticiones y resultados engañosos. Estos son los pasos, en el orden en que te los encontrarás."
+    icono="reloj"
+    migas={[{ href: '/antes-del-analisis/', texto: 'Antes del análisis' }]}
+  />
+
+  <div class="contenedor">
+    <ol class="pasos">
+      {
+        pasos.map(({ icono, cuando, titulo, puntos }) => (
+          <li class="paso">
+            <div class="paso__marca" aria-hidden="true">
+              <Icono nombre={icono} tamano={26} />
+            </div>
+            <div class="paso__cuerpo">
+              <p class="paso__cuando">{cuando}</p>
+              <h2>{titulo}</h2>
+              <ul>
+                {puntos.map((p) => <li>{p}</li>)}
+              </ul>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <AvisoSanitario />
+  </div>
+</Base>
+
+<style>
+  .pasos {
+    list-style: none;
+    margin: 0 0 var(--esp-12);
+    padding: 0;
+    counter-reset: paso;
+    max-width: 52rem;
+  }
+
+  .paso {
+    counter-increment: paso;
+    position: relative;
+    display: grid;
+    grid-template-columns: 4rem 1fr;
+    gap: var(--esp-6);
+    padding-bottom: var(--esp-8);
+  }
+
+  /* Línea de tiempo que une los pasos */
+  .paso:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 2rem;
+    top: 4.25rem;
+    bottom: 0.25rem;
+    width: 2px;
+    background: repeating-linear-gradient(var(--color-linea-fuerte) 0 6px, transparent 6px 12px);
+  }
+
+  .paso__marca {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    background: var(--color-superficie);
+    box-shadow: inset 0 0 0 1.5px var(--color-linea-fuerte);
+    color: var(--color-acento);
+  }
+
+  .paso__marca::after {
+    content: counter(paso);
+    position: absolute;
+    right: -0.35rem;
+    top: -0.35rem;
+    width: 1.6rem;
+    height: 1.6rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color-tinta);
+    color: #fff;
+    font-size: 0.8125rem;
+    font-weight: 700;
+  }
+
+  .paso__cuando {
+    font-size: var(--texto-sm);
+    font-weight: 700;
+    color: var(--color-acento);
+  }
+
+  .paso h2 {
+    font-size: var(--texto-xl);
+    margin: var(--esp-1) 0 var(--esp-3);
+  }
+
+  .paso ul {
+    margin: 0;
+    padding-left: 1.2em;
+    display: grid;
+    gap: var(--esp-2);
+    color: var(--color-tinta-suave);
+  }
+
+  @media (max-width: 36rem) {
+    .paso {
+      grid-template-columns: 3rem 1fr;
+      gap: var(--esp-4);
+    }
+    .paso__marca {
+      width: 3rem;
+      height: 3rem;
+    }
+    .paso:not(:last-child)::after {
+      left: 1.5rem;
+      top: 3.25rem;
+    }
+  }
+</style>

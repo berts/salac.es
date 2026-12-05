@@ -1,0 +1,39 @@
+---
+import { ICONOS, type NombreIcono } from './iconos';
+
+interface Props {
+  nombre: NombreIcono;
+  /** Texto accesible. Sin él, el icono es decorativo (aria-hidden). */
+  titulo?: string;
+  tamano?: number;
+  class?: string;
+}
+
+const { nombre, titulo, tamano = 24, class: clase } = Astro.props;
+const esDecorativo = !titulo;
+---
+
+<svg
+  class:list={['icono', clase]}
+  width={tamano}
+  height={tamano}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden={esDecorativo ? 'true' : undefined}
+  role={esDecorativo ? undefined : 'img'}
+  focusable="false"
+>
+  {titulo && <title>{titulo}</title>}
+  <Fragment set:html={ICONOS[nombre]} />
+</svg>
+
+<style>
+  .icono {
+    flex: none;
+    vertical-align: middle;
+  }
+</style>

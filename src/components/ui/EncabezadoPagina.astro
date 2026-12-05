@@ -1,0 +1,89 @@
+---
+import Icono from './Icono.astro';
+import type { NombreIcono } from './iconos';
+
+interface Props {
+  titulo: string;
+  entradilla?: string;
+  icono?: NombreIcono;
+  migas?: { href: string; texto: string }[];
+}
+
+const { titulo, entradilla, icono, migas = [] } = Astro.props;
+---
+
+<header class="encabezado contenedor">
+  {
+    migas.length > 0 && (
+      <nav aria-label="Ruta de navegación" class="migas">
+        <ol>
+          <li><a href="/">Inicio</a></li>
+          {migas.map(({ href, texto }) => <li><a href={href}>{texto}</a></li>)}
+        </ol>
+      </nav>
+    )
+  }
+  <div class="encabezado__titulo">
+    {icono && <span class="encabezado__icono"><Icono nombre={icono} tamano={30} /></span>}
+    <h1>{titulo}</h1>
+  </div>
+  {entradilla && <p class="encabezado__entradilla">{entradilla}</p>}
+  <slot />
+</header>
+
+<style>
+  .encabezado {
+    padding-top: var(--esp-12);
+    padding-bottom: var(--esp-8);
+  }
+
+  .encabezado__titulo {
+    display: flex;
+    align-items: center;
+    gap: var(--esp-4);
+  }
+
+  h1 {
+    font-size: var(--texto-2xl);
+    max-width: 22ch;
+  }
+
+  .encabezado__icono {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    flex: none;
+    border-radius: 50%;
+    background: var(--color-superficie);
+    box-shadow: inset 0 0 0 1px var(--color-linea);
+    color: var(--color-acento);
+  }
+
+  .encabezado__entradilla {
+    margin-top: var(--esp-4);
+    font-size: var(--texto-lg);
+    color: var(--color-tinta-suave);
+    max-width: 52ch;
+  }
+
+  .migas ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--esp-2);
+    list-style: none;
+    margin: 0 0 var(--esp-6);
+    padding: 0;
+    font-size: var(--texto-sm);
+  }
+
+  .migas li + li::before {
+    content: '/';
+    margin-right: var(--esp-2);
+    color: var(--color-linea-fuerte);
+  }
+
+  .migas a {
+    color: var(--color-tinta-suave);
+  }
+</style>

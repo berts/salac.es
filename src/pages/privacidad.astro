@@ -1,0 +1,31 @@
+---
+import PaginaTexto from '../layouts/PaginaTexto.astro';
+import { SITIO } from '../data/site';
+---
+
+<PaginaTexto titulo="Política de privacidad" descripcion="Cómo trata la Sociedad los datos personales de quienes contactan a través de esta web." actualizado="5 de diciembre de 2026">
+  <h2>Responsable del tratamiento</h2>
+  <p>{SITIO.nombre}, con domicilio en {SITIO.domicilio} y correo <a href={`mailto:${SITIO.email}`}>{SITIO.email}</a>.</p>
+
+  <h2>Qué datos tratamos</h2>
+  <p>
+    Esta web no tiene formularios ni áreas de registro. Solo tratamos los datos que nos facilitas voluntariamente al
+    escribirnos por correo electrónico (nombre, dirección de correo y el contenido del mensaje).
+  </p>
+
+  <h2>Finalidad y base jurídica</h2>
+  <p>Responder a tu consulta o gestionar tu solicitud de alta como socio, con base en tu consentimiento y, en su caso, en la relación asociativa (art. 6.1.a y 6.1.b del RGPD).</p>
+
+  <h2>Conservación</h2>
+  <p>Conservaremos los datos el tiempo necesario para atender tu solicitud y, en el caso de los socios, mientras dure la relación asociativa y los plazos legales aplicables.</p>
+
+  <h2>Destinatarios</h2>
+  <p>No cedemos datos a terceros salvo obligación legal.</p>
+
+  <h2>Tus derechos</h2>
+  <p>
+    Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a
+    {' '}<a href={`mailto:${SITIO.email}`}>{SITIO.email}</a>. Si consideras que no hemos atendido correctamente tu solicitud, puedes
+    reclamar ante la <a href="https://www.aepd.es/" rel="noopener">Agencia Española de Protección de Datos</a>.
+  </p>
+</PaginaTexto>

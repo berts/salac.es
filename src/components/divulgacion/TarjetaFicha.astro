@@ -1,0 +1,109 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icono from '../ui/Icono.astro';
+import { AREAS } from '../../data/areas';
+import { TUBOS } from '../../data/tubos';
+
+interface Props {
+  ficha: CollectionEntry<'divulgacion'>;
+  nivel?: 'h2' | 'h3';
+}
+
+const { ficha, nivel: Titulo = 'h3' } = Astro.props;
+const { title, description, area, tubo, ayunas } = ficha.data;
+const marca = tubo ? TUBOS[tubo].color : 'var(--color-linea-fuerte)';
+const etiquetaAyunas = { no: 'Sin ayuno', si: 'En ayunas', 'segun-centro': 'Ayuno según centro' }[ayunas];
+---
+
+<article class="ficha" style={`--marca: ${marca}`}>
+  <p class="ficha__area">
+    <Icono nombre={AREAS[area].icono} tamano={18} />
+    {AREAS[area].nombre}
+  </p>
+  <Titulo class="ficha__titulo">
+    <a href={`/divulgacion/${ficha.id}/`}>{title}</a>
+  </Titulo>
+  <p class="ficha__desc">{description}</p>
+  <p class="ficha__meta">
+    <Icono nombre={ayunas === 'si' ? 'ayuno' : 'reloj'} tamano={18} />
+    {etiquetaAyunas}
+    {tubo && <span class="ficha__tubo">· {TUBOS[tubo].nombre}</span>}
+  </p>
+</article>
+
+<style>
+  .ficha {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-3);
+    padding: var(--esp-6) var(--esp-6) var(--esp-6) calc(var(--esp-6) + 6px);
+    background: var(--color-superficie);
+    border-radius: var(--radio-sm) var(--radio-md) var(--radio-md) var(--radio-sm);
+    box-shadow: inset 0 0 0 1px var(--color-linea);
+    transition: box-shadow var(--duracion-rapida) ease, transform var(--duracion-rapida) ease;
+  }
+
+  /* Franja del color del tapón, como la etiqueta de un tubo */
+  .ficha::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 6px;
+    border-radius: var(--radio-sm) 0 0 var(--radio-sm);
+    background: var(--marca);
+  }
+
+  .ficha:has(a:hover),
+  .ficha:focus-within {
+    box-shadow: inset 0 0 0 1px var(--color-linea-fuerte), var(--sombra-elevada);
+  }
+
+  .ficha__area,
+  .ficha__meta {
+    display: flex;
+    align-items: center;
+    gap: var(--esp-2);
+    font-size: var(--texto-sm);
+    color: var(--color-tinta-suave);
+  }
+
+  .ficha__area :global(.icono) {
+    color: var(--color-acento);
+  }
+
+  .ficha__titulo {
+    font-size: var(--texto-lg);
+  }
+
+  .ficha__titulo a {
+    color: var(--color-tinta);
+    text-decoration: none;
+  }
+
+  /* Toda la tarjeta es clicable sin anidar enlaces */
+  .ficha__titulo a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .ficha__titulo a:focus-visible {
+    outline: none;
+  }
+
+  .ficha:has(.ficha__titulo a:focus-visible) {
+    outline: 3px solid var(--color-acento);
+    outline-offset: 3px;
+  }
+
+  .ficha__desc {
+    flex: 1;
+  }
+
+  .ficha__meta {
+    flex-wrap: wrap;
+    padding-top: var(--esp-3);
+    border-top: 1px dashed var(--color-linea);
+  }
+</style>

@@ -1,0 +1,269 @@
+---
+import { TUBOS, type ClaveTubo } from '../../data/tubos';
+import Icono from '../ui/Icono.astro';
+
+const claves = Object.keys(TUBOS) as ClaveTubo[];
+---
+
+<div class="gradilla" data-gradilla>
+  <!-- Sin JS la gradilla es una ilustración (aria-hidden); el script la convierte en pestañas accesibles. -->
+  <div class="gradilla__soporte" aria-hidden="true" aria-label="Tubos de extracción en orden de extracción">
+    {
+      claves.map((clave, i) => {
+        const tubo = TUBOS[clave];
+        return (
+          <button
+            type="button"
+            id={`tubo-${clave}`}
+            class="tubo"
+            style={`--tapon: ${tubo.color}; --i: ${i}`}
+            data-controla={`panel-${clave}`}
+            data-seleccionado={i === 0 ? '' : undefined}
+            tabindex="-1"
+          >
+            <span class="tubo__tapon" aria-hidden="true" />
+            <span class="tubo__cuerpo" aria-hidden="true">
+              <span class="tubo__muestra" />
+            </span>
+            <span class="tubo__orden">
+              <span class="solo-lector">Paso {i + 1}: </span>
+              <span aria-hidden="true">{i + 1}</span>
+              <span class="solo-lector">{tubo.nombre}</span>
+            </span>
+          </button>
+        );
+      })
+    }
+    <span class="gradilla__barra" aria-hidden="true" />
+  </div>
+  <p class="gradilla__leyenda">Orden en que se llenan los tubos durante una extracción</p>
+
+  {
+    claves.map((clave, i) => {
+      const tubo = TUBOS[clave];
+      return (
+        <section class="panel" id={`panel-${clave}`} style={`--tapon: ${tubo.color}`} data-oculto={i === 0 ? undefined : ''}>
+          <h2 class="panel__titulo">{tubo.nombre}</h2>
+          <p class="panel__aditivo">{tubo.aditivo}</p>
+          <p>{tubo.uso}</p>
+          <p class="panel__detalle">{tubo.detalle}</p>
+          {tubo.ficha && (
+            <a class="panel__enlace" href={`/divulgacion/${tubo.ficha}/`}>
+              Leer la ficha completa
+              <Icono nombre="flecha" tamano={18} />
+            </a>
+          )}
+        </section>
+      );
+    })
+  }
+</div>
+
+<script>
+  // Mejora progresiva: sin JS se ven todos los paneles apilados y la gradilla es
+  // decorativa. Con JS se aplica el patrón ARIA de pestañas.
+  for (const raiz of document.querySelectorAll<HTMLElement>('[data-gradilla]')) {
+    const soporte = raiz.querySelector<HTMLElement>('.gradilla__soporte');
+    if (!soporte) continue;
+    const pestanas = [...soporte.querySelectorAll<HTMLButtonElement>('button[data-controla]')];
+    const paneles = pestanas.map((p) => document.getElementById(p.dataset.controla ?? ''));
+    if (paneles.some((p) => p === null)) continue;
+
+    soporte.removeAttribute('aria-hidden');
+    soporte.setAttribute('role', 'tablist');
+    pestanas.forEach((pestana, i) => {
+      pestana.setAttribute('role', 'tab');
+      pestana.setAttribute('aria-controls', pestana.dataset.controla!);
+      const panel = paneles[i]!;
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', pestana.id);
+      panel.tabIndex = 0;
+    });
+    raiz.classList.add('gradilla--activa');
+
+    const seleccionar = (indice: number, enfocar = false) => {
+      pestanas.forEach((p, i) => {
+        const activa = i === indice;
+        p.setAttribute('aria-selected', String(activa));
+        p.toggleAttribute('data-seleccionado', activa);
+        p.tabIndex = activa ? 0 : -1;
+        paneles[i]!.toggleAttribute('data-oculto', !activa);
+      });
+      if (enfocar) pestanas[indice].focus();
+    };
+    seleccionar(0);
+
+    pestanas.forEach((pestana, i) => {
+      pestana.addEventListener('click', () => seleccionar(i));
+      pestana.addEventListener('keydown', (evento) => {
+        const n = pestanas.length;
+        const destino = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[evento.key];
+        if (destino === undefined) return;
+        evento.preventDefault();
+        seleccionar(destino, true);
+      });
+    });
+  }
+</script>
+
+<style>
+  .gradilla {
+    --alto-tubo: clamp(10rem, 8rem + 8vw, 15rem);
+  }
+
+  .gradilla__soporte {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    gap: clamp(0.6rem, 0.3rem + 1.4vw, 1.4rem);
+    padding: 0 var(--esp-6);
+  }
+
+  .gradilla__barra {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(var(--alto-tubo) * 0.55);
+    height: 14px;
+    border-radius: 3px;
+    background: linear-gradient(#cfdcda, #b6c7c5);
+    box-shadow: 0 6px 14px -6px rgb(18 52 59 / 0.35);
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .tubo {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    width: clamp(2.6rem, 2rem + 2vw, 3.5rem);
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    color: inherit;
+    font: inherit;
+    transition: transform var(--duracion-normal) var(--curva-salida);
+    animation: tubo-entra 700ms var(--curva-salida) backwards;
+    animation-delay: calc(120ms + var(--i) * 70ms);
+  }
+
+  .tubo__tapon {
+    width: 118%;
+    height: calc(var(--alto-tubo) * 0.16);
+    background: var(--tapon);
+    border-radius: 6px 6px 3px 3px;
+    box-shadow: inset 0 -5px 0 rgb(0 0 0 / 0.14), inset 0 3px 0 rgb(255 255 255 / 0.25);
+  }
+
+  .tubo__cuerpo {
+    position: relative;
+    width: 100%;
+    height: calc(var(--alto-tubo) * 0.84);
+    overflow: hidden;
+    background: linear-gradient(90deg, rgb(255 255 255 / 0.9), rgb(232 240 239 / 0.7) 45%, rgb(255 255 255 / 0.95));
+    border: 1.5px solid #b9c9c7;
+    border-top: 0;
+    border-radius: 0 0 999px 999px;
+  }
+
+  .tubo__muestra {
+    position: absolute;
+    inset: auto 0 0;
+    height: 62%;
+    background: linear-gradient(90deg, #6b1a20, #8f2a30 40%, #6b1a20);
+  }
+
+  .tubo__orden {
+    margin-top: var(--esp-3);
+    width: 1.75rem;
+    height: 1.75rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 0.875rem;
+    font-weight: 700;
+    box-shadow: inset 0 0 0 1.5px var(--color-linea-fuerte);
+    transition: background-color var(--duracion-rapida), color var(--duracion-rapida);
+  }
+
+  .gradilla:not(.gradilla--activa) .tubo {
+    cursor: default;
+  }
+
+  .gradilla--activa .tubo:not([data-seleccionado]):hover {
+    transform: translateY(-6px);
+  }
+
+  .tubo[data-seleccionado] {
+    transform: translateY(-22px);
+  }
+
+  .tubo[data-seleccionado] .tubo__orden {
+    background: var(--color-tinta);
+    color: #fff;
+    box-shadow: none;
+    transform: translateY(22px);
+  }
+
+  .tubo:focus-visible {
+    outline-offset: 6px;
+  }
+
+  .gradilla__leyenda {
+    margin-top: var(--esp-3);
+    text-align: center;
+    font-size: var(--texto-sm);
+    color: var(--color-tinta-suave);
+  }
+
+  .panel {
+    margin-top: var(--esp-6);
+    padding: var(--esp-6);
+    background: var(--color-superficie);
+    /* Franja del color del tapón: esquinas superiores rectas para que no se curve */
+    border-radius: 0 0 var(--radio-md) var(--radio-md);
+    border-top: 6px solid var(--tapon);
+    box-shadow: var(--sombra-elevada);
+  }
+
+  .panel + .panel {
+    margin-top: var(--esp-4);
+  }
+
+  .gradilla--activa .panel[data-oculto] {
+    display: none;
+  }
+
+  .panel__titulo {
+    font-size: var(--texto-lg);
+  }
+
+  .panel__aditivo {
+    margin: var(--esp-1) 0 var(--esp-3);
+    color: var(--color-tinta-suave);
+    font-weight: 700;
+    font-size: var(--texto-sm);
+  }
+
+  .panel__detalle {
+    margin-top: var(--esp-2);
+    color: var(--color-tinta-suave);
+    font-size: var(--texto-sm);
+  }
+
+  .panel__enlace {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--esp-2);
+    margin-top: var(--esp-4);
+    font-weight: 700;
+  }
+
+  @keyframes tubo-entra {
+    from {
+      opacity: 0;
+      transform: translateY(-40px);
+    }
+  }
+</style>

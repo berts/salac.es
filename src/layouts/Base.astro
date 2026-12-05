@@ -1,0 +1,68 @@
+---
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import Cabecera from '../components/layout/Cabecera.astro';
+import Pie from '../components/layout/Pie.astro';
+import { SITIO } from '../data/site';
+import { IMAGENES } from '../data/placeholders';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+  /** Imagen para redes sociales (Open Graph). */
+  imagen?: ImageMetadata;
+  tipo?: 'website' | 'article';
+}
+
+const { titulo, descripcion, imagen = IMAGENES.tubos.src, tipo = 'website' } = Astro.props;
+
+// Hasta el lanzamiento oficial, ninguna página se indexa (vistas previas incluidas).
+const indexable = import.meta.env.PUBLIC_LANZADO === 'true';
+const tituloCompleto = Astro.url.pathname === '/' ? `${SITIO.siglas} · ${SITIO.nombre}` : `${titulo} | ${SITIO.siglas}`;
+const canonica = new URL(Astro.url.pathname, Astro.site);
+const og = await getImage({ src: imagen, width: 1200, height: 630, format: 'jpg' });
+const urlOg = new URL(og.src, Astro.site);
+
+const organizacion = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITIO.nombre,
+  alternateName: SITIO.siglas,
+  url: SITIO.url,
+  areaServed: 'Aragón, España',
+};
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={canonica} />
+    {!indexable && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#12343b" />
+
+    <meta property="og:type" content={tipo} />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content={SITIO.nombre} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={urlOg} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(organizacion)} />
+  </head>
+  <body>
+    <a class="salto" href="#contenido">Saltar al contenido</a>
+    <Cabecera />
+    <main id="contenido">
+      <slot />
+    </main>
+    <Pie />
+  </body>
+</html>

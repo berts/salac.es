@@ -1,0 +1,17 @@
+---
+import PaginaTexto from '../layouts/PaginaTexto.astro';
+import { SITIO } from '../data/site';
+---
+
+<PaginaTexto titulo="Accesibilidad" descripcion="Compromiso de accesibilidad de la web de la SALAC." actualizado="5 de diciembre de 2026">
+  <p>La Sociedad quiere que esta web pueda usarla cualquier persona, y toma como referencia las pautas WCAG 2.1 de nivel AA.</p>
+  <h2>Medidas adoptadas</h2>
+  <ul>
+    <li>Tipografía Atkinson Hyperlegible, diseñada para personas con baja visión.</li>
+    <li>Contraste de color suficiente y navegación completa con teclado.</li>
+    <li>Textos alternativos en las imágenes y estructura de encabezados ordenada.</li>
+    <li>Respeto a la preferencia de movimiento reducido del sistema.</li>
+  </ul>
+  <h2>¿Has encontrado una barrera?</h2>
+  <p>Escríbenos a <a href={`mailto:${SITIO.email}`}>{SITIO.email}</a> indicando la página y el problema, y lo revisaremos.</p>
+</PaginaTexto>

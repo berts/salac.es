@@ -1,0 +1,193 @@
+---
+import Base from '../layouts/Base.astro';
+import EncabezadoPagina from '../components/ui/EncabezadoPagina.astro';
+import Figura from '../components/ui/Figura.astro';
+import Icono from '../components/ui/Icono.astro';
+import { AREAS, type ClaveArea } from '../data/areas';
+
+const areas = Object.keys(AREAS) as ClaveArea[];
+const profesionales = [
+  { titulo: 'Facultativos especialistas', texto: 'Profesionales de medicina, farmacia, biología, química o bioquímica formados vía residencia (MIR, FIR, BIR, QIR) en Análisis Clínicos, Bioquímica Clínica, Microbiología, Inmunología o Hematología.' },
+  { titulo: 'Técnicos superiores de laboratorio', texto: 'Procesan las muestras, manejan los analizadores y aplican los controles de calidad del día a día.' },
+  { titulo: 'Enfermería y personal de extracción', texto: 'Realizan las extracciones y garantizan que cada muestra se toma e identifica correctamente.' },
+];
+---
+
+<Base
+  titulo="El laboratorio clínico"
+  descripcion="Qué es el laboratorio clínico, sus áreas de trabajo y los profesionales que analizan las muestras en Aragón."
+>
+  <EncabezadoPagina
+    titulo="Qué hace un laboratorio clínico"
+    entradilla="Analiza muestras biológicas, sobre todo sangre y orina, para ayudar a prevenir, diagnosticar y seguir enfermedades. Trabaja de forma discreta, pero interviene en buena parte de las decisiones médicas."
+    icono="microscopio"
+    migas={[{ href: '/el-laboratorio/', texto: 'El laboratorio' }]}
+  />
+
+  <section class="contenedor areas" aria-labelledby="areas-titulo">
+    <h2 id="areas-titulo">Sus áreas</h2>
+    <ul>
+      {
+        areas.map((clave) => (
+          <li>
+            <span class="areas__icono"><Icono nombre={AREAS[clave].icono} tamano={28} /></span>
+            <h3>{AREAS[clave].nombre}</h3>
+            <p>{AREAS[clave].resumen}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="contenedor personas" aria-labelledby="personas-titulo">
+    <div class="personas__imagenes">
+      <Figura imagen="celulas" ancho={800} alto={800} class="personas__a" />
+      <Figura imagen="cuentagotas" ancho={600} alto={800} class="personas__b" />
+    </div>
+    <div>
+      <h2 id="personas-titulo">Quién trabaja en él</h2>
+      <dl>
+        {
+          profesionales.map(({ titulo, texto }) => (
+            <div>
+              <dt>{titulo}</dt>
+              <dd>{texto}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="contenedor calidad" aria-labelledby="calidad-titulo">
+    <Icono nombre="escudo" tamano={40} />
+    <div>
+      <h2 id="calidad-titulo">La calidad, en cada resultado</h2>
+      <p>
+        Los laboratorios analizan cada día muestras de control con valores conocidos y participan en programas externos
+        que comparan sus resultados con los de otros laboratorios. Muchos están, además, acreditados según normas
+        internacionales como la UNE-EN ISO 15189.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  h2 {
+    font-size: var(--texto-2xl);
+  }
+
+  .areas ul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    list-style: none;
+    margin: var(--esp-8) 0 0;
+    padding: 0;
+    border-top: 1px solid var(--color-linea);
+  }
+
+  .areas li {
+    padding: var(--esp-8) var(--esp-6) var(--esp-8) 0;
+    border-bottom: 1px solid var(--color-linea);
+  }
+
+  .areas__icono {
+    display: inline-grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: var(--radio-md);
+    background: var(--color-acento-fondo);
+    color: var(--color-acento);
+  }
+
+  .areas h3 {
+    font-size: var(--texto-lg);
+    margin: var(--esp-4) 0 var(--esp-2);
+  }
+
+  .areas p {
+    color: var(--color-tinta-suave);
+  }
+
+  .personas {
+    margin-top: var(--esp-seccion);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 1rem + 4vw, 5rem);
+    align-items: center;
+  }
+
+  .personas__imagenes {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: var(--esp-4);
+    align-items: end;
+  }
+
+  .personas__imagenes :global(.personas__a) {
+    aspect-ratio: 1;
+  }
+
+  .personas__imagenes :global(.personas__b) {
+    aspect-ratio: 3 / 4;
+    transform: translateY(var(--esp-12));
+  }
+
+  dl {
+    margin: var(--esp-8) 0 0;
+    display: grid;
+    gap: var(--esp-6);
+  }
+
+  dt {
+    font-weight: 700;
+    font-size: var(--texto-lg);
+  }
+
+  dd {
+    margin: var(--esp-1) 0 0;
+    color: var(--color-tinta-suave);
+  }
+
+  .calidad {
+    margin-top: var(--esp-seccion);
+    display: flex;
+    gap: var(--esp-6);
+    padding: var(--esp-8);
+    background: var(--color-superficie);
+    border-radius: var(--radio-md);
+    box-shadow: inset 0 0 0 1px var(--color-linea);
+    color: var(--color-acento);
+  }
+
+  .calidad h2 {
+    font-size: var(--texto-xl);
+    color: var(--color-tinta);
+  }
+
+  .calidad p {
+    margin-top: var(--esp-3);
+    color: var(--color-tinta-suave);
+    max-width: var(--ancho-texto);
+  }
+
+  @media (max-width: 58rem) {
+    .areas ul {
+      grid-template-columns: 1fr 1fr;
+    }
+    .personas {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 36rem) {
+    .areas ul {
+      grid-template-columns: 1fr;
+    }
+    .calidad {
+      flex-direction: column;
+    }
+  }
+</style>

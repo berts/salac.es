@@ -1,0 +1,125 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import EncabezadoPagina from '../../components/ui/EncabezadoPagina.astro';
+import TarjetaFicha from '../../components/divulgacion/TarjetaFicha.astro';
+import AvisoSanitario from '../../components/ui/AvisoSanitario.astro';
+import Icono from '../../components/ui/Icono.astro';
+import { AREAS, type ClaveArea } from '../../data/areas';
+
+const fichas = (await getCollection('divulgacion')).toSorted((a, b) => a.data.title.localeCompare(b.data.title, 'es'));
+const grupos = (Object.keys(AREAS) as ClaveArea[])
+  .map((area) => ({ area, fichas: fichas.filter((f) => f.data.area === area) }))
+  .filter((g) => g.fichas.length > 0);
+---
+
+<Base
+  titulo="Pruebas de laboratorio explicadas"
+  descripcion="Fichas divulgativas sobre las pruebas de laboratorio más frecuentes: qué miden, para qué se piden y cómo prepararse."
+>
+  <EncabezadoPagina
+    titulo="Pruebas de laboratorio explicadas"
+    entradilla="Qué mide cada prueba, para qué se pide y cómo prepararte. Cada ficha indica quién la ha revisado y cuándo."
+    icono="libro"
+    migas={[{ href: '/divulgacion/', texto: 'Divulgación' }]}
+  >
+    <nav aria-label="Áreas" class="areas">
+      <ul>
+        {
+          grupos.map(({ area, fichas }) => (
+            <li>
+              <a href={`#${area}`}>
+                <Icono nombre={AREAS[area].icono} tamano={18} />
+                {AREAS[area].nombre}
+                <span class="areas__n">{fichas.length}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </EncabezadoPagina>
+
+  <div class="contenedor">
+    <AvisoSanitario />
+    {
+      grupos.map(({ area, fichas }) => (
+        <section id={area} class="grupo" aria-labelledby={`t-${area}`}>
+          <header class="grupo__cabecera">
+            <h2 id={`t-${area}`}>{AREAS[area].nombre}</h2>
+            <p>{AREAS[area].resumen}</p>
+          </header>
+          <div class="grupo__fichas">
+            {fichas.map((ficha) => <TarjetaFicha ficha={ficha} />)}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</Base>
+
+<style>
+  .areas ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--esp-2);
+    list-style: none;
+    margin: var(--esp-8) 0 0;
+    padding: 0;
+  }
+
+  .areas a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--esp-2);
+    padding: var(--esp-2) var(--esp-4);
+    border-radius: var(--radio-tubo);
+    background: var(--color-superficie);
+    box-shadow: inset 0 0 0 1px var(--color-linea);
+    color: var(--color-tinta);
+    font-size: var(--texto-sm);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .areas a:hover {
+    box-shadow: inset 0 0 0 1.5px var(--color-acento);
+  }
+
+  .areas__n {
+    min-width: 1.5em;
+    padding: 0 0.4em;
+    border-radius: var(--radio-tubo);
+    background: var(--color-acento-fondo);
+    color: var(--color-acento);
+    text-align: center;
+  }
+
+  .grupo {
+    margin-top: var(--esp-12);
+  }
+
+  .grupo__cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--esp-2) var(--esp-6);
+    padding-bottom: var(--esp-4);
+    margin-bottom: var(--esp-6);
+    border-bottom: 1px solid var(--color-linea);
+  }
+
+  .grupo h2 {
+    font-size: var(--texto-xl);
+  }
+
+  .grupo__cabecera p {
+    color: var(--color-tinta-suave);
+  }
+
+  .grupo__fichas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: var(--esp-4);
+  }
+</style>

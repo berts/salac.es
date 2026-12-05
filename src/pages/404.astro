@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base titulo="Página no encontrada" descripcion="La página que buscas no existe o ha cambiado de dirección.">
+  <section class="contenedor error">
+    <svg viewBox="0 0 60 120" width="60" height="120" aria-hidden="true" focusable="false" class="error__tubo">
+      <rect x="6" y="2" width="48" height="20" rx="5" fill="var(--tapon-gris)" />
+      <path d="M10 22h40v76a20 20 0 0 1-40 0Z" fill="#fff" stroke="#b9c9c7" stroke-width="2" />
+    </svg>
+    <h1>Esta muestra no ha llegado</h1>
+    <p>La página que buscas no existe o ha cambiado de dirección.</p>
+    <p><a class="boton" href="/">Volver al inicio</a></p>
+  </section>
+</Base>
+
+<style>
+  .error {
+    display: grid;
+    justify-items: start;
+    gap: var(--esp-4);
+    padding-block: var(--esp-seccion);
+  }
+
+  .error h1 {
+    font-size: var(--texto-2xl);
+  }
+</style>

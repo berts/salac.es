@@ -1,0 +1,55 @@
+:root {
+  /* Base: blanco clínico frío y tinta azul petróleo */
+  --color-fondo: #f5f8f7;
+  --color-superficie: #ffffff;
+  --color-tinta: #12343b;
+  --color-tinta-suave: #44606a;
+  --color-linea: #d3dedc;
+  --color-linea-fuerte: #9fb4b3;
+  --color-acento: #0f6c74;        /* enlaces y foco: 5.9:1 sobre blanco */
+  --color-acento-fondo: #e3f0ef;
+  --color-aviso: #8a5a00;
+  --color-aviso-fondo: #fdf3dc;
+
+  /* Colores de tapón: solo como relleno o marca, nunca como color de texto */
+  --tapon-azul-claro: #5aa9d6;
+  --tapon-oro: #e0ad2e;
+  --tapon-verde: #2e8a5e;
+  --tapon-lila: #8d6cc0;
+  --tapon-gris: #8f999e;
+
+  /* Tipografía */
+  --fuente-texto: 'Atkinson Hyperlegible Next', 'Segoe UI', system-ui, sans-serif;
+  --fuente-titulo: 'Young Serif', Georgia, 'Times New Roman', serif;
+
+  --texto-sm: 0.9375rem;
+  --texto-base: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --texto-lg: clamp(1.25rem, 1.1rem + 0.5vw, 1.4375rem);
+  --texto-xl: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  --texto-2xl: clamp(2rem, 1.5rem + 2vw, 3rem);
+  --texto-hero: clamp(2.5rem, 1.4rem + 4.6vw, 5.25rem);
+
+  /* Espaciado: ritmo deliberadamente desigual entre bloques */
+  --esp-1: 0.25rem;
+  --esp-2: 0.5rem;
+  --esp-3: 0.75rem;
+  --esp-4: 1rem;
+  --esp-6: 1.5rem;
+  --esp-8: 2rem;
+  --esp-12: 3rem;
+  --esp-seccion: clamp(3.5rem, 2.5rem + 5vw, 7.5rem);
+
+  --ancho-texto: 68ch;
+  --ancho-pagina: 76rem;
+
+  /* Formas: radios distintos según jerarquía */
+  --radio-sm: 4px;
+  --radio-md: 10px;
+  --radio-tubo: 999px;
+
+  --sombra-elevada: 0 1px 2px rgb(18 52 59 / 0.06), 0 12px 32px -12px rgb(18 52 59 / 0.22);
+
+  --duracion-rapida: 150ms;
+  --duracion-normal: 320ms;
+  --curva-salida: cubic-bezier(0.16, 1, 0.3, 1);
+}

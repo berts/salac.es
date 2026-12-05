@@ -1,0 +1,124 @@
+---
+import Logo from './Logo.astro';
+import Icono from '../ui/Icono.astro';
+import { NAVEGACION, SITIO } from '../../data/site';
+
+const anio = new Date().getFullYear();
+---
+
+<footer class="pie">
+  <div class="contenedor pie__rejilla">
+    <div class="pie__identidad">
+      <Logo />
+      <p>{SITIO.lema}. La información de esta web es divulgativa y no sustituye la consulta con tu médico.</p>
+    </div>
+
+    <nav aria-label="Secciones">
+      <h2 class="pie__titulo">Secciones</h2>
+      <ul>
+        {NAVEGACION.map(({ href, texto }) => <li><a href={href}>{texto}</a></li>)}
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="pie__titulo">Contacto</h2>
+      <ul>
+        <li class="pie__dato"><Icono nombre="sobre" tamano={18} /><a href={`mailto:${SITIO.email}`}>{SITIO.email}</a></li>
+        <li class="pie__dato"><Icono nombre="ubicacion" tamano={18} /><span>{SITIO.domicilio}</span></li>
+      </ul>
+    </div>
+
+    <nav aria-label="Información legal">
+      <h2 class="pie__titulo">Legal</h2>
+      <ul>
+        <li><a href="/aviso-legal/">Aviso legal</a></li>
+        <li><a href="/privacidad/">Privacidad</a></li>
+        <li><a href="/cookies/">Cookies</a></li>
+        <li><a href="/accesibilidad/">Accesibilidad</a></li>
+        <li><a href="/creditos/">Créditos de imágenes</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="contenedor pie__base">
+    <p>© {anio} {SITIO.nombre}</p>
+  </div>
+</footer>
+
+<style>
+  .pie {
+    margin-top: var(--esp-seccion);
+    background: var(--color-tinta);
+    color: #dbe7e6;
+    padding-top: var(--esp-12);
+  }
+
+  .pie :global(.logo__siglas) {
+    color: #fff;
+  }
+
+  .pie :global(.logo__nombre) {
+    color: #b7cbca;
+  }
+
+  .pie__rejilla {
+    display: grid;
+    grid-template-columns: 1.6fr repeat(3, 1fr);
+    gap: var(--esp-8);
+  }
+
+  .pie__identidad p {
+    margin-top: var(--esp-4);
+    max-width: 34ch;
+    font-size: var(--texto-sm);
+  }
+
+  .pie__titulo {
+    font-family: var(--fuente-texto);
+    font-size: var(--texto-sm);
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: var(--esp-3);
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--esp-2);
+    font-size: var(--texto-sm);
+  }
+
+  a {
+    color: #e9f3f2;
+  }
+
+  .pie__dato {
+    display: flex;
+    gap: var(--esp-2);
+    align-items: flex-start;
+  }
+
+  .pie__dato :global(.icono) {
+    margin-top: 0.2em;
+    color: #8fb3b2;
+  }
+
+  .pie__base {
+    margin-top: var(--esp-12);
+    padding-block: var(--esp-6);
+    border-top: 1px solid rgb(255 255 255 / 0.14);
+    font-size: 0.875rem;
+    color: #a9bfbe;
+  }
+
+  @media (max-width: 56rem) {
+    .pie__rejilla {
+      grid-template-columns: 1fr 1fr;
+    }
+    .pie__identidad {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

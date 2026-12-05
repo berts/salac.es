@@ -1,0 +1,22 @@
+---
+import PaginaTexto from '../layouts/PaginaTexto.astro';
+import { IMAGENES } from '../data/placeholders';
+
+const imagenes = Object.values(IMAGENES);
+const provisionales = imagenes.some((i) => i.provisional);
+---
+
+<PaginaTexto titulo="Créditos de imágenes" descripcion="Autoría y licencias de las imágenes utilizadas en esta web.">
+  {
+    provisionales && (
+      <p>
+        Mientras la Sociedad facilita sus imágenes definitivas, esta web usa fotografías de Unsplash publicadas bajo la{' '}
+        <a href="https://unsplash.com/license" rel="noopener">licencia Unsplash</a>.
+      </p>
+    )
+  }
+  <ul>
+    {imagenes.map((i) => <li>{i.alt}. Autoría: {i.credito}. <a href={i.fuente} rel="noopener">Fuente</a></li>)}
+  </ul>
+  <p>Los iconos y las ilustraciones de tubos son de elaboración propia.</p>
+</PaginaTexto>

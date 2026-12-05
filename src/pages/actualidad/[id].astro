@@ -1,0 +1,54 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import EncabezadoPagina from '../../components/ui/EncabezadoPagina.astro';
+import Icono from '../../components/ui/Icono.astro';
+import { formatearFecha, formatearRango } from '../../lib/fechas';
+
+export async function getStaticPaths() {
+  const entradas = await getCollection('actualidad');
+  return entradas.map((entrada) => ({ params: { id: entrada.id }, props: { entrada } }));
+}
+
+interface Props {
+  entrada: CollectionEntry<'actualidad'>;
+}
+
+const { entrada } = Astro.props;
+const { title, description, fecha, evento } = entrada.data;
+const { Content } = await render(entrada);
+---
+
+<Base titulo={title} descripcion={description} tipo="article">
+  <EncabezadoPagina titulo={title} entradilla={description} migas={[{ href: '/actualidad/', texto: 'Actualidad' }]}>
+    <p class="meta">
+      <span><Icono nombre="documento" tamano={18} /> Publicado el {formatearFecha(fecha)}</span>
+      {evento && <span><Icono nombre="calendario" tamano={18} /> {formatearRango(evento.inicio, evento.fin)}</span>}
+      {evento && <span><Icono nombre="ubicacion" tamano={18} /> {evento.lugar}</span>}
+    </p>
+  </EncabezadoPagina>
+  <article class="contenedor prosa">
+    <Content />
+  </article>
+</Base>
+
+<style>
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--esp-2) var(--esp-6);
+    margin-top: var(--esp-6);
+    font-size: var(--texto-sm);
+    color: var(--color-tinta-suave);
+  }
+
+  .meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--esp-2);
+  }
+
+  .meta :global(.icono) {
+    color: var(--color-acento);
+  }
+</style>

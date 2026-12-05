@@ -1,0 +1,29 @@
+---
+import Icono from './Icono.astro';
+---
+
+<aside class="aviso" aria-label="Aviso sanitario">
+  <Icono nombre="info" />
+  <p>
+    Esta información es divulgativa y general. <strong>No sustituye la consulta con tu médico</strong>, que es quien
+    interpreta tus resultados según tu historia clínica. Sigue siempre las indicaciones de tu centro de extracción.
+  </p>
+</aside>
+
+<style>
+  .aviso {
+    display: flex;
+    gap: var(--esp-3);
+    padding: var(--esp-4) var(--esp-6) var(--esp-4) var(--esp-4);
+    background: var(--color-acento-fondo);
+    border-left: 4px solid var(--color-acento);
+    border-radius: 0 var(--radio-sm) var(--radio-sm) 0;
+    font-size: var(--texto-sm);
+    max-width: var(--ancho-texto);
+  }
+
+  .aviso :global(.icono) {
+    color: var(--color-acento);
+    margin-top: 0.1em;
+  }
+</style>

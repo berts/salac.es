@@ -1,0 +1,179 @@
+---
+import Logo from './Logo.astro';
+import Icono from '../ui/Icono.astro';
+import { NAVEGACION } from '../../data/site';
+
+const ruta = Astro.url.pathname;
+const esActual = (href: string) => ruta === href || ruta.startsWith(href);
+---
+
+<header class="cabecera">
+  <div class="contenedor cabecera__fila">
+    <a href="/" class="cabecera__marca" aria-label="SALAC, ir a la página de inicio">
+      <Logo />
+    </a>
+
+    <nav aria-label="Principal" class="cabecera__nav">
+      <ul>
+        {
+          NAVEGACION.map(({ href, texto }) => (
+            <li>
+              <a href={href} aria-current={esActual(href) ? 'page' : undefined}>
+                {texto}
+              </a>
+            </li>
+          ))
+        }
+        <li><a href="/contacto/" class="cabecera__contacto" aria-current={esActual('/contacto/') ? 'page' : undefined}>Contacto</a></li>
+      </ul>
+    </nav>
+
+    <details class="menu-movil">
+      <summary>
+        <span class="solo-lector">Menú</span>
+        <Icono nombre="menu" class="menu-movil__abrir" />
+        <Icono nombre="cerrar" class="menu-movil__cerrar" />
+      </summary>
+      <nav aria-label="Principal (móvil)">
+        <ul>
+          {NAVEGACION.map(({ href, texto }) => <li><a href={href} aria-current={esActual(href) ? 'page' : undefined}>{texto}</a></li>)}
+          <li><a href="/contacto/" aria-current={esActual('/contacto/') ? 'page' : undefined}>Contacto</a></li>
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<script>
+  // Escape cierra el menú móvil y devuelve el foco al botón.
+  document.addEventListener('keydown', (evento) => {
+    if (evento.key !== 'Escape') return;
+    const menu = document.querySelector<HTMLDetailsElement>('.menu-movil[open]');
+    if (!menu) return;
+    menu.open = false;
+    menu.querySelector('summary')?.focus();
+  });
+</script>
+
+<style>
+  .cabecera {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgb(245 248 247 / 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--color-linea);
+  }
+
+  .cabecera__fila {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--esp-6);
+    min-height: 4.5rem;
+  }
+
+  .cabecera__marca {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .cabecera__nav ul {
+    display: flex;
+    align-items: center;
+    gap: var(--esp-1);
+  }
+
+  .cabecera__nav a,
+  .menu-movil a {
+    display: block;
+    padding: var(--esp-2) var(--esp-3);
+    color: var(--color-tinta);
+    text-decoration: none;
+    border-radius: var(--radio-sm);
+    font-size: var(--texto-sm);
+    font-weight: 700;
+  }
+
+  .cabecera__nav a:hover {
+    background: var(--color-acento-fondo);
+  }
+
+  /* Página actual: subrayado grueso, como la marca de llenado de un tubo */
+  .cabecera__nav a[aria-current='page'] {
+    box-shadow: inset 0 -3px 0 var(--color-acento);
+    border-radius: 0;
+  }
+
+  .cabecera__contacto {
+    margin-left: var(--esp-2);
+    box-shadow: inset 0 0 0 1.5px var(--color-tinta);
+  }
+
+  .menu-movil {
+    display: none;
+    position: relative;
+  }
+
+  .menu-movil summary {
+    list-style: none;
+    cursor: pointer;
+    padding: var(--esp-2);
+    border-radius: var(--radio-sm);
+  }
+
+  .menu-movil summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .menu-movil :global(.menu-movil__cerrar),
+  .menu-movil[open] :global(.menu-movil__abrir) {
+    display: none;
+  }
+
+  .menu-movil[open] :global(.menu-movil__cerrar) {
+    display: block;
+  }
+
+  .menu-movil nav {
+    position: absolute;
+    right: 0;
+    top: calc(100% + var(--esp-2));
+    width: min(18rem, 80vw);
+    padding: var(--esp-2);
+    background: var(--color-superficie);
+    border: 1px solid var(--color-linea);
+    border-radius: var(--radio-md);
+    box-shadow: var(--sombra-elevada);
+  }
+
+  .menu-movil a {
+    font-size: var(--texto-base);
+    padding: var(--esp-3);
+  }
+
+  .menu-movil a[aria-current='page'] {
+    background: var(--color-acento-fondo);
+  }
+
+  @media (max-width: 68rem) {
+    .cabecera__nav {
+      display: none;
+    }
+    .menu-movil {
+      display: block;
+    }
+  }
+
+  @media (max-width: 30rem) {
+    .cabecera__marca :global(.logo__nombre) {
+      display: none;
+    }
+  }
+</style>
