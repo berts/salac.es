@@ -8,7 +8,7 @@ import type { NombreIcono } from '../../../../components/ui/iconos';
 import { TUBOS } from '../../../../data/tubos';
 import { ATRIBUCION_LTO } from '../../../../data/atribucion';
 import { formatearFecha } from '../../../../lib/fechas';
-import { slugificar } from '../../../../lib/catalogo';
+import { primeraFrase, slugificar } from '../../../../lib/catalogo';
 
 export async function getStaticPaths() {
   const pruebas = await getCollection('pruebas');
@@ -21,9 +21,11 @@ interface Props {
 
 const { prueba } = Astro.props;
 const d = prueba.data;
-const { Content } = await render(prueba);
+const { Content, headings } = await render(prueba);
 const relacionadas = await getEntries(d.relacionadas);
 const mostrarProvisional = d.placeholder && import.meta.env.PUBLIC_LANZADO !== 'true';
+const tubo = Object.values(TUBOS).find((t) => t.ficha === prueba.id) ?? (d.tubo ? TUBOS[d.tubo] : undefined);
+const fechaIso = (f: Date) => f.toISOString().slice(0, 10);
 
 // «Aspectos generales»: las cuatro preguntas rápidas del modelo de Lab Tests Online
 const generales = (
@@ -34,6 +36,20 @@ const generales = (
     { icono: 'reloj', titulo: '¿Es necesaria alguna preparación previa?', texto: d.general.preparacion },
   ] satisfies { icono: NombreIcono; titulo: string; texto?: string }[]
 ).filter((g): g is typeof g & { texto: string } => Boolean(g.texto));
+
+const indice = [
+  ...(generales.length ? [{ slug: 'aspectos-generales', text: 'Aspectos generales' }] : []),
+  ...headings.filter((h) => h.depth === 2),
+  ...(relacionadas.length || d.enfermedades.length ? [{ slug: 'relacionado', text: 'Pruebas y enfermedades relacionadas' }] : []),
+];
+
+const procedencia =
+  d.origen.fuente === 'salac'
+    ? 'Redactado por SALAC'
+    : d.origen.adaptada
+      ? `Adaptado por SALAC a partir de ${ATRIBUCION_LTO.nombre}`
+      : `Fuente: ${ATRIBUCION_LTO.nombre}`;
+
 const migas = [
   { href: '/recursos/', texto: 'Recursos' },
   { href: '/recursos/pruebas-de-laboratorio/', texto: 'Pruebas de laboratorio' },
@@ -42,29 +58,31 @@ const migas = [
 ---
 
 <Base titulo={d.title} descripcion={d.description} tipo="article">
-  <EncabezadoPagina titulo={d.title} entradilla={d.description} migas={migas}>
+  <EncabezadoPagina titulo={d.title} entradilla={primeraFrase(d.description)} migas={migas}>
     {
-      (d.alias.length > 0 || d.nombreSistematico) && (
-        <dl class="nombres">
-          {d.alias.length > 0 && (
-            <div>
-              <dt>También conocido como</dt>
-              <dd>{d.alias.join(', ')}</dd>
-            </div>
-          )}
-          {d.nombreSistematico && (
-            <div>
-              <dt>Nombre sistemático</dt>
-              <dd>{d.nombreSistematico}</dd>
-            </div>
-          )}
-        </dl>
+      d.alias.length > 0 && (
+        <div class="alias">
+          <span class="alias__etiqueta">También conocido como</span>
+          <ul>{d.alias.map((a) => <li>{a}</li>)}</ul>
+        </div>
       )
     }
+    <p class="procedencia">
+      {tubo && (
+        <span class="procedencia__tubo">
+          <span class="procedencia__tapon" style={`background: ${tubo.color}`} aria-hidden="true" />
+          {tubo.nombre}
+        </span>
+      )}
+      <span>{procedencia}</span>
+      <span>
+        Versión del <time datetime={fechaIso(d.revision.fecha)}>{formatearFecha(d.revision.fecha)}</time>
+      </span>
+    </p>
   </EncabezadoPagina>
 
   <div class="contenedor ficha">
-    <div class="ficha__principal">
+    <article class="ficha__articulo">
       {
         mostrarProvisional && (
           <p class="provisional">
@@ -73,121 +91,210 @@ const migas = [
         )
       }
 
-      {generales.length > 0 && (
-      <section aria-labelledby="generales-titulo">
-        <h2 id="generales-titulo" class="ficha__h2">Aspectos generales</h2>
-        <dl class="generales">
-          {
-            generales.map(({ icono, titulo, texto }) => (
-              <div class="generales__item">
-                <dt>
-                  <Icono nombre={icono} tamano={20} />
-                  {titulo}
-                </dt>
-                <dd>{texto}</dd>
-              </div>
-            ))
-          }
-        </dl>
-      </section>
-      )}
-
-      <article class="prosa">
-        <Content />
-      </article>
-
-      <AvisoSanitario />
-    </div>
-
-    <aside class="lateral" aria-label="Información relacionada">
       {
-        d.tubo && (
-          <section>
-            <h2>Tubo de extracción</h2>
-            <p class="lateral__tubo">
-              <span class="lateral__tapon" style={`background: ${TUBOS[d.tubo].color}`} aria-hidden="true" />
-              {TUBOS[d.tubo].nombre} · {TUBOS[d.tubo].aditivo}
-            </p>
+        indice.length > 2 && (
+          <details class="indice-movil">
+            <summary>En esta ficha</summary>
+            <ol data-indice>
+              {indice.map((h) => (
+                <li><a href={`#${h.slug}`}>{h.text}</a></li>
+              ))}
+            </ol>
+          </details>
+        )
+      }
+
+      {
+        generales.length > 0 && (
+          <section class="generales" aria-labelledby="aspectos-generales">
+            <h2 id="aspectos-generales">Aspectos generales</h2>
+            <dl>
+              {generales.map(({ icono, titulo, texto }) => (
+                <div class="generales__item">
+                  <dt>
+                    <Icono nombre={icono} tamano={20} />
+                    {titulo}
+                  </dt>
+                  <dd>{texto}</dd>
+                </div>
+              ))}
+            </dl>
           </section>
         )
       }
+
+      <div class="prosa ficha__prosa">
+        <Content />
+      </div>
+
+      <AvisoSanitario />
+    </article>
+
+    {
+      indice.length > 2 && (
+        <nav class="indice" aria-label="En esta ficha">
+          <p class="indice__titulo">En esta ficha</p>
+          <ol data-indice>
+            {indice.map((h) => (
+              <li><a href={`#${h.slug}`}>{h.text}</a></li>
+            ))}
+          </ol>
+        </nav>
+      )
+    }
+  </div>
+
+  <section class="relacionado" id="relacionado" aria-labelledby="relacionado-titulo">
+    <div class="contenedor relacionado__rejilla">
+      <h2 id="relacionado-titulo" class="solo-lector">Pruebas y enfermedades relacionadas</h2>
       {
         relacionadas.length > 0 && (
-          <section>
-            <h2>Pruebas relacionadas</h2>
-            <ul>{relacionadas.map((r) => <li><a href={`/recursos/pruebas-de-laboratorio/catalogo/${r.id}/`}>{r.data.title}</a></li>)}</ul>
-          </section>
+          <div>
+            <h3>Pruebas relacionadas</h3>
+            <ul class="etiquetas">
+              {relacionadas.map((r) => (
+                <li><a href={`/recursos/pruebas-de-laboratorio/catalogo/${r.id}/`}>{r.data.title}</a></li>
+              ))}
+            </ul>
+          </div>
         )
       }
       {
         d.enfermedades.length > 0 && (
-          <section>
-            <h2>Enfermedades y situaciones</h2>
-            <ul>
+          <div>
+            <h3>Enfermedades y situaciones</h3>
+            <ul class="etiquetas">
               {d.enfermedades.map((e) => (
                 <li><a href={`/recursos/pruebas-de-laboratorio/enfermedades/#${slugificar(e)}`}>{e}</a></li>
               ))}
             </ul>
-          </section>
+          </div>
         )
       }
-      <section class="lateral__revision">
-        <h2>Revisión</h2>
-        <p>{d.revision.autor}</p>
-        <p>
-          Actualizado el <time datetime={d.revision.fecha.toISOString().slice(0, 10)}>{formatearFecha(d.revision.fecha)}</time>
-        </p>
-        <h3>Fuentes</h3>
-        <ul>{d.revision.fuentes.map((f) => <li>{f.url ? <a href={f.url} rel="noopener">{f.titulo}</a> : f.titulo}</li>)}</ul>
-      </section>
-      {
-        d.origen.fuente === 'labtestsonline' && (
-          <section class="lateral__origen">
-            <p>{d.origen.adaptada ? ATRIBUCION_LTO.textoAdaptado : ATRIBUCION_LTO.texto}</p>
-            <a href={d.origen.url} rel="noopener">
-              Ver la ficha original en {ATRIBUCION_LTO.nombre} <Icono nombre="enlace" tamano={16} />
-            </a>
-          </section>
-        )
-      }
-    </aside>
-  </div>
+      <div class="revision">
+        <h3>Procedencia y revisión</h3>
+        {
+          d.origen.fuente === 'labtestsonline' ? (
+            <>
+              <p>{d.origen.adaptada ? ATRIBUCION_LTO.textoAdaptado : ATRIBUCION_LTO.texto}</p>
+              <p>
+                Versión del original: <time datetime={fechaIso(d.origen.actualizado)}>{formatearFecha(d.origen.actualizado)}</time>
+              </p>
+              <a class="revision__original" href={d.origen.url} rel="noopener">
+                Ver la ficha original <Icono nombre="enlace" tamano={16} />
+              </a>
+            </>
+          ) : (
+            <>
+              <p>
+                {d.revision.autor} · <time datetime={fechaIso(d.revision.fecha)}>{formatearFecha(d.revision.fecha)}</time>
+              </p>
+              <ul>
+                {d.revision.fuentes.map((f) => <li>{f.url ? <a href={f.url} rel="noopener">{f.titulo}</a> : f.titulo}</li>)}
+              </ul>
+            </>
+          )
+        }
+      </div>
+    </div>
+  </section>
 </Base>
 
+<script>
+  // Marca en el índice la sección visible (mejora progresiva: sin JS el índice funciona igual).
+  const enlaces = [...document.querySelectorAll<HTMLAnchorElement>('[data-indice] a')];
+  const destinos = [...new Set(enlaces.map((a) => a.hash))]
+    .map((hash) => document.getElementById(decodeURIComponent(hash.slice(1))))
+    .filter((el): el is HTMLElement => el !== null);
+
+  if (destinos.length && 'IntersectionObserver' in window) {
+    const marcar = (id: string) => {
+      for (const a of enlaces) {
+        if (a.hash === `#${id}`) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      }
+    };
+    const observador = new IntersectionObserver(
+      (entradas) => {
+        const visible = entradas.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        if (visible) marcar(visible.target.id);
+      },
+      { rootMargin: '-15% 0px -70% 0px' },
+    );
+    for (const destino of destinos) observador.observe(destino);
+  }
+</script>
+
 <style>
-  .nombres {
+  /* Cabecera: nombres alternativos y procedencia */
+  .alias {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--esp-2) var(--esp-8);
-    margin: var(--esp-6) 0 0;
-    font-size: var(--texto-sm);
+    align-items: baseline;
+    gap: var(--esp-2) var(--esp-3);
+    margin-top: var(--esp-6);
   }
 
-  .nombres dt {
+  .alias__etiqueta {
+    font-size: var(--texto-sm);
     color: var(--color-tinta-suave);
   }
 
-  .nombres dd {
+  .alias ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--esp-2);
+    list-style: none;
     margin: 0;
+    padding: 0;
+  }
+
+  .alias li {
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    background: var(--color-superficie);
+    box-shadow: inset 0 0 0 1px var(--color-linea);
+    font-size: var(--texto-sm);
     font-weight: 700;
   }
 
+  .procedencia {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--esp-2) var(--esp-6);
+    margin-top: var(--esp-4);
+    font-size: var(--texto-sm);
+    color: var(--color-tinta-suave);
+  }
+
+  .procedencia__tubo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--esp-2);
+    font-weight: 700;
+    color: var(--color-tinta);
+  }
+
+  .procedencia__tapon {
+    width: 0.75rem;
+    height: 1.1rem;
+    border-radius: 3px;
+  }
+
+  /* Rejilla: columna de lectura + índice fijo */
   .ficha {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 19rem;
+    grid-template-columns: minmax(0, 46rem) 15rem;
+    justify-content: space-between;
     gap: clamp(2rem, 1rem + 4vw, 5rem);
     align-items: start;
   }
 
-  .ficha__principal {
+  .ficha__articulo {
     display: grid;
     gap: var(--esp-12);
     min-width: 0;
-  }
-
-  .ficha__h2 {
-    font-size: var(--texto-xl);
-    margin-bottom: var(--esp-6);
   }
 
   .provisional {
@@ -202,7 +309,14 @@ const migas = [
     font-weight: 700;
   }
 
-  .generales {
+  /* Aspectos generales */
+  .generales h2 {
+    font-size: var(--texto-xl);
+    margin-bottom: var(--esp-6);
+    scroll-margin-top: 6rem;
+  }
+
+  .generales dl {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 1px;
@@ -220,12 +334,15 @@ const migas = [
 
   .generales dt {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: var(--esp-2);
     font-weight: 700;
+    line-height: 1.35;
   }
 
   .generales dt :global(.icono) {
+    flex: none;
+    margin-top: 0.1em;
     color: var(--color-acento);
   }
 
@@ -234,86 +351,205 @@ const migas = [
     color: var(--color-tinta-suave);
   }
 
-  .prosa :global(h2:first-child) {
-    margin-top: 0;
+  /* Cuerpo: cada sección principal se separa con una línea; las preguntas, en sans */
+  .ficha__prosa :global(h2) {
+    margin-top: var(--esp-12);
+    padding-top: var(--esp-8);
+    border-top: 1px solid var(--color-linea);
+    scroll-margin-top: 6rem;
   }
 
-  .lateral {
+  .ficha__prosa :global(h2:first-child) {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .ficha__prosa :global(h3) {
+    font-family: var(--fuente-texto);
+    font-size: var(--texto-lg);
+    font-weight: 700;
+    margin-top: var(--esp-8);
+    scroll-margin-top: 6rem;
+  }
+
+  .ficha__prosa :global(h4) {
+    font-family: var(--fuente-texto);
+    font-size: var(--texto-base);
+    font-weight: 700;
+    margin-top: var(--esp-6);
+  }
+
+  .ficha__prosa :global(li strong:first-child) {
+    color: var(--color-tinta);
+  }
+
+  /* Índice fijo */
+  .indice {
     position: sticky;
     top: 6rem;
-    display: grid;
-    gap: var(--esp-6);
+    max-height: calc(100vh - 8rem);
+    overflow-y: auto;
+    padding-left: var(--esp-4);
+    border-left: 1px solid var(--color-linea);
     font-size: var(--texto-sm);
   }
 
-  .lateral section + section {
-    padding-top: var(--esp-6);
-    border-top: 1px solid var(--color-linea);
-  }
-
-  .lateral h2,
-  .lateral h3 {
-    font-family: var(--fuente-texto);
+  .indice__titulo {
     font-weight: 700;
-    font-size: var(--texto-sm);
-    margin-bottom: var(--esp-2);
+    margin-bottom: var(--esp-3);
   }
 
-  .lateral h3 {
+  .indice ol,
+  .indice-movil ol {
+    display: grid;
+    gap: var(--esp-1);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .indice a {
+    display: block;
+    position: relative;
+    padding: var(--esp-1) 0;
+    color: var(--color-tinta-suave);
+    text-decoration: none;
+    line-height: 1.35;
+  }
+
+  .indice a:hover {
+    color: var(--color-tinta);
+  }
+
+  /* La marca de sección actual se alinea con la línea del índice */
+  .indice a[aria-current]::before {
+    content: '';
+    position: absolute;
+    inset: 0.2em auto 0.2em calc(-1 * var(--esp-4) - 1px);
+    width: 3px;
+    background: var(--color-acento);
+  }
+
+  .indice a[aria-current] {
+    color: var(--color-tinta);
+    font-weight: 700;
+  }
+
+  .indice-movil {
+    display: none;
+    padding: var(--esp-3) var(--esp-4);
+    background: var(--color-superficie);
+    border-radius: var(--radio-md);
+    box-shadow: inset 0 0 0 1px var(--color-linea);
+  }
+
+  .indice-movil summary {
+    cursor: pointer;
+    font-weight: 700;
+  }
+
+  .indice-movil ol {
     margin-top: var(--esp-3);
   }
 
-  .lateral ul {
-    margin: 0;
-    padding-left: 1.1em;
+  .indice-movil a {
+    display: block;
+    padding: var(--esp-1) 0;
+  }
+
+  /* Franja final: relacionadas, enfermedades y procedencia */
+  .relacionado {
+    margin-top: var(--esp-seccion);
+    /* La franja enlaza con el pie: anula su separación superior */
+    margin-bottom: calc(-1 * var(--esp-seccion));
+    padding-block: var(--esp-12);
+    background: var(--color-superficie);
+    border-top: 1px solid var(--color-linea);
+    scroll-margin-top: 5rem;
+  }
+
+  .relacionado__rejilla {
     display: grid;
-    gap: var(--esp-1);
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: var(--esp-8) clamp(2rem, 1rem + 3vw, 4rem);
+    align-items: start;
   }
 
-  .lateral__tubo {
-    display: flex;
-    align-items: center;
-    gap: var(--esp-2);
+  .relacionado h3 {
+    font-family: var(--fuente-texto);
+    font-size: var(--texto-sm);
     font-weight: 700;
+    margin-bottom: var(--esp-3);
   }
 
-  .lateral__tapon {
-    width: 0.9rem;
-    height: 1.25rem;
-    flex: none;
-    border-radius: 3px;
+  .etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--esp-2);
+    list-style: none;
+    margin: 0;
+    padding: 0;
   }
 
-  .lateral__revision p {
+  .etiquetas a {
+    display: inline-block;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    background: var(--color-fondo);
+    box-shadow: inset 0 0 0 1px var(--color-linea-fuerte);
+    color: var(--color-tinta);
+    font-size: var(--texto-sm);
+    text-decoration: none;
+    transition: box-shadow var(--duracion-rapida) ease, background var(--duracion-rapida) ease;
+  }
+
+  .etiquetas a:hover {
+    background: var(--color-acento-fondo);
+    box-shadow: inset 0 0 0 1.5px var(--color-acento);
+  }
+
+  .revision {
+    display: grid;
+    gap: var(--esp-2);
+    font-size: var(--texto-sm);
     color: var(--color-tinta-suave);
   }
 
-  .lateral__origen {
-    display: grid;
-    gap: var(--esp-2);
-    padding: var(--esp-4);
-    background: var(--color-acento-fondo);
-    border-radius: var(--radio-sm);
+  .revision ul {
+    margin: 0;
+    padding-left: 1.1em;
   }
 
-  .lateral__origen a {
+  .revision__original {
     display: inline-flex;
     align-items: center;
     gap: var(--esp-1);
+    margin-top: var(--esp-2);
     font-weight: 700;
   }
 
-  @media (max-width: 60rem) {
+  @media (max-width: 64rem) {
     .ficha {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
-    .lateral {
-      position: static;
+    .indice {
+      display: none;
+    }
+    .indice-movil {
+      display: block;
+    }
+    .relacionado__rejilla {
+      grid-template-columns: 1fr 1fr;
+    }
+    .revision {
+      grid-column: 1 / -1;
     }
   }
 
   @media (max-width: 36rem) {
-    .generales {
+    .generales dl,
+    .relacionado__rejilla {
       grid-template-columns: 1fr;
     }
   }

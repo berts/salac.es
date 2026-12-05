@@ -100,6 +100,25 @@ test('la ficha muestra los aspectos generales y enlaza el índice de enfermedade
   await page.goto('/recursos/pruebas-de-laboratorio/catalogo/glucosa/');
   await expect(page.getByRole('heading', { name: 'Aspectos generales' })).toBeVisible();
   await expect(page.getByText('¿Qué muestra se requiere?')).toBeVisible();
-  await page.getByRole('complementary').getByRole('link', { name: 'Diabetes', exact: true }).click();
+  await page.locator('#relacionado').getByRole('link', { name: 'Diabetes', exact: true }).click();
   await expect(page).toHaveURL(/enfermedades\/#diabetes$/);
+});
+
+test('la ficha tiene índice fijo que marca la sección visible y términos destacados', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/recursos/pruebas-de-laboratorio/catalogo/hemograma/');
+  const indice = page.getByRole('navigation', { name: 'En esta ficha' });
+  await expect(indice).toBeVisible();
+  await indice.getByRole('link', { name: 'Preguntas comunes' }).click();
+  await expect(indice.locator('a[aria-current]')).toHaveText('Preguntas comunes');
+  await expect(page.locator('.ficha__prosa li > strong').first()).toBeVisible();
+  await expect(page.getByRole('link', { name: /Ver la ficha original/ })).toHaveAttribute('href', /labtestsonline\.es/);
+});
+
+test('en móvil el índice se pliega en «En esta ficha»', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto('/recursos/pruebas-de-laboratorio/catalogo/hemograma/');
+  await expect(page.getByRole('navigation', { name: 'En esta ficha' })).toBeHidden();
+  await page.locator('.indice-movil summary').click();
+  await expect(page.locator('.indice-movil').getByRole('link', { name: 'Aspectos generales' })).toBeVisible();
 });

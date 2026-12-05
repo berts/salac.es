@@ -63,3 +63,24 @@ describe('indiceDeEnfermedades', () => {
     expect(indice[1].pruebas.map((x) => x.id)).toEqual(['glucosa', 'hba1c']);
   });
 });
+
+import { primeraFrase } from '../src/lib/catalogo';
+
+describe('primeraFrase', () => {
+  test('devuelve la primera frase completa', () => {
+    expect(primeraFrase('El hemograma evalúa las células. Sirve para mucho.')).toBe('El hemograma evalúa las células.');
+  });
+  test('no corta en abreviaturas ni decimales', () => {
+    expect(primeraFrase('Mide la vit. B12 a 1.5 mg en el suero. Otra.')).toBe('Mide la vit. B12 a 1.5 mg en el suero.');
+  });
+  test('quita los puntos suspensivos de un resumen recortado', () => {
+    expect(primeraFrase('Texto sin punto final que fue recortado…')).toBe('Texto sin punto final que fue recortado…');
+    expect(primeraFrase('Una frase. Y otra recortada…')).toBe('Una frase.');
+  });
+  test('si la frase es muy larga, recorta por palabra', () => {
+    const larga = `${'palabra '.repeat(60)}fin.`;
+    const r = primeraFrase(larga, 100);
+    expect(r.length).toBeLessThanOrEqual(101);
+    expect(r.endsWith('…')).toBe(true);
+  });
+});

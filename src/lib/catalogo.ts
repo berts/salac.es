@@ -46,3 +46,22 @@ export function slugificar(texto: string): string {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
 }
+
+const ABREVIATURAS = new Set(['vit', 'ej', 'p', 'aprox', 'dr', 'dra', 'sr', 'sra', 'núm', 'pág', 'fig', 'vs', 'cf', 'ca']);
+
+/**
+ * Primera frase de un texto, para entradillas. Corta en «. » seguido de mayúscula,
+ * salvo tras abreviaturas («vit. B12»); «1.5» no cuenta porque no lleva espacio. Si excede `max`, recorta por palabra.
+ */
+export function primeraFrase(texto: string, max = 240): string {
+  const limpio = texto.trim();
+  const fin = [...limpio.matchAll(/[.!?](?=\s+[A-ZÁÉÍÓÚÑ¿¡])/gu)].find(({ index }) => {
+    if (limpio[index] !== '.') return true;
+    const palabra = limpio.slice(0, index).match(/(\p{L}+)$/u)?.[1] ?? '';
+    return !ABREVIATURAS.has(palabra.toLocaleLowerCase('es'));
+  })?.index;
+  const frase = fin === undefined ? limpio : limpio.slice(0, fin + 1);
+  if (frase.length <= max) return frase;
+  const corte = frase.slice(0, max);
+  return `${corte.slice(0, corte.lastIndexOf(' '))}…`;
+}
