@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 import { loadEnv } from 'vite';
 import sitemap from '@astrojs/sitemap';
 import { guardiaDeLanzamiento } from './scripts/guardia-lanzamiento.mjs';
+import { infoCompilacion } from './scripts/info-compilacion.mjs';
 
 /**
  * PUBLIC_LANZADO=true solo en el entorno de producción de Cloudflare Pages
@@ -20,7 +21,7 @@ export default defineConfig({
   integrations: [sitemap(), guardiaDeLanzamiento({ activa: lanzado })],
   build: { format: 'directory' },
   // Scripts siempre como fichero externo: permite una CSP estricta (script-src 'self').
-  vite: { build: { assetsInlineLimit: 0 } },
+  vite: { build: { assetsInlineLimit: 0 }, define: infoCompilacion() },
   image: {
     layout: 'constrained',
     responsiveStyles: true,

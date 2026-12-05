@@ -4,6 +4,13 @@ import Icono from '../ui/Icono.astro';
 import { NAVEGACION, SITIO } from '../../data/site';
 
 const anio = new Date().getFullYear();
+const compilado = import.meta.env.PUBLIC_BUILD_TIME;
+const versionWeb = import.meta.env.PUBLIC_BUILD_REF;
+const compiladoTexto = new Intl.DateTimeFormat('es-ES', {
+  dateStyle: 'short',
+  timeStyle: 'short',
+  timeZone: 'Europe/Madrid',
+}).format(new Date(compilado));
 ---
 
 <footer class="pie">
@@ -43,6 +50,9 @@ const anio = new Date().getFullYear();
 
   <div class="contenedor pie__base">
     <p>© {anio} {SITIO.nombre}</p>
+    <p class="pie__version">
+      Versión {versionWeb} · <time datetime={compilado}>{compiladoTexto}</time>
+    </p>
   </div>
 </footer>
 
@@ -114,8 +124,18 @@ const anio = new Date().getFullYear();
     margin-top: var(--esp-12);
     padding-block: var(--esp-6);
     border-top: 1px solid rgb(255 255 255 / 0.14);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--esp-2) var(--esp-6);
     font-size: 0.875rem;
     color: #a9bfbe;
+  }
+
+  /* Traza de la versión publicada: discreta, pero legible para soporte */
+  .pie__version {
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
   }
 
   @media (max-width: 56rem) {
