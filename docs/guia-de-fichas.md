@@ -28,7 +28,7 @@ Solo se publican las fichas adaptadas (`origen.adaptada: true`) o propias de SAL
 
 ## Cuerpo
 
-Máximo 600 palabras; lo normal son 350–500. Encabezados `##`, con este texto exacto y en este orden:
+Máximo 650 palabras; lo normal son 350–550. Encabezados `##`, con este texto exacto y en este orden:
 
 1. **Qué se analiza** — qué es y qué papel tiene en el organismo. De uno a tres párrafos.
 2. **Para qué se solicita** — los usos habituales.

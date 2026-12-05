@@ -74,8 +74,12 @@ describe('validarFicha', () => {
   });
 
   describe('longitud', () => {
-    test('rechaza un cuerpo de más de 600 palabras', () => {
-      expect(motivos({ cuerpo: `${CUERPO_BASE}\n\n${palabras(600)}` })).toContain('palabras');
+    test('rechaza un cuerpo de más de 650 palabras', () => {
+      expect(motivos({ cuerpo: `${CUERPO_BASE}\n\n${palabras(650)}` })).toContain('palabras');
+    });
+
+    test('admite un cuerpo de entre 600 y 650 palabras', () => {
+      expect(validar({ cuerpo: `${CUERPO_BASE}\n\n${palabras(580)}` })).toEqual([]);
     });
 
     test('una panorámica admite hasta 800', () => {

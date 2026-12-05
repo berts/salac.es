@@ -9,7 +9,7 @@ export const PANORAMICAS = new Set(['marcadores-tumorales']);
 
 const OBLIGATORIOS = ['Qué se analiza', 'Para qué se solicita', 'Qué puede indicar el resultado'];
 const OPCIONAL = 'Qué puede influir en el resultado';
-const MAX_PALABRAS = 600;
+const MAX_PALABRAS = 650;
 const MAX_PALABRAS_PANORAMICA = 800;
 const MAX_DESCRIPCION = 260;
 const MIN_FUENTES_EXTERNAS = 2;

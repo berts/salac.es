@@ -2,75 +2,72 @@
 title: "Albúmina en orina y cociente albúmina/creatinina en orina"
 alias: ["microalbúmina","cociente albúmina/creatinina en orina","ACR","UACR","microalbuminuria"]
 nombreSistematico: "albúmina en orina, cociente albúmina/creatinina en orina"
-description: "La albúmina es una proteína plasmática que se encuentra a elevadas concentraciones en sangre, de manera que cuando los riñones funcionan adecuadamente no se pierde prácticamente albúmina por la orina. Cuando existe una lesión o enfermedad renal, los riñones…"
+description: "La albúmina es una proteína de la sangre que los riñones sanos apenas dejan pasar a la orina. Medirla en orina, por lo general como cociente albúmina/creatinina, ayuda a reconocer un daño renal en fases tempranas."
 general:
-  porQue: "Para detectar precozmente una enfermedad renal en personas con diabetes u otros factores de riesgo como la hipertensión."
-  cuando: "En las personas con diabetes de tipo 1 con carácter anual, a partir del quinto año después del diagnóstico, mientras que las personas con diabetes tipo 2 deberían realizarse esta prueba desde el mismo momento del diagnóstico. En el caso de la hipertensión se recomienda la medición de albúmina en orina regularmente; la periodicidad con la que se realizará la prueba la establece el médico."
-  muestra: "La determinación se realiza a partir de una muestra de orina aleatoria o de una muestra de orina de tiempo controlado (por ejemplo, durante toda la noche) o de una orina de 24 horas."
-  preparacion: "Para esta prueba no se necesita ninguna preparación especial."
+  porQue: "Para reconocer de forma temprana un daño en los riñones en personas con diabetes, hipertensión u otros factores de riesgo, y para seguir su evolución."
+  cuando: "Cada año en personas con diabetes: en la de tipo 2 desde el diagnóstico y en la de tipo 1 a partir del quinto año. En la hipertensión y otras situaciones de riesgo, con la frecuencia que indique el profesional."
+  muestra: "Una muestra de orina aislada, de preferencia la primera de la mañana. A veces se pide la orina recogida durante un tiempo determinado, como toda la noche o 24 horas."
+  preparacion: "No suele requerir preparación especial. El ejercicio intenso y la menstruación pueden elevar el resultado de forma pasajera, por lo que algunos centros piden evitar el primero y avisar de la segunda. Prevalecen las indicaciones del centro."
 relacionadas: ["beta-2-microglobulina-enfermedad-renal","creatinina","perfil-renal","proteinas-en-orina-y-cociente-proteinacreatinina-en-orina","monitorizacion-continua-de-glucosa","prealbumina"]
 enfermedades: ["Enfermedad hepática","Enfermedad cardiovascular","Enfermedad renal","Diabetes","Hipertensión","Malnutrición","Infección del tracto urinario"]
 origen:
   fuente: "labtestsonline"
   url: "https://www.labtestsonline.es/tests/albumina-en-orina-y-cociente-albuminacreatinina-en-orina"
   actualizado: 2021-12-29
+  adaptada: true
 revision:
-  autor: "Lab Tests Online España (SEMEDLAB)"
-  fecha: 2021-12-29
+  autor: "SALAC (borrador pendiente de revisión)"
+  fecha: 2026-12-05
+  estado: "pendiente"
   fuentes:
-    - titulo: "Lab Tests Online España"
+    - titulo: "Lab Tests Online España (SEMEDLAB): Albúmina en orina y cociente albúmina/creatinina en orina"
       url: "https://www.labtestsonline.es/tests/albumina-en-orina-y-cociente-albuminacreatinina-en-orina"
+    - titulo: "MedlinePlus (National Library of Medicine, NIH): Microalbumin Creatinine Ratio"
+      url: "https://medlineplus.gov/lab-tests/microalbumin-creatinine-ratio/"
+    - titulo: "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH): Chronic Kidney Disease Tests & Diagnosis"
+      url: "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/tests-diagnosis"
+    - titulo: "KDIGO: 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease, Summary of Recommendation Statements and Practice Points"
+      url: "https://kdigo.org/wp-content/uploads/2026/05/KDIGO-2024-CKD-Guideline-Summary-Recommendations-and-Practice-Points.pdf"
+    - titulo: "National Institute for Health and Care Excellence (NICE): Chronic kidney disease: assessment and management (NG203), Recommendations"
+      url: "https://www.nice.org.uk/guidance/ng203/chapter/Recommendations"
 ---
 
-## ¿Qué es lo que se analiza?
+## Qué se analiza
 
-La albúmina es una proteína plasmática que se encuentra a elevadas concentraciones en sangre, de manera que cuando los riñones funcionan adecuadamente no se pierde prácticamente albúmina por la orina. Cuando existe una lesión o enfermedad renal, los riñones empiezan a perder su capacidad de retener la albúmina y otras proteínas. Una de las primeras proteínas que se detecta cuando existe daño renal es la albúmina. Una pequeña cantidad de albúmina en la orina, a veces se denomina microalbúmina o microalbuminuria en orina. La "microalbuminuria" está siendo reemplazada lentamente por el término "albuminuria", que se refiere a cualquier elevación de la albúmina en la orina.
+La albúmina es una proteína muy abundante en la parte líquida de la sangre. Los riñones sanos la conservan: sus filtros, los glomérulos, no dejan pasar las proteínas grandes, y la pequeña cantidad que se cuela se recupera antes de que se forme la orina. Por eso en la orina apenas hay albúmina.
 
-El plasma o parte líquida de la sangre, contiene muchas y diversas proteínas. Una de las funciones principales de los riñones es conservar las proteínas plasmáticas, es decir, evitar que se pierdan o se excreten en la orina junto con sustancias de desecho del organismo. Existen dos mecanismos que evitan el paso de las proteínas hacia la orina:
+Cuando los riñones se dañan, empiezan a dejarla escapar. La albúmina es una de las primeras proteínas que aparecen en la orina, y su presencia se llama albuminuria. El término «microalbuminuria», que se usaba para las cantidades pequeñas, está cayendo en desuso.
 
-- El glomérulo renal ejerce de barrera, permitiendo que las proteínas de mayor tamaño se queden retenidas en la circulación sanguínea.
-- Las proteínas de menor tamaño que pueden pasar a través del glomérulo se reabsorben prácticamente en su totalidad a nivel de los túbulos renales.
+En una muestra aislada, la concentración de albúmina depende de lo diluida que esté la orina. Para corregirlo se mide a la vez la [creatinina](/recursos/pruebas-de-laboratorio/catalogo/creatinina/), un producto de desecho que se elimina a un ritmo bastante constante, y se calcula el cociente entre ambas. El cociente albúmina/creatinina (ACR, por sus siglas en inglés) da una idea de la albúmina que se pierde en un día sin recoger la orina de 24 horas.
 
-Normalmente la [proteinuria](/recursos/pruebas-de-laboratorio/catalogo/proteinas-en-orina-y-cociente-proteinacreatinina-en-orina/) (presencia de proteínas en orina) aparece cuando existe una lesión de los glomérulos o de los túbulos renales. La inflamación o la presencia de cicatrices en los glomérulos favorecen la pérdida de proteínas por la orina. La lesión de los túbulos renales impide que las proteínas se reabsorban.
+## Para qué se solicita
 
-Si existe un daño en los riñones, este comienza a perder su capacidad de retener la albúmina y otras proteínas en la circulación sanguínea. Esto puede observarse en las enfermedades crónicas, como la diabetes y la hipertensión; el aumento de la cantidad de proteínas que se pierde refleja un aumento de la lesión o trastorno renal.
+- Detección temprana: la diabetes y la hipertensión pueden dañar los riñones durante años sin dar síntomas. La albúmina en orina puede elevarse mucho antes de que el daño se manifieste, y reconocerlo pronto permite ajustar el tratamiento.
+- Estudio de la enfermedad renal: las guías recomiendan valorarla junto con la [tasa de filtrado glomerular](/recursos/pruebas-de-laboratorio/catalogo/tasa-de-filtrado-glomerular/) estimada. Una prueba informa de si el riñón pierde proteínas y la otra, de cuánto filtra.
+- Seguimiento: en una enfermedad renal conocida, que la albúmina se mantenga o baje sugiere que el tratamiento funciona.
 
-La albúmina es una de las primeras proteínas que se detecta en la orina. Las personas que presentan de manera persistente ciertas cantidades de albúmina en orina (albuminuria) presentan mayor riesgo de desarrollar insuficiencia renal y enfermedad cardiovascular.
+Es más sensible que la tira reactiva del [urianálisis](/recursos/pruebas-de-laboratorio/catalogo/urianalisis/), que no reconoce las cantidades pequeñas.
 
-## Preguntas comunes
+## Qué puede indicar el resultado
 
-### ¿Cómo se utiliza?
+Cada laboratorio indica en el informe sus valores de referencia. El resultado se valora junto con otras pruebas y con la situación de cada persona, y su interpretación corresponde al profesional que la ha solicitado.
 
-La albúmina en orina o el cociente albúmina/creatinina en orina (ACR) es útil en el cribado de algunas enfermedades crónicas como diabetes e hipertensión, que aumentan el riesgo de desarrollar enfermedad renal. Mediante esta prueba se pueden detectar bastantes años antes de que una lesión renal significativa se manifieste, pequeñas cantidades de albúmina que se excretan hacia la orina por una alteración del mecanismo normal de control del riñón.Se ha demostrado en diversos estudios que el hecho de identificar una enfermedad renal en sus estadios más precoces permite ajustar mejor el tratamiento de la misma y supone un beneficio para el individuo afectado. La progresión de la enfermedad renal se puede enlentecer o prevenir si se realiza un mejor control de la diabetes y de la hipertensión, manteniendo la concentración de glucosa en sangre dentro de unos límites adecuados y disminuyendo la presión arterial.
+- Albúmina muy baja o indetectable: es lo esperable cuando el riñón no pierde proteínas. No informa de cuánto filtran los riñones.
+- Albúmina moderadamente elevada de forma repetida: puede indicar las fases iniciales de una enfermedad renal.
+- Albúmina muy elevada: apunta a un daño renal más importante. Cuanto mayor es la pérdida de albúmina, mayor es el riesgo de que la enfermedad renal progrese.
 
-Si se detectan cantidades significativas de albúmina en una prueba de cribado realizada en una muestra de orina aleatoria o en una muestra de orina de tiempo controlado (4 horas o toda la noche se debería de repetir y/o confirmar el resultado midiendo la albúmina en una orina de 24 horas.
+La albúmina en orina varía bastante de un día a otro, de modo que un único resultado alto no basta. Lo habitual es repetir la prueba, de preferencia en la primera orina de la mañana, un par de veces en un plazo de tres a seis meses; se considera que la elevación es persistente si al menos dos de las tres determinaciones están alteradas.
 
-Para las muestras de orina aleatorias, generalmente se miden tanto la albúmina como la [creatinina](/recursos/pruebas-de-laboratorio/catalogo/creatinina/) y se calcula el cociente entre albúmina y creatinina (ACR). Esto se hace para proporcionar una indicación más precisa de la cantidad de albúmina que se libera por la orina. La American Diabetes Association se declara partidaria de emplear el cociente albúmina/creatinina cuando se pretende realizar un cribado de la albuminuria, esto puede indicar una enfermedad renal temprana. Dado que la cantidad de albúmina en la orina puede variar considerablemente, para confirmar el diagnóstico, un ACR elevado debe repetirse dos veces durante un período de 3-6 meses.
+Una albuminuria persistente se asocia, además, a un mayor riesgo de enfermedad del corazón y de los vasos sanguíneos. El buen control de la glucosa y de la tensión arterial ayuda a frenarla.
 
-### ¿Cuándo se solicita?
+## Qué puede influir en el resultado
 
-Según la National Kidney Foundation y la American Diabetes Association se recomienda realizar la prueba en las personas con diabetes tipo 1 con carácter anual, a partir del quinto año después del diagnóstico, mientras que las personas con diabetes tipo 2 deberían realizarse esta prueba desde el mismo momento del diagnóstico. En el caso de detectarse albuminuria, debe repetirse el estudio para comprobar el resultado; si se obtiene un resultado positivo en 2 o 3 ocasiones durante un período de 3-6 meses, se puede concluir que existe albuminuria y debería de iniciarse un tratamiento apropiado.
+Varias situaciones elevan la albúmina en orina de forma pasajera, sin que haya una enfermedad renal. Si se dan, lo habitual es repetir la prueba cuando han pasado:
 
-En el caso de las personas con hipertensión se recomienda la medida de albúmina en orina regularmente; la periodicidad con la que se realizará la prueba la establece el médico.
+- Ejercicio físico intenso.
+- Fiebre e infección de orina.
+- Sangre en la orina, incluida la menstruación.
+- Deshidratación.
+- Algunos medicamentos: conviene que el profesional que solicita la prueba conozca los tratamientos en curso.
 
-### ¿Qué significa el resultado?
-
-Una concentración de albúmina moderadamente elevada en más de una ocasión indica que el individuo probablemente se encuentra en las fases iniciales de una enfermedad renal. Una concentración de albúmina en orina muy aumentada indica la presencia de enfermedad renal más o menos grave. Una concentración indetectable de albúmina en orina indica una correcta función renal.
-
-Se pueden obtener resultados falsamente positivos en el caso de que exista sangre en la orina (hematuria), en las infecciones del tracto urinario, con el ejercicio físico intenso o si existe fiebre. La prueba debería repetirse al cabo de unos días cuando no coexistan estas condiciones.
-
-### ¿Se puede actuar de alguna manera para prevenir la aparición de albuminuria?
-
-Sí, en el caso de ser diabético es importante seguir las instrucciones proporcionadas para mantener la concentración de [glucosa](/recursos/pruebas-de-laboratorio/catalogo/glucosa/) en sangre dentro de unos límites adecuados. También es muy útil, para prevenir el daño renal, controlar la presión arterial y evitar que aumente. Son diversos los estudios en los que se ha demostrado que la albuminuria se puede revertir o evitar que empeore estableciendo unos correctos mecanismos de control de la concentración de glucosa en sangre y de la presión arterial o dejando de fumar.
-
-### ¿Qué otras causas pueden justificar un aumento de las concentraciones de albúmina en orina?
-
-La albuminuria no es específica de la diabetes. Se asocia también a hipertensión arterial, a algunas alteraciones del metabolismo de los lípidos y a enfermedades autoinmunes graves. El ejercicio físico intenso, la presencia de sangre en orina, las infecciones del tracto urinario, la fiebre, la deshidratación y algunos fármacos pueden hacer que los resultados de la medición de albúmina en orina aumenten.
-
-### ¿Cuál es la diferencia entre las pruebas que miden albúmina en suero o plasma, prealbúmina y albúmina en orina?
-
-A pesar de que los nombres sean similares, la [albúmina](/recursos/pruebas-de-laboratorio/catalogo/albumina/) y la [prealbúmina](/recursos/pruebas-de-laboratorio/catalogo/prealbumina/) son moléculas totalmente distintas. Ambas son proteínas de síntesis hepática y ambas se han empleado históricamente para evaluar el estado nutricional. Actualmente la medida de albúmina en plasma o suero se utiliza mayoritariamente para evaluar la existencia de enfermedad renal y enfermedad hepática. En orina, la prueba de la albúmina en orina (anteriormente conocida como microalbuminuria) permite detectar y medir la cantidad de albúmina en orina y constituye un indicador precoz de daño renal.
-
-### ¿Hay algo más que debería saber?
-
-Son diversos los estudios que han conseguido demostrar que las concentraciones aumentadas de albúmina en orina en los individuos con diabetes o hipertensión se asocian a tener un mayor riesgo de desarrollo de enfermedad cardiovascular. Más recientemente el interés se ha centrado en determinar si las concentraciones elevadas de albúmina en orina se asocian también a riesgo cardiovascular en las personas que no tengan diabetes o hipertensión. Actualmente existe alguna evidencia de que la albuminuria se asocia con un mayor riesgo de muerte en los adultos.
+El cociente depende también de la creatinina que se elimina por la orina, y esta cambia con el sexo, el peso corporal y la alimentación. Cuando se elimina poca creatinina, como ocurre con un peso bajo, el cociente puede resultar más alto de lo que corresponde; cuando se elimina mucha, más bajo.

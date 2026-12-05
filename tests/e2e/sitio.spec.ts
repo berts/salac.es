@@ -1,3 +1,6 @@
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { origenDe } from '../../scripts/fichas/validar.mjs';
 import { expect, test } from '@playwright/test';
 
 const PAGINAS = [
@@ -147,31 +150,33 @@ test('la web no crea cookies y el aviso informativo se cierra y no reaparece', a
 });
 
 const CATALOGO = '/recursos/pruebas-de-laboratorio/catalogo/';
-const FICHAS_PUBLICADAS = [
-  'colesterol',
-  'creatinina',
-  'ferritina',
-  'glucosa',
-  'hemograma',
-  'marcadores-tumorales',
-  'mutacion-del-factor-v-leiden-y-mutacion-20210',
-  'psa',
-  'tirotropina-tsh',
-  'urocultivo',
-];
+// Las fichas publicadas se deducen del contenido con la misma regla que la web (origenDe),
+// para no tener que mantener una lista a mano cada vez que SALAC adapta una tanda.
+const CARPETA_PRUEBAS = 'src/content/pruebas';
+const FICHAS = readdirSync(CARPETA_PRUEBAS)
+  .filter((nombre) => nombre.endsWith('.md'))
+  .map((nombre) => ({ id: nombre.replace(/\.md$/, ''), ...origenDe(readFileSync(join(CARPETA_PRUEBAS, nombre), 'utf8')) }));
+const FICHAS_PUBLICADAS = FICHAS.filter(({ publicada }) => publicada).map(({ id }) => id).toSorted();
+const FICHA_SIN_ADAPTAR = FICHAS.find(({ publicada }) => !publicada)?.id;
+const PILOTO = ['colesterol', 'creatinina', 'ferritina', 'glucosa', 'hemograma', 'marcadores-tumorales', 'psa', 'tirotropina-tsh', 'urocultivo'];
+
+test('las fichas del piloto siguen publicadas', () => {
+  expect(FICHAS_PUBLICADAS).toEqual(expect.arrayContaining(PILOTO));
+});
 
 test('el catálogo solo lista las fichas adaptadas por SALAC', async ({ page }) => {
   await page.goto(CATALOGO);
   const enlaces = page.locator('[data-grupo] a');
   await expect(enlaces).toHaveCount(FICHAS_PUBLICADAS.length);
   const destinos = await enlaces.evaluateAll((lista) => lista.map((a) => a.getAttribute('href')));
-  expect(destinos.toSorted()).toEqual(FICHAS_PUBLICADAS.map((id) => `${CATALOGO}${id}/`));
-  await expect(page.getByText(/^10 pruebas explicadas/)).toBeVisible();
+  expect(destinos.toSorted()).toEqual(FICHAS_PUBLICADAS.map((id) => `${CATALOGO}${id}/`).toSorted());
+  await expect(page.getByText(new RegExp(`^${FICHAS_PUBLICADAS.length} pruebas explicadas`))).toBeVisible();
   for (const grupo of await page.locator('[data-grupo]').all()) expect(await grupo.locator('a').count()).toBeGreaterThan(0);
 });
 
 test('una ficha sin adaptar no tiene página', async ({ request }) => {
-  const respuesta = await request.get(`${CATALOGO}albumina/`);
+  test.skip(!FICHA_SIN_ADAPTAR, 'todas las fichas están adaptadas');
+  const respuesta = await request.get(`${CATALOGO}${FICHA_SIN_ADAPTAR}/`);
   expect(respuesta.status()).toBe(404);
 });
 

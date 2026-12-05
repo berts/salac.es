@@ -2,71 +2,65 @@
 title: "Antígeno carcinoembrionario (CEA)"
 alias: ["antígeno carcinoembrionario","CEA"]
 nombreSistematico: "antígeno carcinoembrionario"
-description: "El antígeno carcinoembrionario (CEA) es una proteína que se encuentra en algunos tejidos del feto cuando se está desarrollando. En el momento del nacimiento, la concentración de CEA en sangre es muy baja. En los adultos, el CEA se encuentra normalmente en…"
+description: "El antígeno carcinoembrionario (CEA) es una proteína que aumenta en la sangre en algunos cánceres, sobre todo el de colon y recto. Se usa para seguir la evolución de un cáncer ya conocido, no para buscarlo."
 general:
-  porQue: "Principalmente, para el seguimiento del cáncer, tanto desde el punto de vista de la respuesta al tratamiento como de las posibles recidivas; como un indicador de la masa tumoral (cantidad de tumor) y para establecer el pronóstico y realizar el estadiaje del cáncer; ocasionalmente después de que una prueba de cribado de cáncer haya sido positiva. Realizar las determinaciones antes y después del tratamiento permiten ver si la concentración ha vuelto a la normalidad y por lo tanto no queda masa tumoral después del tratamiento."
-  cuando: "Cuando el paciente ha sido diagnosticado de cáncer de colon, páncreas, ovario, mama, tiroides, pulmón u otros tipos de cáncer. Si antes del inicio del tratamiento el CEA está elevado, se realiza también su determinación de manera regular durante y después del tratamiento; ocasionalmente, puede ser de ayuda cuando se sospecha la existencia de cáncer."
-  muestra: "La determinación se realiza a partir de una muestra de sangre venosa del brazo. Ocasionalmente se puede obtener la muestra de algún líquido biológico, como el líquido cefalorraquídeo, el líquido peritoneal o el líquido pleural."
-  preparacion: "Para esta prueba no se necesita ninguna preparación especial."
+  porQue: "Para seguir la evolución de algunos cánceres: valorar la respuesta al tratamiento y vigilar si la enfermedad reaparece. Medido antes del tratamiento, aporta además información sobre el pronóstico, junto con la extensión del tumor."
+  cuando: "Cuando se ha diagnosticado un cáncer de colon o recto u otro de los cánceres que pueden elevarlo, como los de páncreas, ovario, mama, tiroides o pulmón. Si está elevado antes del tratamiento, se repite de forma periódica durante este y después. Ocasionalmente, cuando hay una sospecha fundada de cáncer."
+  muestra: "Una muestra de sangre obtenida de una vena del brazo. En ocasiones se mide en otros líquidos del organismo, como el líquido cefalorraquídeo, el peritoneal o el pleural."
+  preparacion: "No requiere preparación especial."
 relacionadas: ["alfa-fetoproteina-marcador-tumoral","ca-19-9","calcitonina","analisis-de-liquidos-biologicos","analisis-del-liquido-cefalorraquideo","analisis-del-liquido-peritoneal","analisis-del-liquido-pleural","marcadores-tumorales"]
 enfermedades: ["Cáncer de colon","Cáncer de páncreas","Cáncer de ovario","Cáncer de mama","Cáncer de tiroides","Cáncer de pulmón"]
 origen:
   fuente: "labtestsonline"
   url: "https://www.labtestsonline.es/tests/cea"
   actualizado: 2020-10-25
+  adaptada: true
 revision:
-  autor: "Lab Tests Online España (SEMEDLAB)"
-  fecha: 2020-10-25
+  autor: "SALAC (borrador pendiente de revisión)"
+  fecha: 2026-12-05
+  estado: "pendiente"
   fuentes:
-    - titulo: "Lab Tests Online España"
+    - titulo: "Lab Tests Online España (SEMEDLAB): Antígeno carcinoembrionario (CEA)"
       url: "https://www.labtestsonline.es/tests/cea"
+    - titulo: "MedlinePlus (National Library of Medicine, NIH): CEA Test"
+      url: "https://medlineplus.gov/lab-tests/cea-test/"
+    - titulo: "Manual MSD, versión para profesionales: Inmunodiagnóstico tumoral"
+      url: "https://www.msdmanuals.com/es/professional/oncolog%C3%ADa/inmunolog%C3%ADa-tumoral/inmunodiagn%C3%B3stico-tumoral"
+    - titulo: "National Cancer Institute (NIH): Tumor Markers"
+      url: "https://www.cancer.gov/about-cancer/diagnosis-staging/diagnosis/tumor-markers-fact-sheet"
 ---
 
-## ¿Qué es lo que se analiza?
+## Qué se analiza
 
-El antígeno carcinoembrionario (CEA) es una proteína que se encuentra en algunos tejidos del feto cuando se está desarrollando. En el momento del nacimiento, la concentración de CEA en sangre es muy baja. En los adultos, el CEA se encuentra normalmente en pequeñas cantidades en la sangre, pero puede aumentar en algunos tipos de cáncer. Esta prueba mide la cantidad de CEA en sangre y es de utilidad en la evaluación de las personas con cáncer.
+El antígeno carcinoembrionario, conocido por sus siglas en inglés CEA, es una proteína que abunda en algunos tejidos del feto durante su desarrollo. Tras el nacimiento desciende, y en las personas adultas la sangre contiene muy poca cantidad.
 
-El CEA es un [marcador tumoral](/recursos/pruebas-de-laboratorio/catalogo/marcadores-tumorales/). Originalmente se pensó que el CEA era específico del colon. Sin embargo, se ha demostrado posteriormente que pueden observarse aumentos de CEA en otros tipos de cáncer. Además, el CEA puede aumentar aunque no exista cáncer en los casos de inflamación, cirrosis, úlcera péptica, colitis ulcerosa, pólipos rectales, enfisema, trastornos mamarios benignos, así como en los fumadores. Por este motivo, el CEA no constituye una prueba de cribado de cáncer aplicable a la población general. No obstante, es un marcador tumoral que juega un papel muy importante en la evaluación de la respuesta al tratamiento del cáncer y en la vigilancia del mismo. Cuando se diagnostica un cáncer, se suele realizar una determinación basal (en el momento del diagnóstico) de CEA. Si el CEA está elevado, se realizan determinaciones seriadas para monitorizar la evolución de la enfermedad durante el tratamiento y también posteriormente.
+Algunos cánceres hacen que aumente, y por eso se utiliza como [marcador tumoral](/recursos/pruebas-de-laboratorio/catalogo/marcadores-tumorales/), una sustancia que aporta información sobre un cáncer. Al principio se creyó que era propio del cáncer de colon. Después se vio que también puede elevarse en otros, como los de recto, páncreas, ovario, mama, pulmón, estómago, hígado y el cáncer medular de tiroides, y en bastantes situaciones que no son cáncer.
 
-## Preguntas comunes
+## Para qué se solicita
 
-### ¿Cómo se utiliza?
+Se utiliza en personas a las que ya se ha diagnosticado un cáncer, sobre todo de colon o recto. No sirve como prueba de cribado ni para confirmar un cáncer: no todos los tumores producen CEA y muchos valores elevados no se deben a un cáncer. Los usos habituales son:
 
-El antígeno carcinoembrionario (CEA) puede utilizarse:
+- Valor de partida: se mide tras el diagnóstico y antes del tratamiento. Junto con la extensión del tumor, ayuda a estimar el pronóstico y sirve de referencia para las determinaciones posteriores.
+- Respuesta al tratamiento: si el valor inicial estaba elevado, se repite de forma periódica para ver cómo evoluciona.
+- Vigilancia después del tratamiento: para reconocer pronto una posible reaparición de la enfermedad.
 
-- Para el seguimiento del tratamiento de personas con cáncer de colon. También puede utilizarse como [marcador tumoral](/recursos/pruebas-de-laboratorio/catalogo/marcadores-tumorales/) en los siguientes casos de cáncer: páncreas, ovario, mama, medular de tiroides, pulmón, hígado, estómago, recto u otros tipos de cáncer. Se solicita una determinación basal (inicial) de CEA antes de comenzar el tratamiento (quimioterapia, radioterapia o similar) para tener un valor basal. Si está elevado, el CEA será muy útil para el seguimiento de la respuesta al tratamiento y para determinar si el cáncer progresa o recidiva.
-- Para determinar el estadio del cáncer. El estadiaje tiene en cuenta tanto el tamaño del tumor como su diseminación.
-- Cuando se realiza la determinación en un [líquido biológico](/recursos/pruebas-de-laboratorio/catalogo/analisis-de-liquidos-biologicos/), nos permite saber si el cáncer se ha diseminado hacia alguna cavidad del organismo como el tórax ( [líquido pleural](/recursos/pruebas-de-laboratorio/catalogo/analisis-del-liquido-pleural/) ) o el abdomen ( [líquido peritoneal](/recursos/pruebas-de-laboratorio/catalogo/analisis-del-liquido-peritoneal/) ).
-- En la evaluación de un cáncer, la determinación de CEA puede combinarse con la de otros marcadores tumorales.
+Con poca frecuencia se pide cuando hay una sospecha fundada de cáncer que aún no se ha confirmado. En ocasiones se mide en otros líquidos del organismo, como el pleural (del tórax), el peritoneal (del abdomen) o el cefalorraquídeo, cuando se sospecha que el cáncer se ha extendido a esas zonas.
 
-No todos los cánceres producen CEA, ni todos los resultados positivos de CEA se asocian a cáncer. Por esta razón, no se recomienda emplear el CEA como prueba de cribado en la población general.
+Según el tipo de cáncer, puede medirse junto con otros marcadores tumorales o no utilizarse, porque para algunos tumores existen marcadores más adecuados.
 
-### ¿Cuándo se solicita?
+## Qué puede indicar el resultado
 
-La determinación del CEA puede solicitarse cuando ya se ha diagnosticado un cáncer de colon u otros tipos específicos de cáncer. Se mide antes de iniciar el tratamiento y posteriormente de manera regular, para evaluar la respuesta al tratamiento y detectar posibles recidivas.
+Cada laboratorio indica en el informe sus valores de referencia. En el seguimiento, lo que orienta es la evolución respecto a los resultados anteriores de la misma persona. La interpretación corresponde al profesional que ha solicitado la prueba, que la valora junto con las demás exploraciones.
 
-Algunas veces se solicita el CEA cuando existe una elevada sospecha de cáncer, antes de que se haya establecido el diagnóstico. No es un uso frecuente de la prueba, ya que este marcador puede estar aumentado en diversas situaciones; no obstante, puede proporcionar información valiosa al médico.
+- Antes del tratamiento: un valor bajo es más habitual en tumores pequeños y poco extendidos, y un valor alto en tumores mayores o que se han extendido. No basta para conocer la extensión, que se establece con otras pruebas.
+- Valores que bajan durante el tratamiento: suelen indicar que el cáncer responde.
+- Valores que siguen altos o aumentan: pueden indicar que el tratamiento no da el resultado esperado o que parte del tumor permanece, aunque no siempre es así y suelen pedirse otras pruebas para aclararlo.
+- Valores que vuelven a subir después de haber bajado: pueden ser una de las primeras señales de que el cáncer ha reaparecido.
 
-Ocasionalmente, si el médico sospecha que el cáncer se ha diseminado a distancia ( metástasis ), se puede solicitar la determinación de CEA en los líquidos biológicos distintos de la sangre (por ejemplo: el [líquido cefalorraquídeo](/recursos/pruebas-de-laboratorio/catalogo/analisis-del-liquido-cefalorraquideo/), el [líquido peritoneal](/recursos/pruebas-de-laboratorio/catalogo/analisis-del-liquido-peritoneal/) o el [líquido pleural](/recursos/pruebas-de-laboratorio/catalogo/analisis-del-liquido-pleural/) ).
+Un CEA dentro de la referencia no permite excluir un cáncer. Si el tumor no produce CEA, este marcador no sirve para seguirlo.
 
-#### Seguimiento de la respuesta al tratamiento y vigilancia de recidivas
+## Qué puede influir en el resultado
 
-Cuando la concentración de CEA está elevada antes del tratamiento y posteriormente disminuye, significa que el cáncer se ha tratado con éxito y que se ha conseguido una buena respuesta al tratamiento. Un incremento sostenido en las concentraciones de CEA suele ser una de las primeras señales de recidiva o reaparición del tumor.
-
-#### Estadiaje
-
-En los cánceres pequeños y en fases muy poco avanzadas, es probable que el CEA en la primera determinación sea normal o esté muy poco aumentado. Cuando el tumor es más grande, si está en una fase más avanzada o si se ha propagado a otras zonas del organismo, es más probable que la concentración de CEA esté bastante más elevada.
-
-#### Detección de metástasis
-
-En el caso de que se detecte CEA en algún otro [líquido biológico](/recursos/pruebas-de-laboratorio/catalogo/analisis-de-liquidos-biologicos/) distinto de la sangre, es muy probable que el cáncer se haya diseminado hacia las áreas del organismo de donde se ha obtenido el líquido. Por ejemplo, en el caso de detectarse CEA en [líquido cefalorraquídeo](/recursos/pruebas-de-laboratorio/catalogo/analisis-del-liquido-cefalorraquideo/) (LCR), es posible que existan metástasis en el sistema nervioso central.
-
-Como no todos los tipos de cáncer producen CEA, es posible tener un cáncer y tener unos valores de CEA normales. Si el cáncer no produce CEA, este [marcador tumoral](/recursos/pruebas-de-laboratorio/catalogo/marcadores-tumorales/) no es útil como herramienta de seguimiento de la enfermedad.
-
-### ¿En el caso de ser fumador, un CEA elevado equivale a cáncer?
-
-No necesariamente. Los fumadores pueden presentar valores de CEA el doble de altos de los que se consideran normales en no fumadores, sin tener cáncer.
-
-### ¿Se determina el CEA a todas las personas con cáncer?
-
-No. El CEA desempeña un papel importante en ciertos tumores, particularmente en el cáncer de colon. Sin embargo, para el seguimiento de cánceres específicos de otros órganos existen otros [marcadores tumorales](/recursos/pruebas-de-laboratorio/catalogo/marcadores-tumorales/). Por ejemplo, en el seguimiento del cáncer de mama se emplea el [CA 15-3](/recursos/pruebas-de-laboratorio/catalogo/ca-15-3-0/) o el CA 27.29. En algunos tipos de cáncer, no se conoce ningún marcador tumoral que pueda ser útil para el diagnóstico o el seguimiento.
+- Tabaco: las personas que fuman tienen valores más altos sin tener cáncer, por lo que conviene que el profesional conozca este hábito.
+- Enfermedades que no son cáncer: pueden elevarlo, entre otras, la cirrosis y otras enfermedades del hígado, la colitis ulcerosa, la úlcera de estómago, los pólipos del recto y enfermedades pulmonares crónicas como el enfisema.
+- Método de medida: los laboratorios usan métodos distintos y sus resultados no son intercambiables. Por eso el seguimiento suele hacerse en un mismo laboratorio y con un mismo método, de modo que los resultados sucesivos puedan compararse.
