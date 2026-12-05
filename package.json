@@ -15,7 +15,8 @@
     "check:placeholders": "node scripts/guardia-lanzamiento.mjs",
     "test:e2e": "playwright test",
     "importar:lto": "node scripts/importar-lto.mjs",
-    "check:enlaces": "node scripts/comprobar-enlaces.mjs"
+    "check:enlaces": "node scripts/comprobar-enlaces.mjs",
+    "check:fichas": "node scripts/validar-fichas.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.4.10",
@@ -31,6 +32,7 @@
     "@types/turndown": "^5.0.6",
     "turndown": "^7.2.5",
     "typescript": "^6.0.3",
-    "vitest": "^4.1.12"
+    "vitest": "^4.1.12",
+    "yaml": "^2.9.1"
   }
 }
