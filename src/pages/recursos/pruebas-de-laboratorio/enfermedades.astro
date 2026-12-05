@@ -1,10 +1,10 @@
 ---
-import { getCollection } from 'astro:content';
+import { pruebasVisibles } from '../../../lib/pruebas';
 import Base from '../../../layouts/Base.astro';
 import EncabezadoPagina from '../../../components/ui/EncabezadoPagina.astro';
 import { indiceDeEnfermedades } from '../../../lib/enfermedades';
 
-const indice = indiceDeEnfermedades(await getCollection('pruebas'));
+const indice = indiceDeEnfermedades(await pruebasVisibles());
 ---
 
 <Base

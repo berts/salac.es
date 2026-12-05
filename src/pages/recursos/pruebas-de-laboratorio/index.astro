@@ -1,5 +1,6 @@
 ---
-import { getCollection } from 'astro:content';
+import { pruebasVisibles } from '../../../lib/pruebas';
+import { esPublicada } from '../../../lib/publicacion';
 import Base from '../../../layouts/Base.astro';
 import EncabezadoPagina from '../../../components/ui/EncabezadoPagina.astro';
 import TarjetaFicha from '../../../components/divulgacion/TarjetaFicha.astro';
@@ -9,12 +10,13 @@ import Gradilla from '../../../components/divulgacion/Gradilla.astro';
 import type { NombreIcono } from '../../../components/ui/iconos';
 import { PRUEBAS_FRECUENTES } from '../../../data/destacadas';
 
-const pruebas = await getCollection('pruebas');
+// La portada solo cuenta y enlaza lo publicado, también en desarrollo
+const pruebas = (await pruebasVisibles()).filter((p) => esPublicada(p.data));
 const porId = new Map(pruebas.map((p) => [p.id, p]));
 const destacadas = PRUEBAS_FRECUENTES.flatMap((id) => porId.get(id) ?? []);
 
 const accesos: { href: string; titulo: string; texto: string; icono: NombreIcono }[] = [
-  { href: '/recursos/pruebas-de-laboratorio/catalogo/', titulo: 'Pruebas de la A a la Z', texto: `${pruebas.length} pruebas explicadas`, icono: 'libro' },
+  { href: '/recursos/pruebas-de-laboratorio/catalogo/', titulo: 'Pruebas de la A a la Z', texto: pruebas.length === 1 ? '1 prueba explicada' : `${pruebas.length} pruebas explicadas`, icono: 'libro' },
   { href: '/recursos/pruebas-de-laboratorio/enfermedades/', titulo: 'Enfermedades y situaciones', texto: 'Qué pruebas se usan en cada caso', icono: 'documento' },
   { href: '/recursos/pruebas-de-laboratorio/antes-del-analisis/', titulo: 'Antes del análisis', texto: 'Preparación habitual, paso a paso', icono: 'reloj' },
   { href: '/recursos/pruebas-de-laboratorio/el-laboratorio/', titulo: 'El laboratorio clínico', texto: 'Qué hace y quién trabaja en él', icono: 'microscopio' },
@@ -37,7 +39,7 @@ const accesos: { href: string; titulo: string; texto: string; icono: NombreIcono
     <form class="buscar" role="search" action="/recursos/pruebas-de-laboratorio/catalogo/">
       <label for="buscar-prueba" class="solo-lector">Buscar una prueba</label>
       <Icono nombre="lupa" tamano={20} />
-      <input id="buscar-prueba" name="q" type="search" placeholder="Busca una prueba: glucosa, PCR, colesterol…" />
+      <input id="buscar-prueba" name="q" type="search" placeholder="Busca una prueba: glucosa, colesterol, ferritina…" />
       <button type="submit" class="boton">Buscar</button>
     </form>
   </EncabezadoPagina>
@@ -76,7 +78,7 @@ const accesos: { href: string; titulo: string; texto: string; icono: NombreIcono
           mismo orden para que el aditivo de uno no contamine el siguiente. Selecciona un tubo para ver para qué se usa.
         </p>
       </div>
-      <Gradilla />
+      <Gradilla publicadas={new Set(pruebas.map((p) => p.id))} />
     </section>
 
     <div class="bloque">

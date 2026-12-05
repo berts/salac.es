@@ -2,6 +2,12 @@
 import { TUBOS, type ClaveTubo } from '../../data/tubos';
 import Icono from '../ui/Icono.astro';
 
+interface Props {
+  /** Ids de las fichas publicadas: solo se enlaza la ficha de un tubo si tiene página. */
+  publicadas: ReadonlySet<string>;
+}
+
+const { publicadas } = Astro.props;
 const claves = Object.keys(TUBOS) as ClaveTubo[];
 ---
 
@@ -47,7 +53,7 @@ const claves = Object.keys(TUBOS) as ClaveTubo[];
           <p class="panel__aditivo">{tubo.aditivo}</p>
           <p>{tubo.uso}</p>
           <p class="panel__detalle">{tubo.detalle}</p>
-          {tubo.ficha && (
+          {tubo.ficha && publicadas.has(tubo.ficha) && (
             <a class="panel__enlace" href={`/recursos/pruebas-de-laboratorio/catalogo/${tubo.ficha}/`}>
               Leer la ficha completa
               <Icono nombre="flecha" tamano={18} />

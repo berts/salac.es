@@ -87,8 +87,8 @@ test.describe('sin JavaScript', () => {
 });
 
 test('el buscador del catálogo filtra sin tildes y admite ?q=', async ({ page }) => {
-  await page.goto('/recursos/pruebas-de-laboratorio/catalogo/?q=PROTROMBINA');
-  await expect(page.getByRole('link', { name: /Tiempo de protrombina/ })).toBeVisible();
+  await page.goto('/recursos/pruebas-de-laboratorio/catalogo/?q=FERRITINA');
+  await expect(page.getByRole('link', { name: 'Ferritina', exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Hemograma', exact: true })).toBeHidden();
   await page.getByLabel('Buscar una prueba').fill('zzzz');
   await expect(page.getByText('No hay ninguna prueba con ese nombre')).toBeVisible();
@@ -109,9 +109,11 @@ test('la ficha tiene índice fijo que marca la sección visible y términos dest
   await page.goto('/recursos/pruebas-de-laboratorio/catalogo/hemograma/');
   const indice = page.getByRole('navigation', { name: 'En esta ficha' });
   await expect(indice).toBeVisible();
-  await indice.getByRole('link', { name: 'Preguntas comunes' }).click();
-  await expect(indice.locator('a[aria-current]')).toHaveText('Preguntas comunes');
-  await expect(page.locator('.ficha__prosa li > strong').first()).toBeVisible();
+  await indice.getByRole('link', { name: 'Para qué se solicita' }).click();
+  await expect(indice.locator('a[aria-current]')).toHaveText('Para qué se solicita');
+  await expect(page.getByText('Borrador pendiente de revisión por SALAC')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Fuentes consultadas' })).toBeVisible();
+  expect(await page.locator('.revision li a').count()).toBeGreaterThanOrEqual(3);
   await expect(page.getByRole('link', { name: /Ver la ficha original/ })).toHaveAttribute('href', /labtestsonline\.es/);
 });
 
@@ -143,3 +145,43 @@ test('la web no crea cookies y el aviso informativo se cierra y no reaparece', a
   await expect(page.getByRole('complementary', { name: 'Aviso sobre cookies' })).toBeHidden();
   expect(await context.cookies()).toEqual([]);
 });
+
+const CATALOGO = '/recursos/pruebas-de-laboratorio/catalogo/';
+const FICHAS_PUBLICADAS = [
+  'colesterol',
+  'creatinina',
+  'ferritina',
+  'glucosa',
+  'hemograma',
+  'marcadores-tumorales',
+  'mutacion-del-factor-v-leiden-y-mutacion-20210',
+  'psa',
+  'tirotropina-tsh',
+  'urocultivo',
+];
+
+test('el catálogo solo lista las fichas adaptadas por SALAC', async ({ page }) => {
+  await page.goto(CATALOGO);
+  const enlaces = page.locator('[data-grupo] a');
+  await expect(enlaces).toHaveCount(FICHAS_PUBLICADAS.length);
+  const destinos = await enlaces.evaluateAll((lista) => lista.map((a) => a.getAttribute('href')));
+  expect(destinos.toSorted()).toEqual(FICHAS_PUBLICADAS.map((id) => `${CATALOGO}${id}/`));
+  await expect(page.getByText(/^10 pruebas explicadas/)).toBeVisible();
+  for (const grupo of await page.locator('[data-grupo]').all()) expect(await grupo.locator('a').count()).toBeGreaterThan(0);
+});
+
+test('una ficha sin adaptar no tiene página', async ({ request }) => {
+  const respuesta = await request.get(`${CATALOGO}albumina/`);
+  expect(respuesta.status()).toBe(404);
+});
+
+for (const id of FICHAS_PUBLICADAS) {
+  test(`la ficha ${id} solo enlaza pruebas relacionadas publicadas`, async ({ page, request }) => {
+    await page.goto(`${CATALOGO}${id}/`);
+    const enlaces = page.locator(`#relacionado a[href^="${CATALOGO}"]`);
+    const destinos = await enlaces.evaluateAll((lista) => lista.map((a) => a.getAttribute('href') ?? ''));
+    for (const destino of destinos) expect((await request.get(destino)).status(), destino).toBe(200);
+    await expect(page.getByRole('heading', { name: 'Pruebas relacionadas' })).toHaveCount(destinos.length > 0 ? 1 : 0);
+  });
+}
+

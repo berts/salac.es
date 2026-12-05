@@ -23,6 +23,8 @@ El importador detecta el formato automáticamente:
 
 Importación inicial: 5 de diciembre de 2026, 334 fichas (descarga de 335 páginas, una era redirección).
 
+Desde el 5 de diciembre de 2026 las fichas importadas **no se publican tal cual**: solo salen en la web las que SALAC ha adaptado (`origen.adaptada: true`), siguiendo `docs/guia-de-fichas.md`. El importador sigue sin sobrescribir las adaptadas.
+
 ## Uso
 
 ```bash

@@ -1,11 +1,13 @@
 ---
-import { getCollection } from 'astro:content';
+import { pruebasVisibles } from '../../../../lib/pruebas';
+import { esPublicada } from '../../../../lib/publicacion';
 import Base from '../../../../layouts/Base.astro';
 import EncabezadoPagina from '../../../../components/ui/EncabezadoPagina.astro';
 import Icono from '../../../../components/ui/Icono.astro';
 import { agruparPorLetra, normalizar } from '../../../../lib/catalogo';
 
-const pruebas = await getCollection('pruebas');
+const pruebas = await pruebasVisibles();
+const publicadas = pruebas.filter((p) => esPublicada(p.data)).length;
 const grupos = agruparPorLetra(pruebas, (p) => p.data.title);
 const letrasConPruebas = new Set(grupos.map((g) => g.letra));
 const ABECEDARIO = [...'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ', '#'];
@@ -19,7 +21,7 @@ const textoBusqueda = (p: (typeof pruebas)[number]) =>
 >
   <EncabezadoPagina
     titulo="Pruebas de la A a la Z"
-    entradilla={`${pruebas.length} pruebas explicadas: qué miden, cuándo se solicitan y qué muestra requieren.`}
+    entradilla={`${publicadas === 1 ? '1 prueba explicada' : `${publicadas} pruebas explicadas`}: qué miden, cuándo se solicitan y qué muestra requieren.`}
     icono="libro"
     migas={[
       { href: '/recursos/', texto: 'Recursos' },
@@ -33,7 +35,7 @@ const textoBusqueda = (p: (typeof pruebas)[number]) =>
       <label for="q">Buscar una prueba</label>
       <div class="buscador__campo">
         <Icono nombre="lupa" tamano={20} />
-        <input id="q" name="q" type="search" autocomplete="off" placeholder="Por ejemplo: glucosa, PCR, colesterol" />
+        <input id="q" name="q" type="search" autocomplete="off" placeholder="Por ejemplo: glucosa, colesterol, ferritina" />
       </div>
       <p class="buscador__estado" aria-live="polite" data-estado></p>
     </form>

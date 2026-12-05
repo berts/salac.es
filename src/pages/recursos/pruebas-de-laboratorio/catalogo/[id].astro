@@ -1,5 +1,7 @@
 ---
-import { getCollection, getEntries, render, type CollectionEntry } from 'astro:content';
+import { getEntries, render, type CollectionEntry } from 'astro:content';
+import { pruebasVisibles } from '../../../../lib/pruebas';
+import { esPublicada } from '../../../../lib/publicacion';
 import Base from '../../../../layouts/Base.astro';
 import EncabezadoPagina from '../../../../components/ui/EncabezadoPagina.astro';
 import AvisoSanitario from '../../../../components/ui/AvisoSanitario.astro';
@@ -11,7 +13,7 @@ import { formatearFecha } from '../../../../lib/fechas';
 import { primeraFrase, slugificar } from '../../../../lib/catalogo';
 
 export async function getStaticPaths() {
-  const pruebas = await getCollection('pruebas');
+  const pruebas = await pruebasVisibles();
   return pruebas.map((prueba) => ({ params: { id: prueba.id }, props: { prueba } }));
 }
 
@@ -22,7 +24,9 @@ interface Props {
 const { prueba } = Astro.props;
 const d = prueba.data;
 const { Content, headings } = await render(prueba);
-const relacionadas = await getEntries(d.relacionadas);
+// Solo se enlazan las relacionadas que tienen página (en desarrollo, todas)
+const relacionadas = (await getEntries(d.relacionadas)).filter((r) => esPublicada(r.data) || import.meta.env.DEV);
+const sinPublicar = !esPublicada(d);
 const mostrarProvisional = d.placeholder && import.meta.env.PUBLIC_LANZADO !== 'true';
 const tubo = Object.values(TUBOS).find((t) => t.ficha === prueba.id) ?? (d.tubo ? TUBOS[d.tubo] : undefined);
 const fechaIso = (f: Date) => f.toISOString().slice(0, 10);
@@ -90,6 +94,17 @@ const migas = [
         mostrarProvisional && (
           <p class="provisional">
             <Icono nombre="alerta" tamano={18} /> Texto de ejemplo pendiente de revisión por SALAC.
+          </p>
+        )
+      }
+
+      {
+        sinPublicar && (
+          <p class="provisional" role="note">
+            <Icono nombre="alerta" tamano={18} />
+            <span>
+              <strong>No publicada: pendiente de adaptar.</strong> Esta ficha solo se ve en desarrollo.
+            </span>
           </p>
         )
       }
@@ -222,24 +237,34 @@ const migas = [
 <script>
   // Marca en el índice la sección visible (mejora progresiva: sin JS el índice funciona igual).
   const enlaces = [...document.querySelectorAll<HTMLAnchorElement>('[data-indice] a')];
-  const destinos = [...new Set(enlaces.map((a) => a.hash))]
-    .map((hash) => document.getElementById(decodeURIComponent(hash.slice(1))))
+  // El hash de un enlace llega codificado («#qu%C3%A9-…»); los id llevan las tildes tal cual
+  const idDe = (hash: string) => decodeURIComponent(hash.slice(1));
+  const destinos = [...new Set(enlaces.map((a) => idDe(a.hash)))]
+    .map((id) => document.getElementById(id))
     .filter((el): el is HTMLElement => el !== null);
 
   if (destinos.length && 'IntersectionObserver' in window) {
     const marcar = (id: string) => {
       for (const a of enlaces) {
-        if (a.hash === `#${id}`) a.setAttribute('aria-current', 'location');
+        if (idDe(a.hash) === id) a.setAttribute('aria-current', 'location');
         else a.removeAttribute('aria-current');
       }
     };
-    const observador = new IntersectionObserver(
-      (entradas) => {
-        const visible = entradas.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-        if (visible) marcar(visible.target.id);
-      },
-      { rootMargin: '-15% 0px -70% 0px' },
-    );
+    // La sección actual es la última cuyo encabezado ha pasado la franja superior de la ventana.
+    // Se recalcula con la posición real (no con la entrada del observador) para que también
+    // acierte tras un salto directo desde el índice, cuando el encabezado no «cruza» la franja.
+    const FRANJA = 0.3;
+    const actualizar = () => {
+      const limite = window.innerHeight * FRANJA;
+      const pasadas = destinos.filter((el) => el.getBoundingClientRect().top <= limite);
+      marcar((pasadas.at(-1) ?? destinos[0]).id);
+    };
+    const observador = new IntersectionObserver(actualizar, { rootMargin: `0px 0px -${(1 - FRANJA) * 100}% 0px` });
+    // Al pulsar un enlace del índice se marca su destino aunque la página no pueda desplazarse más
+    window.addEventListener('hashchange', () => {
+      const destino = destinos.find((el) => el.id === idDe(location.hash));
+      if (destino) marcar(destino.id);
+    });
     for (const destino of destinos) observador.observe(destino);
   }
 </script>
