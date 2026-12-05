@@ -59,3 +59,7 @@ Conectar el repositorio desde *Workers & Pages → Create → Pages → Connect 
 
 Después, en *Custom domains*, añadir `www.salac.es` (y redirigir `salac.es` → `www`).
 Las cabeceras de seguridad (CSP, HSTS…) están en `public/_headers`.
+
+## Catálogo de pruebas (Lab Tests Online España)
+
+Ver [docs/importacion-lto.md](docs/importacion-lto.md): `npm run importar:lto -- exportacion.json --seco` y después sin `--seco`; `npm run build` valida el resultado.

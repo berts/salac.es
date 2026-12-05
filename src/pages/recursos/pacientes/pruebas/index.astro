@@ -1,0 +1,251 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../../layouts/Base.astro';
+import EncabezadoPagina from '../../../../components/ui/EncabezadoPagina.astro';
+import Icono from '../../../../components/ui/Icono.astro';
+import { agruparPorLetra, normalizar } from '../../../../lib/catalogo';
+
+const pruebas = await getCollection('pruebas');
+const grupos = agruparPorLetra(pruebas, (p) => p.data.title);
+const letrasConPruebas = new Set(grupos.map((g) => g.letra));
+const ABECEDARIO = [...'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ', '#'];
+const textoBusqueda = (p: (typeof pruebas)[number]) =>
+  normalizar([p.data.title, ...p.data.alias, p.data.nombreSistematico ?? ''].join(' '));
+---
+
+<Base
+  titulo="Pruebas de laboratorio de la A a la Z"
+  descripcion="Catálogo de pruebas de laboratorio: qué miden, cuándo se solicitan, qué muestra requieren y cómo prepararse."
+>
+  <EncabezadoPagina
+    titulo="Pruebas de la A a la Z"
+    entradilla={`${pruebas.length} pruebas explicadas: qué miden, cuándo se piden y cómo prepararte.`}
+    icono="libro"
+    migas={[
+      { href: '/recursos/', texto: 'Recursos' },
+      { href: '/recursos/pacientes/', texto: 'Información para pacientes' },
+      { href: '/recursos/pacientes/pruebas/', texto: 'Pruebas A–Z' },
+    ]}
+  />
+
+  <div class="contenedor catalogo" data-catalogo>
+    <form class="buscador" role="search" action="/recursos/pacientes/pruebas/" data-buscador hidden>
+      <label for="q">Buscar una prueba</label>
+      <div class="buscador__campo">
+        <Icono nombre="lupa" tamano={20} />
+        <input id="q" name="q" type="search" autocomplete="off" placeholder="Por ejemplo: glucosa, PCR, colesterol" />
+      </div>
+      <p class="buscador__estado" aria-live="polite" data-estado></p>
+    </form>
+
+    <nav class="letras" aria-label="Índice alfabético">
+      <ul>
+        {
+          ABECEDARIO.map((letra) => (
+            <li>
+              {letrasConPruebas.has(letra) ? (
+                <a href={`#letra-${letra === '#' ? 'num' : letra}`}>{letra}</a>
+              ) : (
+                <span aria-hidden="true">{letra}</span>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    {
+      grupos.map(({ letra, elementos }) => (
+        <section class="grupo" id={`letra-${letra === '#' ? 'num' : letra}`} aria-labelledby={`t-${letra === '#' ? 'num' : letra}`} data-grupo>
+          <h2 id={`t-${letra === '#' ? 'num' : letra}`}>{letra === '#' ? '0–9' : letra}</h2>
+          <ul>
+            {elementos.map((p) => (
+              <li data-busqueda={textoBusqueda(p)}>
+                <a href={`/recursos/pacientes/pruebas/${p.id}/`}>{p.data.title}</a>
+                {p.data.alias.length > 0 && <span class="alias">{p.data.alias.slice(0, 3).join(', ')}</span>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+    <p class="sin-resultados" data-sin-resultados hidden>
+      No hay ninguna prueba con ese nombre. Prueba con otra palabra o consulta el índice alfabético.
+    </p>
+  </div>
+</Base>
+
+<script>
+  import { normalizar } from '../../../../lib/catalogo';
+
+  const raiz = document.querySelector<HTMLElement>('[data-catalogo]');
+  const formulario = raiz?.querySelector<HTMLFormElement>('[data-buscador]');
+  const campo = formulario?.querySelector<HTMLInputElement>('input');
+  if (raiz && formulario && campo) {
+    const items = [...raiz.querySelectorAll<HTMLElement>('[data-busqueda]')];
+    const grupos = [...raiz.querySelectorAll<HTMLElement>('[data-grupo]')];
+    const estado = raiz.querySelector<HTMLElement>('[data-estado]')!;
+    const sinResultados = raiz.querySelector<HTMLElement>('[data-sin-resultados]')!;
+    formulario.hidden = false;
+
+    const filtrar = () => {
+      const consulta = normalizar(campo.value);
+      let visibles = 0;
+      for (const item of items) {
+        const coincide = !consulta || item.dataset.busqueda!.includes(consulta);
+        item.hidden = !coincide;
+        if (coincide) visibles += 1;
+      }
+      for (const grupo of grupos) grupo.hidden = !grupo.querySelector('li:not([hidden])');
+      sinResultados.hidden = visibles > 0;
+      estado.textContent = consulta ? `${visibles} ${visibles === 1 ? 'prueba encontrada' : 'pruebas encontradas'}` : '';
+    };
+
+    formulario.addEventListener('submit', (evento) => evento.preventDefault());
+    campo.addEventListener('input', filtrar);
+    campo.value = new URLSearchParams(location.search).get('q') ?? '';
+    filtrar();
+  }
+</script>
+
+<style>
+  .buscador {
+    max-width: 36rem;
+    margin-bottom: var(--esp-8);
+  }
+
+  .buscador label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: var(--esp-2);
+  }
+
+  .buscador__campo {
+    display: flex;
+    align-items: center;
+    gap: var(--esp-3);
+    padding-inline: var(--esp-4);
+    background: var(--color-superficie);
+    border-radius: var(--radio-sm);
+    box-shadow: inset 0 0 0 1.5px var(--color-linea-fuerte);
+    color: var(--color-tinta-suave);
+  }
+
+  .buscador__campo:focus-within {
+    box-shadow: inset 0 0 0 2px var(--color-acento);
+  }
+
+  .buscador input {
+    flex: 1;
+    min-width: 0;
+    padding: var(--esp-4) 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    color: var(--color-tinta);
+  }
+
+  .buscador input:focus {
+    outline: none;
+  }
+
+  .buscador__estado {
+    min-height: 1.5em;
+    margin-top: var(--esp-2);
+    font-size: var(--texto-sm);
+    color: var(--color-tinta-suave);
+  }
+
+  .letras ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--esp-1);
+    list-style: none;
+    margin: 0 0 var(--esp-8);
+    padding: 0;
+  }
+
+  .letras a,
+  .letras span {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--radio-sm);
+    font-weight: 700;
+  }
+
+  .letras a {
+    background: var(--color-superficie);
+    box-shadow: inset 0 0 0 1px var(--color-linea);
+    color: var(--color-tinta);
+    text-decoration: none;
+  }
+
+  .letras a:hover {
+    background: var(--color-tinta);
+    color: #fff;
+  }
+
+  .letras span {
+    color: var(--color-linea-fuerte);
+  }
+
+  .grupo {
+    display: grid;
+    grid-template-columns: 4rem 1fr;
+    gap: var(--esp-6);
+    padding-block: var(--esp-6);
+    border-top: 1px solid var(--color-linea);
+  }
+
+  .grupo[hidden] {
+    display: none;
+  }
+
+  .grupo h2 {
+    font-size: var(--texto-2xl);
+    line-height: 1;
+    color: var(--color-acento);
+  }
+
+  .grupo ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    columns: 2 18rem;
+    column-gap: var(--esp-8);
+  }
+
+  .grupo li {
+    break-inside: avoid;
+    padding-block: var(--esp-2);
+  }
+
+  .grupo li[hidden] {
+    display: none;
+  }
+
+  .grupo a {
+    font-weight: 700;
+  }
+
+  .alias {
+    display: block;
+    font-size: var(--texto-sm);
+    color: var(--color-tinta-suave);
+  }
+
+  .sin-resultados {
+    padding: var(--esp-6);
+    background: var(--color-superficie);
+    border-radius: var(--radio-md);
+  }
+
+  @media (max-width: 36rem) {
+    .grupo {
+      grid-template-columns: 1fr;
+      gap: var(--esp-2);
+    }
+  }
+</style>

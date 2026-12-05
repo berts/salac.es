@@ -1,0 +1,20 @@
+[
+  {
+    "titulo": "Prueba de ejemplo",
+    "alias": ["Ejemplo de importación"],
+    "resumen": "Registro inventado para comprobar el importador. No contiene información sanitaria real.",
+    "url": "https://www.labtestsonline.es/tests/ejemplo",
+    "actualizado": "2026-01-15",
+    "formato": "html",
+    "aspectosGenerales": {
+      "porQue": "<p>Texto de ejemplo.</p>",
+      "cuando": "<p>Texto de ejemplo.</p>",
+      "muestra": "<p>Texto de ejemplo.</p>",
+      "preparacion": "<p>Texto de ejemplo.</p>"
+    },
+    "queSeAnaliza": "<p>Texto de ejemplo con <strong>negrita</strong> y una lista:</p><ul><li>uno</li><li>dos</li></ul>",
+    "preguntasComunes": [{ "pregunta": "¿Pregunta de ejemplo?", "respuesta": "<p>Respuesta de ejemplo.</p>" }],
+    "relacionadas": ["Hemograma"],
+    "enfermedades": ["Enfermedad de ejemplo"]
+  }
+]

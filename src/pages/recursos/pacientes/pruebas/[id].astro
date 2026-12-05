@@ -1,0 +1,316 @@
+---
+import { getCollection, getEntries, render, type CollectionEntry } from 'astro:content';
+import Base from '../../../../layouts/Base.astro';
+import EncabezadoPagina from '../../../../components/ui/EncabezadoPagina.astro';
+import AvisoSanitario from '../../../../components/ui/AvisoSanitario.astro';
+import Icono from '../../../../components/ui/Icono.astro';
+import type { NombreIcono } from '../../../../components/ui/iconos';
+import { TUBOS } from '../../../../data/tubos';
+import { ATRIBUCION_LTO } from '../../../../data/atribucion';
+import { formatearFecha } from '../../../../lib/fechas';
+import { slugificar } from '../../../../lib/catalogo';
+
+export async function getStaticPaths() {
+  const pruebas = await getCollection('pruebas');
+  return pruebas.map((prueba) => ({ params: { id: prueba.id }, props: { prueba } }));
+}
+
+interface Props {
+  prueba: CollectionEntry<'pruebas'>;
+}
+
+const { prueba } = Astro.props;
+const d = prueba.data;
+const { Content } = await render(prueba);
+const relacionadas = await getEntries(d.relacionadas);
+const mostrarProvisional = d.placeholder && import.meta.env.PUBLIC_LANZADO !== 'true';
+
+// «Aspectos generales»: las cuatro preguntas rápidas del modelo de Lab Tests Online
+const generales: { icono: NombreIcono; titulo: string; texto: string }[] = [
+  { icono: 'info', titulo: '¿Por qué hacer el análisis?', texto: d.general.porQue },
+  { icono: 'calendario', titulo: '¿Cuándo hacer el análisis?', texto: d.general.cuando },
+  { icono: 'gota', titulo: '¿Qué muestra se requiere?', texto: d.general.muestra },
+  { icono: 'reloj', titulo: '¿Es necesaria alguna preparación previa?', texto: d.general.preparacion },
+];
+const migas = [
+  { href: '/recursos/', texto: 'Recursos' },
+  { href: '/recursos/pacientes/', texto: 'Información para pacientes' },
+  { href: '/recursos/pacientes/pruebas/', texto: 'Pruebas A–Z' },
+];
+---
+
+<Base titulo={d.title} descripcion={d.description} tipo="article">
+  <EncabezadoPagina titulo={d.title} entradilla={d.description} migas={migas}>
+    {
+      (d.alias.length > 0 || d.nombreSistematico) && (
+        <dl class="nombres">
+          {d.alias.length > 0 && (
+            <div>
+              <dt>También conocido como</dt>
+              <dd>{d.alias.join(', ')}</dd>
+            </div>
+          )}
+          {d.nombreSistematico && (
+            <div>
+              <dt>Nombre sistemático</dt>
+              <dd>{d.nombreSistematico}</dd>
+            </div>
+          )}
+        </dl>
+      )
+    }
+  </EncabezadoPagina>
+
+  <div class="contenedor ficha">
+    <div class="ficha__principal">
+      {
+        mostrarProvisional && (
+          <p class="provisional">
+            <Icono nombre="alerta" tamano={18} /> Texto de ejemplo pendiente de revisión por SALAC.
+          </p>
+        )
+      }
+
+      <section aria-labelledby="generales-titulo">
+        <h2 id="generales-titulo" class="ficha__h2">Aspectos generales</h2>
+        <dl class="generales">
+          {
+            generales.map(({ icono, titulo, texto }) => (
+              <div class="generales__item">
+                <dt>
+                  <Icono nombre={icono} tamano={20} />
+                  {titulo}
+                </dt>
+                <dd>{texto}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+
+      <article class="prosa">
+        <Content />
+      </article>
+
+      <AvisoSanitario />
+    </div>
+
+    <aside class="lateral" aria-label="Información relacionada">
+      {
+        d.tubo && (
+          <section>
+            <h2>Tubo de extracción</h2>
+            <p class="lateral__tubo">
+              <span class="lateral__tapon" style={`background: ${TUBOS[d.tubo].color}`} aria-hidden="true" />
+              {TUBOS[d.tubo].nombre} · {TUBOS[d.tubo].aditivo}
+            </p>
+          </section>
+        )
+      }
+      {
+        relacionadas.length > 0 && (
+          <section>
+            <h2>Pruebas relacionadas</h2>
+            <ul>{relacionadas.map((r) => <li><a href={`/recursos/pacientes/pruebas/${r.id}/`}>{r.data.title}</a></li>)}</ul>
+          </section>
+        )
+      }
+      {
+        d.enfermedades.length > 0 && (
+          <section>
+            <h2>Enfermedades y situaciones</h2>
+            <ul>
+              {d.enfermedades.map((e) => (
+                <li><a href={`/recursos/pacientes/enfermedades/#${slugificar(e)}`}>{e}</a></li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+      <section class="lateral__revision">
+        <h2>Revisión</h2>
+        <p>{d.revision.autor}</p>
+        <p>
+          Actualizado el <time datetime={d.revision.fecha.toISOString().slice(0, 10)}>{formatearFecha(d.revision.fecha)}</time>
+        </p>
+        <h3>Fuentes</h3>
+        <ul>{d.revision.fuentes.map((f) => <li>{f.url ? <a href={f.url} rel="noopener">{f.titulo}</a> : f.titulo}</li>)}</ul>
+      </section>
+      {
+        d.origen.fuente === 'labtestsonline' && (
+          <section class="lateral__origen">
+            <p>{ATRIBUCION_LTO.texto}</p>
+            <a href={d.origen.url} rel="noopener">
+              Ver la ficha original en {ATRIBUCION_LTO.nombre} <Icono nombre="enlace" tamano={16} />
+            </a>
+          </section>
+        )
+      }
+    </aside>
+  </div>
+</Base>
+
+<style>
+  .nombres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--esp-2) var(--esp-8);
+    margin: var(--esp-6) 0 0;
+    font-size: var(--texto-sm);
+  }
+
+  .nombres dt {
+    color: var(--color-tinta-suave);
+  }
+
+  .nombres dd {
+    margin: 0;
+    font-weight: 700;
+  }
+
+  .ficha {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 19rem;
+    gap: clamp(2rem, 1rem + 4vw, 5rem);
+    align-items: start;
+  }
+
+  .ficha__principal {
+    display: grid;
+    gap: var(--esp-12);
+    min-width: 0;
+  }
+
+  .ficha__h2 {
+    font-size: var(--texto-xl);
+    margin-bottom: var(--esp-6);
+  }
+
+  .provisional {
+    display: flex;
+    align-items: center;
+    gap: var(--esp-2);
+    padding: var(--esp-2) var(--esp-3);
+    background: var(--color-aviso-fondo);
+    color: var(--color-aviso);
+    border-radius: var(--radio-sm);
+    font-size: var(--texto-sm);
+    font-weight: 700;
+  }
+
+  .generales {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    margin: 0;
+    background: var(--color-linea);
+    border: 1px solid var(--color-linea);
+    border-radius: var(--radio-md);
+    overflow: hidden;
+  }
+
+  .generales__item {
+    padding: var(--esp-6);
+    background: var(--color-superficie);
+  }
+
+  .generales dt {
+    display: flex;
+    align-items: center;
+    gap: var(--esp-2);
+    font-weight: 700;
+  }
+
+  .generales dt :global(.icono) {
+    color: var(--color-acento);
+  }
+
+  .generales dd {
+    margin: var(--esp-2) 0 0;
+    color: var(--color-tinta-suave);
+  }
+
+  .prosa :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  .lateral {
+    position: sticky;
+    top: 6rem;
+    display: grid;
+    gap: var(--esp-6);
+    font-size: var(--texto-sm);
+  }
+
+  .lateral section + section {
+    padding-top: var(--esp-6);
+    border-top: 1px solid var(--color-linea);
+  }
+
+  .lateral h2,
+  .lateral h3 {
+    font-family: var(--fuente-texto);
+    font-weight: 700;
+    font-size: var(--texto-sm);
+    margin-bottom: var(--esp-2);
+  }
+
+  .lateral h3 {
+    margin-top: var(--esp-3);
+  }
+
+  .lateral ul {
+    margin: 0;
+    padding-left: 1.1em;
+    display: grid;
+    gap: var(--esp-1);
+  }
+
+  .lateral__tubo {
+    display: flex;
+    align-items: center;
+    gap: var(--esp-2);
+    font-weight: 700;
+  }
+
+  .lateral__tapon {
+    width: 0.9rem;
+    height: 1.25rem;
+    flex: none;
+    border-radius: 3px;
+  }
+
+  .lateral__revision p {
+    color: var(--color-tinta-suave);
+  }
+
+  .lateral__origen {
+    display: grid;
+    gap: var(--esp-2);
+    padding: var(--esp-4);
+    background: var(--color-acento-fondo);
+    border-radius: var(--radio-sm);
+  }
+
+  .lateral__origen a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--esp-1);
+    font-weight: 700;
+  }
+
+  @media (max-width: 60rem) {
+    .ficha {
+      grid-template-columns: 1fr;
+    }
+    .lateral {
+      position: static;
+    }
+  }
+
+  @media (max-width: 36rem) {
+    .generales {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

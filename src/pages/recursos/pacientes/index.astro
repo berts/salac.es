@@ -6,113 +6,177 @@ import TarjetaFicha from '../../../components/divulgacion/TarjetaFicha.astro';
 import AvisoSanitario from '../../../components/ui/AvisoSanitario.astro';
 import Icono from '../../../components/ui/Icono.astro';
 import Gradilla from '../../../components/divulgacion/Gradilla.astro';
-import { AREAS, type ClaveArea } from '../../../data/areas';
+import type { NombreIcono } from '../../../components/ui/iconos';
+import { ordenarEs } from '../../../lib/catalogo';
 
-const fichas = (await getCollection('divulgacion')).toSorted((a, b) => a.data.title.localeCompare(b.data.title, 'es'));
-const grupos = (Object.keys(AREAS) as ClaveArea[])
-  .map((area) => ({ area, fichas: fichas.filter((f) => f.data.area === area) }))
-  .filter((g) => g.fichas.length > 0);
+const pruebas = await getCollection('pruebas');
+const destacadas = ordenarEs(pruebas.filter((p) => p.data.destacada), (p) => p.data.title).slice(0, 6);
+
+const accesos: { href: string; titulo: string; texto: string; icono: NombreIcono }[] = [
+  { href: '/recursos/pacientes/pruebas/', titulo: 'Pruebas de la A a la Z', texto: `${pruebas.length} pruebas explicadas`, icono: 'libro' },
+  { href: '/recursos/pacientes/enfermedades/', titulo: 'Enfermedades y situaciones', texto: 'Qué pruebas se usan en cada caso', icono: 'documento' },
+  { href: '/recursos/pacientes/antes-del-analisis/', titulo: 'Antes del análisis', texto: 'Cómo prepararte, paso a paso', icono: 'reloj' },
+  { href: '/recursos/pacientes/el-laboratorio/', titulo: 'El laboratorio clínico', texto: 'Qué hace y quién trabaja en él', icono: 'microscopio' },
+];
 ---
 
 <Base
   titulo="Información para pacientes"
-  descripcion="Qué miden las pruebas de laboratorio más frecuentes, cómo prepararse para un análisis y qué hace el laboratorio clínico."
+  descripcion="Qué miden las pruebas de laboratorio, cuándo se solicitan, cómo prepararse para un análisis y qué hace el laboratorio clínico."
 >
   <EncabezadoPagina
     titulo="Información para pacientes"
-    entradilla="Qué mide cada prueba, para qué se pide y cómo prepararte. Cada ficha indica quién la ha revisado y cuándo."
+    entradilla="Qué mide cada prueba, cuándo se pide y cómo prepararte. Cada ficha indica quién la ha revisado y cuándo."
     icono="libro"
-    migas={[{ href: '/recursos/', texto: 'Recursos' }, { href: '/recursos/pacientes/', texto: 'Información para pacientes' }]}
+    migas={[
+      { href: '/recursos/', texto: 'Recursos' },
+      { href: '/recursos/pacientes/', texto: 'Información para pacientes' },
+    ]}
   >
-    <nav aria-label="Áreas" class="areas">
-      <ul>
-        {
-          grupos.map(({ area, fichas }) => (
-            <li>
-              <a href={`#${area}`}>
-                <Icono nombre={AREAS[area].icono} tamano={18} />
-                {AREAS[area].nombre}
-                <span class="areas__n">{fichas.length}</span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
+    <form class="buscar" role="search" action="/recursos/pacientes/pruebas/">
+      <label for="buscar-prueba" class="solo-lector">Buscar una prueba</label>
+      <Icono nombre="lupa" tamano={20} />
+      <input id="buscar-prueba" name="q" type="search" placeholder="Busca una prueba: glucosa, PCR, colesterol…" />
+      <button type="submit" class="boton">Buscar</button>
+    </form>
   </EncabezadoPagina>
 
-  <section class="contenedor tubos" aria-labelledby="tubos-titulo">
-    <div class="tubos__texto">
-      <h2 id="tubos-titulo">¿Por qué te sacan sangre en tubos de colores?</h2>
-      <p>
-        Cada color de tapón lleva un aditivo distinto y sirve para un tipo de análisis. Los tubos se llenan siempre en el
-        mismo orden para que el aditivo de uno no contamine el siguiente. Selecciona un tubo para ver para qué se usa.
-      </p>
-      <p class="tubos__guias">
-        <a href="/recursos/pacientes/antes-del-analisis/">Cómo prepararte para un análisis</a>
-        <a href="/recursos/pacientes/el-laboratorio/">Qué hace el laboratorio clínico</a>
-      </p>
-    </div>
-    <Gradilla />
-  </section>
-
   <div class="contenedor">
-    <AvisoSanitario />
+    <ul class="accesos">
+      {
+        accesos.map(({ href, titulo, texto, icono }) => (
+          <li>
+            <a href={href}>
+              <Icono nombre={icono} tamano={26} />
+              <span>
+                <strong>{titulo}</strong>
+                <span>{texto}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
     {
-      grupos.map(({ area, fichas }) => (
-        <section id={area} class="grupo" aria-labelledby={`t-${area}`}>
-          <header class="grupo__cabecera">
-            <h2 id={`t-${area}`}>{AREAS[area].nombre}</h2>
-            <p>{AREAS[area].resumen}</p>
-          </header>
-          <div class="grupo__fichas">
-            {fichas.map((ficha) => <TarjetaFicha ficha={ficha} />)}
-          </div>
+      destacadas.length > 0 && (
+        <section class="bloque" aria-labelledby="destacadas-titulo">
+          <h2 id="destacadas-titulo">Pruebas más consultadas</h2>
+          <div class="destacadas">{destacadas.map((prueba) => <TarjetaFicha prueba={prueba} />)}</div>
         </section>
-      ))
+      )
     }
+
+    <section class="bloque tubos" aria-labelledby="tubos-titulo">
+      <div class="tubos__texto">
+        <h2 id="tubos-titulo">¿Por qué te sacan sangre en tubos de colores?</h2>
+        <p>
+          Cada color de tapón lleva un aditivo distinto y sirve para un tipo de análisis. Los tubos se llenan siempre en el
+          mismo orden para que el aditivo de uno no contamine el siguiente. Selecciona un tubo para ver para qué se usa.
+        </p>
+      </div>
+      <Gradilla />
+    </section>
+
+    <div class="bloque">
+      <AvisoSanitario />
+    </div>
   </div>
 </Base>
 
 <style>
-  .areas ul {
+  .buscar {
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--esp-2);
+    align-items: center;
+    gap: var(--esp-3);
+    max-width: 40rem;
+    margin-top: var(--esp-8);
+    padding: var(--esp-2) var(--esp-2) var(--esp-2) var(--esp-4);
+    background: var(--color-superficie);
+    border-radius: var(--radio-md);
+    box-shadow: inset 0 0 0 1.5px var(--color-linea-fuerte);
+    color: var(--color-tinta-suave);
+  }
+
+  .buscar:focus-within {
+    box-shadow: inset 0 0 0 2px var(--color-acento);
+  }
+
+  .buscar input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    color: var(--color-tinta);
+    padding-block: var(--esp-2);
+  }
+
+  .buscar input:focus {
+    outline: none;
+  }
+
+  .buscar .boton {
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+  }
+
+  .accesos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--esp-4);
     list-style: none;
-    margin: var(--esp-8) 0 0;
+    margin: 0;
     padding: 0;
   }
 
-  .areas a {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--esp-2);
-    padding: var(--esp-2) var(--esp-4);
-    border-radius: var(--radio-tubo);
+  .accesos a {
+    display: flex;
+    gap: var(--esp-3);
+    height: 100%;
+    padding: var(--esp-6);
     background: var(--color-superficie);
+    border-radius: var(--radio-md);
     box-shadow: inset 0 0 0 1px var(--color-linea);
     color: var(--color-tinta);
-    font-size: var(--texto-sm);
-    font-weight: 700;
     text-decoration: none;
   }
 
-  .areas a:hover {
-    box-shadow: inset 0 0 0 1.5px var(--color-acento);
+  .accesos a:hover {
+    box-shadow: inset 0 0 0 2px var(--color-acento);
   }
 
-  .areas__n {
-    min-width: 1.5em;
-    padding: 0 0.4em;
-    border-radius: var(--radio-tubo);
-    background: var(--color-acento-fondo);
+  .accesos :global(.icono) {
     color: var(--color-acento);
-    text-align: center;
   }
 
-  .grupo {
-    margin-top: var(--esp-12);
+  .accesos strong,
+  .accesos span span {
+    display: block;
+  }
+
+  .accesos span span {
+    margin-top: var(--esp-1);
+    font-size: var(--texto-sm);
+    color: var(--color-tinta-suave);
+  }
+
+  .bloque {
+    margin-top: var(--esp-seccion);
+  }
+
+  .bloque > h2,
+  .tubos h2 {
+    font-size: var(--texto-2xl);
+    margin-bottom: var(--esp-8);
+  }
+
+  .destacadas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: var(--esp-4);
   }
 
   .tubos {
@@ -120,52 +184,25 @@ const grupos = (Object.keys(AREAS) as ClaveArea[])
     grid-template-columns: 1fr 1fr;
     gap: clamp(2rem, 1rem + 4vw, 5rem);
     align-items: center;
-    margin-bottom: var(--esp-seccion);
-  }
-
-  .tubos h2 {
-    font-size: var(--texto-2xl);
   }
 
   .tubos__texto p {
-    margin-top: var(--esp-4);
     color: var(--color-tinta-suave);
     max-width: 48ch;
   }
 
-  .tubos__guias {
-    display: grid;
-    gap: var(--esp-2);
-    font-weight: 700;
-  }
-
-  @media (max-width: 58rem) {
+  @media (max-width: 62rem) {
+    .accesos {
+      grid-template-columns: 1fr 1fr;
+    }
     .tubos {
       grid-template-columns: 1fr;
     }
   }
 
-  .grupo__cabecera {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--esp-2) var(--esp-6);
-    padding-bottom: var(--esp-4);
-    margin-bottom: var(--esp-6);
-    border-bottom: 1px solid var(--color-linea);
-  }
-
-  .grupo h2 {
-    font-size: var(--texto-xl);
-  }
-
-  .grupo__cabecera p {
-    color: var(--color-tinta-suave);
-  }
-
-  .grupo__fichas {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
-    gap: var(--esp-4);
+  @media (max-width: 36rem) {
+    .accesos {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

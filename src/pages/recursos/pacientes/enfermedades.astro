@@ -1,0 +1,92 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import EncabezadoPagina from '../../../components/ui/EncabezadoPagina.astro';
+import { indiceDeEnfermedades } from '../../../lib/enfermedades';
+
+const indice = indiceDeEnfermedades(await getCollection('pruebas'));
+---
+
+<Base
+  titulo="Enfermedades y situaciones"
+  descripcion="Qué pruebas de laboratorio se utilizan en cada enfermedad o situación clínica."
+>
+  <EncabezadoPagina
+    titulo="Enfermedades y situaciones"
+    entradilla="Qué pruebas de laboratorio se utilizan para estudiar o seguir cada enfermedad."
+    icono="documento"
+    migas={[
+      { href: '/recursos/', texto: 'Recursos' },
+      { href: '/recursos/pacientes/', texto: 'Información para pacientes' },
+      { href: '/recursos/pacientes/enfermedades/', texto: 'Enfermedades' },
+    ]}
+  />
+
+  <div class="contenedor">
+    <dl class="indice">
+      {
+        indice.map(({ id, nombre, pruebas }) => (
+          <div id={id} class="indice__fila">
+            <dt>{nombre}</dt>
+            <dd>
+              <ul>
+                {pruebas.map((p) => (
+                  <li><a href={`/recursos/pacientes/pruebas/${p.id}/`}>{p.data.title}</a></li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</Base>
+
+<style>
+  .indice {
+    margin: 0;
+  }
+
+  .indice__fila {
+    display: grid;
+    grid-template-columns: minmax(12rem, 1fr) 2fr;
+    gap: var(--esp-6);
+    padding-block: var(--esp-4);
+    border-top: 1px solid var(--color-linea);
+    scroll-margin-top: 6rem;
+  }
+
+  .indice__fila:target {
+    background: var(--color-acento-fondo);
+    padding-inline: var(--esp-4);
+  }
+
+  dt {
+    font-family: var(--fuente-titulo);
+    font-size: var(--texto-lg);
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--esp-2) var(--esp-6);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  a {
+    font-weight: 700;
+  }
+
+  @media (max-width: 36rem) {
+    .indice__fila {
+      grid-template-columns: 1fr;
+      gap: var(--esp-2);
+    }
+  }
+</style>

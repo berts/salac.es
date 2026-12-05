@@ -1,4 +1,4 @@
-import { defineCollection } from 'astro:content';
+import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { AREAS } from './data/areas';
@@ -9,29 +9,41 @@ const claves = <T extends Record<string, unknown>>(obj: T) =>
   Object.keys(obj) as [keyof T & string, ...(keyof T & string)[]];
 
 /**
- * Fichas divulgativas sobre pruebas de laboratorio. Al ser información
- * sanitaria, la revisión (autor, fecha y fuentes) es obligatoria: sin ella
- * el build falla y la ficha no se publica.
+ * Catálogo de pruebas para pacientes. La estructura de secciones sigue el modelo
+ * de Lab Tests Online España; `origen` distingue el contenido importado con
+ * autorización de SEMEDLAB del redactado por SALAC. Como es información
+ * sanitaria, la revisión (autor, fecha y fuentes) es obligatoria.
  */
-const divulgacion = defineCollection({
-  loader: glob({ base: './src/content/divulgacion', pattern: '**/*.md' }),
-  schema: ({ image }) =>
-    z.object({
-      title: z.string().min(3),
-      description: z.string().min(20).max(180),
-      area: z.enum(claves(AREAS)),
-      tubo: z.enum(claves(TUBOS)).optional(),
-      muestra: z.string(),
-      ayunas: z.enum(['no', 'si', 'segun-centro']),
-      imagen: image().optional(),
-      imagenAlt: z.string().optional(),
-      revision: z.object({
-        autor: z.string().min(3),
-        fecha: z.coerce.date(),
-        fuentes: z.array(z.object({ titulo: z.string(), url: z.url().optional() })).min(1),
-      }),
-      placeholder: z.boolean().default(false),
+const pruebas = defineCollection({
+  loader: glob({ base: './src/content/pruebas', pattern: '**/*.md' }),
+  schema: z.object({
+    title: z.string().min(2),
+    alias: z.array(z.string()).default([]),
+    nombreSistematico: z.string().optional(),
+    description: z.string().min(20).max(260),
+    area: z.enum(claves(AREAS)).optional(),
+    tubo: z.enum(claves(TUBOS)).optional(),
+    ayunas: z.enum(['no', 'si', 'segun-centro']).optional(),
+    general: z.object({
+      porQue: z.string().min(1),
+      cuando: z.string().min(1),
+      muestra: z.string().min(1),
+      preparacion: z.string().min(1),
     }),
+    relacionadas: z.array(reference('pruebas')).default([]),
+    enfermedades: z.array(z.string()).default([]),
+    destacada: z.boolean().default(false),
+    origen: z.discriminatedUnion('fuente', [
+      z.object({ fuente: z.literal('salac') }),
+      z.object({ fuente: z.literal('labtestsonline'), url: z.url(), actualizado: z.coerce.date() }),
+    ]),
+    revision: z.object({
+      autor: z.string().min(3),
+      fecha: z.coerce.date(),
+      fuentes: z.array(z.object({ titulo: z.string(), url: z.url().optional() })).min(1),
+    }),
+    placeholder: z.boolean().default(false),
+  }),
 });
 
 /**
@@ -72,4 +84,4 @@ const actividades = defineCollection({
   }),
 });
 
-export const collections = { divulgacion, actividades };
+export const collections = { pruebas, actividades };

@@ -13,7 +13,8 @@
     "check": "astro check",
     "test": "vitest run",
     "check:placeholders": "node scripts/guardia-lanzamiento.mjs",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "importar:lto": "node scripts/importar-lto.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
@@ -24,6 +25,8 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@playwright/test": "^1.65.2",
+    "@types/turndown": "^5.0.6",
+    "turndown": "^7.2.5",
     "typescript": "^6.0.3",
     "vitest": "^4.1.12"
   }

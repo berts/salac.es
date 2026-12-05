@@ -2,7 +2,8 @@ import { expect, test } from '@playwright/test';
 
 const PAGINAS = [
   '/', '/la-sociedad/', '/la-sociedad/junta-directiva/', '/actividades/', '/actividades/jornada-anual-2027/',
-  '/socios/', '/recursos/', '/recursos/pacientes/', '/recursos/pacientes/hemograma/',
+  '/socios/', '/recursos/', '/recursos/pacientes/', '/recursos/pacientes/pruebas/', '/recursos/pacientes/pruebas/hemograma/',
+  '/recursos/pacientes/enfermedades/',
   '/recursos/pacientes/antes-del-analisis/', '/recursos/pacientes/el-laboratorio/', '/contacto/',
   '/aviso-legal/', '/privacidad/', '/cookies/', '/accesibilidad/', '/creditos/',
 ];
@@ -83,4 +84,22 @@ test.describe('sin JavaScript', () => {
     await expect(page.locator('.panel')).toHaveCount(5);
     for (const panel of await page.locator('.panel').all()) await expect(panel).toBeVisible();
   });
+});
+
+test('el buscador del catálogo filtra sin tildes y admite ?q=', async ({ page }) => {
+  await page.goto('/recursos/pacientes/pruebas/?q=COAGULACION');
+  await expect(page.getByRole('link', { name: /Pruebas de coagulación/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Hemograma', exact: true })).toBeHidden();
+  await page.getByLabel('Buscar una prueba').fill('zzzz');
+  await expect(page.getByText('No hay ninguna prueba con ese nombre')).toBeVisible();
+  await page.getByLabel('Buscar una prueba').fill('glucemia');
+  await expect(page.getByRole('link', { name: 'Glucosa', exact: true })).toBeVisible();
+});
+
+test('la ficha muestra los aspectos generales y enlaza el índice de enfermedades', async ({ page }) => {
+  await page.goto('/recursos/pacientes/pruebas/glucosa/');
+  await expect(page.getByRole('heading', { name: 'Aspectos generales' })).toBeVisible();
+  await expect(page.getByText('¿Qué muestra se requiere?')).toBeVisible();
+  await page.getByRole('link', { name: 'Diabetes' }).click();
+  await expect(page).toHaveURL(/enfermedades\/#diabetes$/);
 });
