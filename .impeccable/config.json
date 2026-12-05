@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "src/components/divulgacion/Gradilla.astro"
+        ],
+        "createdAt": "2026-12-05T08:48:09.596Z",
+        "reason": "Claude: la franja superior va con las esquinas superiores rectas (border-radius: 0 0 r r), verificado en captura; solo las inferiores son redondeadas"
+      }
+    ]
+  }
+}
