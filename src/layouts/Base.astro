@@ -1,30 +1,29 @@
 ---
 import '../styles/global.css';
-import { getImage } from 'astro:assets';
 import Cabecera from '../components/layout/Cabecera.astro';
 import Pie from '../components/layout/Pie.astro';
 import AvisoCookies from '../components/layout/AvisoCookies.astro';
 import { SITIO } from '../data/site';
-import { IMAGENES } from '../data/placeholders';
+import { ALTO_OG, ANCHO_OG, rutaOg } from '../lib/og.mjs';
 
 interface Props {
   titulo: string;
   descripcion: string;
   /** Título para buscadores sin el sufijo « | SALAC» (por defecto, `titulo`). */
   tituloSeo?: string;
-  /** Imagen para redes sociales (Open Graph). */
-  imagen?: ImageMetadata;
   tipo?: 'website' | 'article';
 }
 
-const { titulo, descripcion, tituloSeo = titulo, imagen = IMAGENES.laboratorio.src, tipo = 'website' } = Astro.props;
+const { titulo, descripcion, tituloSeo = titulo, tipo = 'website' } = Astro.props;
 
 // Hasta el lanzamiento oficial, ninguna página se indexa (vistas previas incluidas).
 const indexable = import.meta.env.PUBLIC_LANZADO === 'true';
 const tituloCompleto = Astro.url.pathname === '/' ? `${SITIO.siglas} | ${SITIO.nombre}` : `${tituloSeo} | ${SITIO.siglas}`;
+// En redes, la portada se presenta con el nombre de la Sociedad en lugar de «Inicio»
+const tituloSocial = Astro.url.pathname === '/' ? SITIO.nombre : titulo;
 const canonica = new URL(Astro.url.pathname, Astro.site);
-const og = await getImage({ src: imagen, width: 1200, height: 630, format: 'jpg' });
-const urlOg = new URL(og.src, Astro.site);
+// Imagen para redes sociales: una por página, generada al compilar (scripts/og/) con su título y descripción
+const urlOg = new URL(rutaOg(Astro.url.pathname), Astro.site);
 
 const organizacion = {
   '@context': 'https://schema.org',
@@ -53,11 +52,16 @@ const organizacion = {
     <meta property="og:type" content={tipo} />
     <meta property="og:locale" content="es_ES" />
     <meta property="og:site_name" content={SITIO.nombre} />
-    <meta property="og:title" content={titulo} />
+    <meta property="og:title" content={tituloSocial} />
     <meta property="og:description" content={descripcion} />
     <meta property="og:url" content={canonica} />
     <meta property="og:image" content={urlOg} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content={String(ANCHO_OG)} />
+    <meta property="og:image:height" content={String(ALTO_OG)} />
+    <meta property="og:image:alt" content={tituloSocial === SITIO.nombre ? SITIO.nombre : `${titulo}. ${SITIO.nombre}`} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={urlOg} />
 
     <script type="application/ld+json" set:html={JSON.stringify(organizacion)} />
   </head>

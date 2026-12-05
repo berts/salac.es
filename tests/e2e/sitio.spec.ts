@@ -185,3 +185,20 @@ for (const id of FICHAS_PUBLICADAS) {
   });
 }
 
+for (const ruta of ['/', '/contacto/', `${CATALOGO}hemograma/`]) {
+  test(`la página ${ruta} tiene su propia imagen Open Graph`, async ({ page, request }) => {
+    await page.goto(ruta);
+    const url = await page.locator('meta[property="og:image"]').getAttribute('content');
+    const esperada = ruta === '/' ? '/og/index.png' : `/og${ruta.replace(/\/$/, '')}.png`;
+    expect(new URL(url ?? '').pathname).toBe(esperada);
+    const respuesta = await request.get(esperada);
+    expect(respuesta.status()).toBe(200);
+    expect(respuesta.headers()['content-type']).toContain('image/png');
+  });
+}
+
+test('al compartir la portada se muestra el nombre de la Sociedad, no «Inicio»', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', /Sociedad Aragonesa de Laboratorio Clínico/);
+});
+

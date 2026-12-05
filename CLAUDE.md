@@ -26,6 +26,7 @@ Todo el código, los nombres y los textos están en español.
 - Concepto: el **código de colores de los tapones**. En la parte institucional cada color identifica una **línea de actuación** (`src/data/lineas.ts`: formación, colaboración, calidad, representación) y etiqueta las actividades. Los colores `--tapon-*` nunca se usan como color de texto pequeño (contraste).
 - La gradilla de la portada sigue el orden de extracción CLSI GP41: citrato → suero → heparina → EDTA → fluoruro. No reordenar.
 - Tipografía: Atkinson Hyperlegible Next (texto) + Young Serif (titulares).
+- **Imagen Open Graph**: una por página, generada al compilar (`scripts/og/`, satori + sharp) con el título y la descripción que la página ya declara; queda en `dist/og/<ruta>.png`. No hay lista que mantener ni imagen que elegir por página. Fuentes desde `@fontsource`, nunca de un CDN. En `npm run dev` las imágenes no existen (solo tras `npm run build`).
 - Numeración visible (1, 2, 3) solo en secuencias reales (fases, pasos, orden de extracción).
 
 ## Comandos
