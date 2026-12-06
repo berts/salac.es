@@ -5,7 +5,7 @@ import { parse } from 'yaml';
 
 export const COMMIT_BASE = 'bb35624';
 /** Fichas que tratan un tema y no una prueba concreta: encabezados libres y más extensión. */
-export const PANORAMICAS = new Set(['marcadores-tumorales']);
+export const PANORAMICAS = new Set(['marcadores-tumorales', 'riesgo-cardiaco']);
 
 const OBLIGATORIOS = ['Qué se analiza', 'Para qué se solicita', 'Qué puede indicar el resultado'];
 const OPCIONAL = 'Qué puede influir en el resultado';

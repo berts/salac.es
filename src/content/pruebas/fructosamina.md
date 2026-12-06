@@ -1,87 +1,66 @@
 ---
 title: "Fructosamina"
 alias: ["proteína sérica glicada","albúmina glicada"]
-description: "La fructosamina es un compuesto que se forma cuando la glucosa se combina con proteínas. La prueba de la fructosamina determina la cantidad de fructosamina (proteína glicada) en sangre."
+description: "La fructosamina es el conjunto de proteínas de la sangre a las que se ha unido glucosa. Su medida refleja la glucosa media de las últimas semanas y se usa en la diabetes cuando la hemoglobina glicada no es fiable."
 general:
-  porQue: "En la diabetes mellitus para el seguimiento de las concentraciones de glucosa en sangre, especialmente cuando no es posible hacerlo mediante la determinación de la hemoglobina glicada; para determinar la efectividad de los cambios en el plan de tratamiento de la diabetes (dieta, ejercicio, fármacos), especialmente si han sido recientes."
-  cuando: "En las personas diabéticas, cuando el médico quiere evaluar la concentración promedio de glucosa durante las últimas 2-3 semanas."
-  muestra: "La determinación se realiza a partir de una muestra de sangre venosa del brazo. En ocasiones es posible hacerlo a partir de una punción en el dedo."
-  preparacion: "Para esta prueba no se necesita ninguna preparación especial."
+  porQue: "Para seguir el control de la glucosa en personas con diabetes cuando la hemoglobina glicada no resulta fiable, o para valorar pronto el efecto de un cambio reciente en el tratamiento."
+  cuando: "En personas con diabetes, cuando interesa conocer la glucosa media de las dos o tres semanas anteriores."
+  muestra: "Una muestra de sangre obtenida de una vena del brazo. En ocasiones puede hacerse con sangre de una punción en el dedo."
+  preparacion: "No se necesita ninguna preparación especial ni ayuno."
 relacionadas: ["glucosa","proteinas-en-orina-y-cociente-proteinacreatinina-en-orina","hemoglobina-glicada-hba1c","evaluacion-de-hemoglobinopatias"]
 enfermedades: ["Diabetes","Embarazo"]
 origen:
   fuente: "labtestsonline"
   url: "https://www.labtestsonline.es/tests/fructosamina"
   actualizado: 2021-12-21
+  adaptada: true
 revision:
-  autor: "Lab Tests Online España (SEMEDLAB)"
-  fecha: 2021-12-21
+  autor: "SALAC (borrador pendiente de revisión)"
+  fecha: 2026-12-06
+  estado: "pendiente"
   fuentes:
-    - titulo: "Lab Tests Online España"
+    - titulo: "Lab Tests Online España (SEMEDLAB): Fructosamina"
       url: "https://www.labtestsonline.es/tests/fructosamina"
+    - titulo: "Lab Tests Online UK (Association for Laboratory Medicine): Fructosamine"
+      url: "https://labtestsonline.org.uk/tests/fructosamine"
+    - titulo: "Manual MSD, versión para profesionales: Diabetes mellitus de tipo 1"
+      url: "https://www.msdmanuals.com/es/professional/trastornos-endocrinol%C3%B3gicos-y-metab%C3%B3licos/diabetes-mellitus-e-hipoglucemia/diabetes-mellitus-de-tipo-1"
 ---
 
-## ¿Qué es lo que se analiza?
+## Qué se analiza
 
-La fructosamina es un compuesto que se forma cuando la [glucosa](/recursos/pruebas-de-laboratorio/catalogo/glucosa/) se combina con proteínas. La prueba de la fructosamina determina la cantidad de fructosamina (proteína glicada) en sangre.
+La [glucosa](/recursos/pruebas-de-laboratorio/catalogo/glucosa/) que circula por la sangre se une de forma espontánea a las proteínas, un proceso llamado glicación. Cuanta más glucosa hay, más proteínas quedan glicadas. Se llama fructosamina al conjunto de proteínas del suero unidas a glucosa; la mayor parte corresponde a la albúmina, la proteína más abundante de la sangre.
 
-Las moléculas de glucosa se unen a las proteínas de la sangre por un proceso conocido como glicación. Entre las proteínas afectadas se encuentra la [albúmina](/recursos/pruebas-de-laboratorio/catalogo/albumina/) que es la principal proteína del plasma, otras proteínas séricas y la [hemoglobina,](/recursos/pruebas-de-laboratorio/catalogo/hemoglobina/) la proteína mayoritaria de los [hematíes](/recursos/pruebas-de-laboratorio/catalogo/recuento-de-hematies/). Cuanto mayor es la cantidad de glucosa en la sangre, mayor es la cantidad de proteínas glicadas que se forman. Estas moléculas permanecen en el organismo y dan una idea de la cantidad de glucosa que ha estado en la sangre durante ese período de tiempo.
+Estas proteínas duran en la sangre unas pocas semanas. Por eso la fructosamina refleja la glucosa media de un período corto, de unas dos o tres semanas. La [hemoglobina glicada (HbA1c)](/recursos/pruebas-de-laboratorio/catalogo/hemoglobina-glicada-hba1c/) se basa en el mismo principio, pero mide la glucosa unida a la hemoglobina de los glóbulos rojos, que viven mucho más, y abarca los dos o tres meses anteriores.
 
-Puesto que los hematíes tienen una vida media de unos 120 días, la [hemoglobina glicada](/recursos/pruebas-de-laboratorio/catalogo/hemoglobina-glicada-hba1c/) (HbA1c) revela la concentración promedio de glucosa en la sangre de los últimos 2-3 meses. Las proteínas séricas tienen una vida media mucho más corta, entre 14 y 21 días y, por tanto, las proteínas glicadas y la fructosamina reflejan la cantidad de glucosa en la sangre durante un período de 2 a 3 semanas.
+## Para qué se solicita
 
-Mantener la glucosa dentro de los rangos de referencia permite a las personas con diabetes mellitus prevenir futuras complicaciones y lesiones progresivas derivadas de una concentración alta de glucosa en la sangre. El buen control de la diabetes se logra realizando un autocontrol por parte del individuo mediante una o varias determinaciones diarias de glucosa en sangre y ocasionalmente, valorando la efectividad del tratamiento mediante la determinación de HbA1c o fructosamina.
+La prueba de referencia para seguir la diabetes es la HbA1c, cuya relación con las complicaciones de la enfermedad está mucho mejor estudiada. La fructosamina se usa poco y muchas personas con diabetes nunca la necesitan. Tiene interés sobre todo en dos tipos de situaciones:
 
-## Preguntas comunes
+- Cuando la HbA1c no es fiable: ocurre si los glóbulos rojos viven menos de lo normal, como en la anemia hemolítica o tras una pérdida de sangre, y en personas con variantes de la hemoglobina (hemoglobinopatías), como la de la anemia falciforme.
+- Cuando interesa una respuesta rápida: tras un cambio reciente de dieta, ejercicio o medicación, permite valorar el efecto en pocas semanas, sin esperar los meses que necesita la HbA1c. Por el mismo motivo puede pedirse durante el embarazo de una mujer con diabetes, cuando las necesidades de tratamiento cambian con rapidez.
 
-### ¿Cómo se utiliza?
+No sirve para buscar una diabetes en personas que no la tienen, ni siquiera cuando hay antecedentes familiares.
 
-La determinación de fructosamina se utiliza en las personas con diabetes, para el seguimiento de sus concentraciones de [glucosa](/recursos/pruebas-de-laboratorio/catalogo/glucosa/) en sangre a lo largo del tiempo, cuando la determinación de [HbA1c](/recursos/pruebas-de-laboratorio/catalogo/hemoglobina-glicada-hba1c/) no es posible, o bien cuando interesa valorar las últimas 2-3 semanas. Sin embargo, su utilidad para predecir el pronóstico de los pacientes o las posibles complicaciones no está tan estudiada como en el caso de la HbA1c.
+## Qué puede indicar el resultado
 
-La HbA1c está mucho más aceptada ya que existen numerosos estudios que demuestran que unos resultados alterados de forma continua predicen un mayor riesgo de padecer ciertas complicaciones de la diabetes, como retinopatía, enfermedad renal y neuropatía.
+La prueba no está estandarizada entre laboratorios: cada uno indica en el informe sus valores de referencia y los resultados de centros distintos no se pueden comparar directamente. La interpretación corresponde al profesional que la ha solicitado, que la valora junto con los controles de glucosa.
 
-La American Diabetes Association (ADA) reconoce ambas pruebas y determina que la fructosamina puede ser útil en aquellos casos en los que el resultado de la determinación de HbA1c no sea del todo fiable. Estos casos pueden ser:
+En términos generales:
 
-- Cambios rápidos en el tratamiento de la diabetes: la fructosamina permite evaluar la efectividad de los cambios en 2-3 semanas, sin tener que esperar a los 2-3 meses necesarios para el caso de la HbA1c.
-- Diabetes del embarazo: mantener un buen control glucémico es esencial durante el embarazo y las necesidades de tratamiento a menudo cambian durante la gestación. La fructosamina se suele solicitar junto con la glucosa, para adaptar los requerimientos de [insulina](/recursos/pruebas-de-laboratorio/catalogo/insulina/) u otros tratamientos a los cambios en el uso de la glucosa por el organismo a lo largo de la gestación.
-- Disminución de la vida media de los [hematíes](/recursos/pruebas-de-laboratorio/catalogo/recuento-de-hematies/): la determinación de HbA1c puede no ser del todo fiable en los casos de anemia hemolítica o pérdida de sangre. Si los hematíes no viven el tiempo que sería esperable, los resultados de la HbA1c serán falsamente bajos y no reflejarán de manera fiable la concentración promedio de glucosa de los últimos meses.
-- Personas con hemoglobinopatía: la presencia de variantes de la [hemoglobina](/recursos/pruebas-de-laboratorio/catalogo/hemoglobina/), como la hemoglobina S en la anemia falciforme, también puede afectar a la determinación de la HbA1c. En estos casos, la determinación de fructosamina puede ser útil para el control de la glucemia. Además, la anemia, la disminución de la vida media de los [hematíes](/recursos/pruebas-de-laboratorio/catalogo/recuento-de-hematies/) y la realización de transfusiones de sangre en las personas con hemoglobinopatías graves dificulta también la interpretación de la HbA1c.
+- Valores altos: indican que la glucosa media ha sido elevada en las últimas semanas. Cuanto mayor es la fructosamina, mayor ha sido la glucosa.
+- Valores dentro de la referencia: orientan hacia un control adecuado de la glucosa en ese período.
 
-### ¿Cuándo se solicita?
+Aporta más la evolución de varias medidas que un resultado aislado. Una tendencia al alza sugiere que el control ha empeorado, aunque no explica la causa, y una tendencia a la baja, que los cambios en el tratamiento están siendo eficaces.
 
-Aunque su uso no está muy extendido, la determinación de fructosamina se puede solicitar siempre que el médico quiera comprobar la concentración promedio de [glucosa](/recursos/pruebas-de-laboratorio/catalogo/glucosa/) en la sangre de las últimas 2-3 semanas. Se suele solicitar cuando se instaura o se cambia el tratamiento, para valorar el efecto sobre la glucemia de un cambio en la dieta, el ejercicio diario o la medicación.
+La prueba tiene un límite importante. Si la glucosa oscila mucho entre valores muy altos y muy bajos, la media puede parecer normal aunque el control no sea bueno.
 
-También se puede solicitar la fructosamina cuando una persona con diabetes se queda embarazada o sufre alguna enfermedad que puede afectar a sus requerimientos de glucosa e [insulina](/recursos/pruebas-de-laboratorio/catalogo/insulina/) por un período de tiempo determinado. La fructosamina se puede solicitar también para el seguimiento de la diabetes cuando la determinación de [HbA1c](/recursos/pruebas-de-laboratorio/catalogo/hemoglobina-glicada-hba1c/) no es del todo fiable, como en situaciones en las que la vida media de los [hematíes](/recursos/pruebas-de-laboratorio/catalogo/recuento-de-hematies/) está disminuida o en las personas con formas anómalas de [hemoglobina](/recursos/pruebas-de-laboratorio/catalogo/hemoglobina/) ( hemoglobinopatías ).
+## Qué puede influir en el resultado
 
-### ¿Qué significa el resultado?
+- Proteínas bajas en sangre: si hay poca albúmina, por enfermedades del riñón o del hígado, por pérdidas digestivas o por desnutrición, la fructosamina puede salir falsamente baja o normal. Una discrepancia con los controles de glucosa lleva a veces a medir la albúmina o las proteínas totales.
+- Vitamina C: en dosis altas puede interferir en la medida. Conviene comunicar si se toman suplementos.
+- Hipertiroidismo: el exceso de hormonas tiroideas puede alterar el resultado.
+- Enfermedades agudas y estrés intenso: elevan la glucosa de forma pasajera y, con ella, la fructosamina.
+- Estado de la muestra: la rotura de los glóbulos rojos o un exceso de grasa en la sangre pueden hacer que la muestra no sea válida.
 
-Una concentración de fructosamina elevada indica que la [glucosa](/recursos/pruebas-de-laboratorio/catalogo/glucosa/) en la sangre se ha mantenido elevada durante las últimas 2-3 semanas. En general, cuanto mayor es la concentración de fructosamina, mayor habrá sido la cantidad de glucosa en la sangre. Es más útil valorar la tendencia a partir de varias determinaciones seriadas que interpretar el resultado positivo de una determinación aislada. Una tendencia ascendente indica que el control de la glucosa no está siendo adecuado, aunque no aporta información sobre la causa. En estos casos será necesario revisar de manera exhaustiva la dieta y medicación prescritas. Las enfermedades agudas y las situaciones de estrés significativo también pueden aumentar la glucemia de forma transitoria, situaciones que se deben tener en cuenta a la hora de interpretar los resultados.
-
-Una concentración normal de fructosamina indica que el control de la diabetes es correcto y que el tratamiento está siendo eficaz. Una tendencia descendente de la fructosamina indica que los cambios en el tratamiento están siendo efectivos.
-
-Los resultados de fructosamina se deben evaluar junto con los hallazgos clínicos. Pueden existir concentraciones falsamente disminuidas de fructosamina en las personas con proteínas o [albúmina](/recursos/pruebas-de-laboratorio/catalogo/albumina/) bajas, ya sea por patologías que causen la pérdida de proteínas por la orina o por el tracto gastrointestinal, o bien por alteraciones en la síntesis o producción de proteínas en el organismo. En este caso se observarán discrepancias entre los resultados de fructosamina y los del control diario de glucosa en la sangre. En las personas con una fluctuación muy grande de las concentraciones de glucosa en sangre pueden obtenerse resultados aparentemente normales de fructosamina y de [HbA1c](/recursos/pruebas-de-laboratorio/catalogo/hemoglobina-glicada-hba1c/).
-
-No obstante, la mayoría de personas con un control tan inestable de la diabetes presentan concentraciones elevadas de fructosamina y de HbA1c.
-
-### ¿Puede realizarse la determinación de fructosamina como cribado para la diabetes?
-
-No. La concentración de fructosamina en sangre de personas no diabéticas es muy similar a la concentración en personas con diabetes bien controlada, por lo que no es una buena determinación para realizar un cribado.
-
-### ¿Puede realizarse la determinación de fructosamina en casa?
-
-No. Aunque existía en el pasado, dejó de comercializarse en el año 2002.
-
-### ¿Es necesario estar en ayunas para la prueba de la fructosamina?
-
-No. Esta prueba mide la cantidad de proteínas glicadas, que permite valorar la concentración media de [glucosa](/recursos/pruebas-de-laboratorio/catalogo/glucosa/) en la sangre durante las últimas 2-3 semanas. La prueba no se ve afectada por los alimentos consumidos el día anterior. Por la misma razón, la determinación de fructosamina se puede realizar en cualquier momento del día.
-
-### ¿Se debería realizar la determinación de fructosamina a toda persona con antecedentes familiares de diabetes?
-
-No. Al contrario de lo que sucede con la [HbA1c](/recursos/pruebas-de-laboratorio/catalogo/hemoglobina-glicada-hba1c/), no se recomienda determinar la fructosamina como prueba de cribado en personas no diabéticas, incluso cuando existe una importante historia familiar de diabetes.
-
-### ¿Es imprescindible medir la fructosamina si se es diabético?
-
-En la mayoría de las personas con diabetes se realiza el seguimiento con la [HbA1c](/recursos/pruebas-de-laboratorio/catalogo/hemoglobina-glicada-hba1c/), que refleja el control glucémico de los últimos 2-3 meses. La fructosamina podría tener cierta utilidad en el caso del embarazo, en situaciones en las que la vida media de los [hematíes](/recursos/pruebas-de-laboratorio/catalogo/recuento-de-hematies/) está disminuida y en personas con formas anómalas de la [hemoglobina](/recursos/pruebas-de-laboratorio/catalogo/hemoglobina/) ( hemoglobinopatías ). A la mayoría de las personas diabéticas nunca se les determinará la fructosamina.
-
-### ¿Hay algo más que debería saber?
-
-La vitamina C (ácido ascórbico) en cantidades importantes y el hipertiroidismo pueden interferir en los resultados de esta prueba.
+La comida del día no modifica el resultado, de modo que la extracción puede hacerse a cualquier hora.

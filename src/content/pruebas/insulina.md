@@ -1,149 +1,69 @@
 ---
 title: "Insulina"
 alias: []
-description: "Análisis de insulina para evaluar producción pancreática, detectar resistencia insulínica, hipoglucemia, insulinoma y control de diabetes."
+description: "La insulina es la hormona del páncreas que permite a las células aprovechar la glucosa. Su medida en sangre, valorada junto con la glucosa, ayuda sobre todo a estudiar la causa de una bajada de glucosa."
 general:
-  porQue: "Para evaluar la producción de insulina por parte de las células beta del páncreas, para diagnosticar un insulinoma en las células de los islotes pancreáticos, para establecer la causa de una hipoglucemia (disminución de la glucosa en sangre), para identificar una resistencia insulínica o para determinar el momento en que una persona con diabetes de tipo 2 necesita complementar el tratamiento oral con insulina."
-  cuando: "Si se tiene hipoglucemia con síntomas o signos como sudoración, palpitaciones, mareos o desmayos, para realizar el seguimiento de la capacidad de producción de insulina en una persona diabética y para evaluar si existe resistencia insulínica."
-  muestra: "La determinación se realiza a partir de una muestra de sangre venosa del brazo."
-  preparacion: "Generalmente es necesario permanecer en ayunas 8 horas antes de la extracción de la muestra; ocasionalmente se puede solicitar la prueba en otras circunstancias, como por ejemplo al realizar una prueba de tolerancia oral a la glucosa."
+  porQue: "Para estudiar la causa de una hipoglucemia (glucosa baja en sangre), valorar cuánta insulina produce el páncreas, apoyar el estudio de un insulinoma y, en algunos casos, de una resistencia a la insulina."
+  cuando: "Cuando la glucosa en sangre es baja o hay síntomas que hacen pensar en una hipoglucemia, como sudoración, palpitaciones, mareo o desmayos, y cuando interesa conocer la producción de insulina en una persona con diabetes."
+  muestra: "Una muestra de sangre obtenida de una vena del brazo."
+  preparacion: "Lo habitual es un ayuno de unas ocho horas. A veces se mide en otras condiciones, por ejemplo durante una prueba de tolerancia oral a la glucosa. Conviene avisar si se toma biotina o se usa insulina. Prevalecen las indicaciones del centro."
 relacionadas: ["glucosa","peptido-c"]
 enfermedades: ["Diabetes","Resistencia insulínica","Síndrome del ovario poliquístico","Síndrome metabólico"]
 origen:
   fuente: "labtestsonline"
   url: "https://www.labtestsonline.es/tests/insulina"
   actualizado: 2026-07-08
+  adaptada: true
 revision:
-  autor: "Lab Tests Online España (SEMEDLAB)"
-  fecha: 2026-07-08
+  autor: "SALAC (borrador pendiente de revisión)"
+  fecha: 2026-12-06
+  estado: "pendiente"
   fuentes:
-    - titulo: "Lab Tests Online España"
+    - titulo: "Lab Tests Online España (SEMEDLAB): Insulina"
       url: "https://www.labtestsonline.es/tests/insulina"
+    - titulo: "MedlinePlus (National Library of Medicine, NIH): Insulin in Blood Test"
+      url: "https://medlineplus.gov/lab-tests/insulin-in-blood-test/"
+    - titulo: "Lab Tests Online UK (Association for Laboratory Medicine): Insulin"
+      url: "https://labtestsonline.org.uk/tests/insulin"
 ---
 
-## ¿Qué es lo que se analiza?
+## Qué se analiza
 
-La insulina es una hormona producida y almacenada en las células beta del páncreas. La insulina es vital para el transporte y almacenamiento de la [glucosa](/recursos/pruebas-de-laboratorio/catalogo/glucosa/) en las células, que constituye la principal fuente de energía para el organismo. La insulina ayuda a regular los niveles de glucosa en la sangre y también interviene en el metabolismo de los lípidos. Esta prueba mide la cantidad de insulina en sangre.
+La insulina es una hormona que fabrican unas células del páncreas llamadas células beta. Su función principal es permitir que la [glucosa](/recursos/pruebas-de-laboratorio/catalogo/glucosa/), el azúcar que sirve de combustible al organismo, pase de la sangre al interior de las células.
 
-Tiene que existir un equilibrio entre las concentraciones de glucosa y las de insulina en la sangre. Después de una comida, los carbohidratos se escinden formando glucosa y otros azúcares simples para poder absorberse y llegar a la sangre. El aumento de la concentración de glucosa en la sangre estimula al páncreas para que libere insulina hacia la sangre. A medida que la insulina facilita la entrada de glucosa en las células, van disminuyendo tanto las concentraciones de glucosa en sangre como la liberación pancreática de insulina.
+Después de comer, la glucosa en sangre sube y el páncreas libera insulina; a medida que la glucosa entra en las células, ambas vuelven a bajar.
 
-Cuando una persona no es capaz de producir suficiente cantidad de insulina, o si las células del organismo se han hecho resistentes a la acción de la insulina ( resistencia insulínica ), la glucosa no puede entrar en las células y éstas pierden su fuente de energía. Además, al no poder entrar en las células, la concentración de glucosa en la sangre aumenta. Esto puede alterar ciertos procesos metabólicos y producir una enfermedad renal, enfermedad cardiovascular, problemas neurológicos o alteraciones de la visión.
+Ese equilibrio puede romperse de varias maneras. Si el páncreas produce poca insulina, la glucosa se acumula en la sangre. Si las células responden mal a la insulina, lo que se llama resistencia a la insulina, el páncreas compensa fabricando más. Y si hay más insulina de la necesaria, la glucosa baja demasiado (hipoglucemia).
 
-La diabetes es una patología caracterizada por una concentración de glucosa en sangre elevada junto con una disminución de los efectos de la insulina que puede llegar a suponer un riesgo para la vida del paciente. Las personas con diabetes de tipo 1 producen muy poca insulina y necesitan un aporte externo mediante inyecciones. La diabetes de tipo 2 se relaciona generalmente con una resistencia a la insulina y su prevalencia aumenta con la edad.
+## Para qué se solicita
 
-En la resistencia insulínica, algunas células del organismo son incapaces de responder a la acción de la insulina, por lo que la glucosa se mantiene circulando en la sangre. Como mecanismo de compensación, el organismo produce más cantidad de insulina, de forma que su concentración en sangre aumenta ( hiperinsulinemia ) y los tejidos que eran capaces de responder a la insulina se verán sobreestimulados. Con el tiempo, se genera un desequilibrio entre las concentraciones de glucosa e insulina que, si no se trata, puede ocasionar complicaciones en diversos órganos.
+No es una prueba de rutina y no suele usarse para saber si alguien tiene diabetes: para eso se emplean la glucosa y la [hemoglobina glicada](/recursos/pruebas-de-laboratorio/catalogo/hemoglobina-glicada-hba1c/). Sus usos habituales son:
 
-La resistencia insulínica también puede aparecer en mujeres con síndrome del ovario poliquístico (SOP), estados prediabéticos, enfermedad cardiaca, síndrome metabólico y en trastornos hipofisarios o de las glándulas adrenales.
+- Estudiar una hipoglucemia: es su uso principal. Ayuda a saber si se debe a un exceso de insulina.
+- Insulinoma: es un tumor del páncreas, casi siempre benigno, que produce insulina sin control. La prueba apoya su estudio y el seguimiento tras la operación.
+- Valorar la producción propia de insulina: por ejemplo, en la diabetes de tipo 2 cuando se plantea añadir insulina al tratamiento, o tras un trasplante de células del páncreas.
+- Resistencia a la insulina: a veces se solicita con este fin, aunque su utilidad para valorarla es discutida y suelen preferirse otros datos, como el peso, la tensión arterial, la glucosa y los lípidos.
 
-La hiperinsulinemia se observa también en las personas con tumores de las células de los islotes pancreáticos ( insulinomas ) o por un exceso en la administración de insulina ( exógena ). Esta hiperinsulinemia puede causar hipoglucemia, dando lugar a sudoración, palpitaciones, hambre, confusión, visión borrosa, mareos, desmayos y convulsiones. Dado que el cerebro depende casi exclusivamente de la glucosa como fuente de energía, una hipoglucemia severa debida a la hiperinsulinemia puede conducir de forma relativamente rápida a un shock insulínico y a la muerte.
+Se pide a la vez que la glucosa, y a menudo con el [péptido C](/recursos/pruebas-de-laboratorio/catalogo/peptido-c/), una sustancia que el páncreas libera en la misma cantidad que la insulina. La insulina inyectada como medicamento no contiene péptido C, de modo que comparar ambas pruebas orienta sobre cuánta insulina procede del propio organismo.
 
-## Preguntas comunes
+## Qué puede indicar el resultado
 
-### ¿Cómo se utiliza?
+La insulina no se interpreta sola: su significado depende de la glucosa medida en la misma extracción. Cada laboratorio indica en el informe sus valores de referencia, y la interpretación corresponde al profesional que ha solicitado la prueba.
 
-La determinación de insulina puede utilizarse para:
+En términos generales, y en ayunas:
 
-- Diagnosticar insulinomas, verificar que la extirpación del tumor se ha realizado de manera satisfactoria o vigilar la recurrencia del tumor.
+- Insulina alta con glucosa normal o algo alta: puede indicar resistencia a la insulina.
+- Insulina baja con glucosa alta: orienta hacia un páncreas que produce poca insulina, como ocurre en la diabetes de tipo 1 o en algunas enfermedades del páncreas.
+- Insulina normal o alta con glucosa baja: sugiere que la hipoglucemia se debe a un exceso de insulina, sea por un insulinoma o por insulina administrada en exceso. Suelen hacer falta otras pruebas para distinguirlo.
 
-- Establecer la causa de una hipoglucemia en personas con signos y/o síntomas.
+Un resultado fuera de la referencia no significa por sí solo que haya una enfermedad.
 
-- Detectar una resistencia insulínica
+## Qué puede influir en el resultado
 
-- Vigilar la cantidad de insulina producida por las células beta del páncreas (insulina endógena ). En este caso se solicita también el [péptido C](/recursos/pruebas-de-laboratorio/catalogo/peptido-c/). El organismo produce insulina y péptido C en cantidades similares, ya que este último se libera tras la conversión de la proinsulina en insulina en las células beta del páncreas. La solicitud conjunta de ambas pruebas permite conocer la cantidad de insulina producida por el organismo (endógena) y la cantidad de insulina procedente del exterior ( exógena ), como la que proviene de las inyecciones. La prueba de la insulina suele medir ambos tipos (dependiendo del método de medida que se utilice), mientras que la prueba del péptido C refleja la cantidad de insulina endógena.
-
-- Establecer si un paciente con diabetes de tipo 2 necesita inyectarse insulina para suplementar la medicación oral.
-
-- Determinar si un trasplante de células de islotes pancreáticos ha tenido éxito y se ha restablecido la capacidad del páncreas de generar insulina, al medir la cantidad de insulina producida por el tejido trasplantado.
-
-La concentración de insulina suele solicitarse junto con la de [glucosa](/recursos/pruebas-de-laboratorio/catalogo/glucosa/) y [péptido C](/recursos/pruebas-de-laboratorio/catalogo/peptido-c/); a veces se usan junto con la prueba de tolerancia oral a la glucosa en la que la glucosa (y a veces los niveles de insulina en sangre) se miden a intervalos de tiempo preestablecidos para evaluar la resistencia insulínica.
-
-### ¿Cuándo se solicita?
-
-La concentración de insulina generalmente se solicita después de obtener un resultado bajo en la prueba de la glucosa o cuando una persona sufre síntomas agudos o crónicos de hipoglucemia, tales como:
-
-- Sudoración.
-
-- Palpitaciones.
-
-- Hambre.
-
-- Confusión.
-
-- Visión borrosa.
-
-- Mareos.
-
-- Desmayos.
-
-- En casos graves, convulsiones y pérdida de conciencia.
-
-Sin embargo, estos signos y síntomas pueden ser debidos a otras causas diferentes de la hipoglucemia.
-
-También se solicita la determinación de insulina cuando se sospecha la existencia de una resistencia insulínica como por ejemplo en las personas con diabetes de tipo 2, síndrome del ovario poliquístico (SOP), estados prediabéticos, acantosis nigricans, enfermedad cardiaca o síndrome metabólico.
-
-El médico puede solicitar la [insulina](/recursos/pruebas-de-laboratorio/catalogo/insulina/) y el [péptido C](/recursos/pruebas-de-laboratorio/catalogo/peptido-c/) para confirmar que un insulinoma se ha extirpado satisfactoriamente y para vigilar una posible recurrencia del mismo.
-
-En el caso de los trasplantes de células de islotes pancreáticos, se puede realizar el seguimiento de la concentración de insulina, para determinar la capacidad de producción del implante y si el procedimiento ha resultado eficaz.
-
-### ¿Qué significa el resultado?
-
-Los valores de insulina se deben evaluar dentro del contexto clínico del individuo.
-
-| CONDICIÓN | INSULINA EN AYUNAS | GLUCOSA EN AYUNAS |
-|------------------------------------------------------------------------------------------------|--------------------|---------------------------------|
-| Personas sanas | Normal | Normal |
-| Resistencia insulínica | Aumentada | Normal o ligéramente aumentada. |
-| Producción insuficiente de insulina por las células beta (diabetes, pancreatitis) | Disminuida | Aumentada |
-| Hipoglucemia por exceso de insulina (insulinoma, exceso de administración de insulina exógena) | Normal o aumentada | Disminuida |
-
-Se pueden observar concentraciones elevadas de insulina en:
-
-- Acromegalia.
-
-- Síndrome de Cushing.
-
-- Toma de ciertos fármacos, tales como: corticosteroides, levodopa y anticonceptivos orales.
-
-- Intolerancia a la fructosa o galactosa.
-
-- Insulinomas.
-
-- Obesidad.
-
-- Resistencia insulínica, como sucede en la diabetes tipo 2, la acantosis nigricans y el síndrome metabólico.
-
-Se pueden observar concentraciones disminuidas de insulina en:
-
-- Diabetes.
-
-- Hipopituitarismo.
-
-- Enfermedades pancreáticas como las pancreatitis crónicas (entre ellas la fibrosis quística ) y el cáncer de páncreas.
-
-### ¿Hay algo más que debería saber?
-
-En el pasado, la insulina inyectada era de origen animal (de células pancreáticas de vaca y cerdo). Actualmente, la mayoría de la insulina se genera por síntesis bioquímica para reproducir de forma idéntica la actividad biológica de la insulina producida por las células humanas.
-
-Existen diferentes preparaciones farmacéuticas de insulina con diferentes propiedades. Algunas son de liberación rápida con duración corta y otras de liberación lenta con una duración más larga. Los pacientes diabéticos pueden recibir mezclas o diferentes tipos de insulina a lo largo del día.
-
-Los métodos de determinación de insulina están diseñados para que reconozcan la insulina endógena humana. Sin embargo, puede ser que distintos ensayos o métodos reaccionen de forma variable con la insulina exógena (sintética o de origen animal). El laboratorio responsable de realizar la prueba debe saber si el paciente se encuentra en tratamiento con insulina. Si se va a realizar una serie de análisis de insulina es importante que todas las mediciones se realicen en el mismo laboratorio, para asegurar su consistencia.
-
-Si se han desarrollado anticuerpos anti-insulina, especialmente como consecuencia de haber utilizado insulina no humana (sintética o animal), pueden interferir en la prueba. En este caso, se puede solicitar la prueba del [péptido C](/recursos/pruebas-de-laboratorio/catalogo/peptido-c/) para evaluar la producción endógena de insulina. Es importante saber que la mayoría de pacientes con diabetes de tipo 1 presentan anticuerpos frente a la insulina.
-
-Si los hematíes se rompen en la muestra o si se demora mucho en separar el suero (el líquido) de las células, la insulina puede degradarse. Por eso, a veces es necesario repetir la toma de la muestra.
-
-### ¿Puede hacerse la prueba de insulina en casa?
-
-No. Aunque la concentración de [glucosa](/recursos/pruebas-de-laboratorio/catalogo/glucosa/) se puede medir en casa, la determinación de insulina requiere instrumentos especiales y profesionales con experiencia, por lo que se realiza en los laboratorios.
-
-### ¿Por qué la insulina se tiene que inyectar?
-
-La insulina debe inyectarse o administrarse a través de una bomba de insulina. No se puede administrar por vía oral porque es una proteína y se destruye en el estómago antes de que se haya podido absorber. En el año 2015 se comenzó a comercializar una forma de insulina inhalable de acción rápida.
-
-### ¿Cómo se trata un insulinoma?
-
-Los insulinomas son tumores productores de insulina normalmente benignos. Generalmente su tratamiento es la extirpación completa. Es raro que aparezcan de nuevo.
-
-### ¿Qué es la prueba de tolerancia a la insulina?
-
-La prueba de tolerancia a la insulina, a pesar de no ser una prueba ampliamente utilizada, permite determinar la sensibilidad (o resistencia) a la insulina, especialmente en personas obesas o con síndrome del ovario poliquístico (SOP). La prueba supone la infusión intravenosa de insulina, seguida de la medición de la concentración de glucosa e insulina.
+- Ayuno: la insulina cambia con las comidas, y no respetar la preparación altera el resultado.
+- Tratamiento con insulina: no todos los métodos reconocen igual la insulina inyectada, así que el laboratorio y el profesional deben saber si se está usando.
+- Anticuerpos contra la insulina: pueden aparecer en personas tratadas con insulina e interferir en la medida. En ese caso el péptido C puede ser más útil.
+- Biotina: los suplementos con esta vitamina pueden alterar el resultado; conviene comunicarlo antes de la extracción.
+- Otros medicamentos y situaciones: los corticoides, la levodopa y los anticonceptivos orales pueden elevar la insulina, igual que la obesidad.
+- Estado de la muestra: si los glóbulos rojos se rompen o la muestra tarda en procesarse, la insulina se degrada y puede ser necesario repetir la extracción.
+- Método: los resultados de distintos laboratorios no son del todo comparables; un seguimiento conviene hacerlo siempre en el mismo.

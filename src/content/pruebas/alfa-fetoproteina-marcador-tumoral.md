@@ -2,87 +2,63 @@
 title: "Alfa-fetoproteína marcador tumoral"
 alias: ["AFP","AFP total","AFP-L3%"]
 nombreSistematico: "alfa-fetoproteína"
-description: "La alfa-fetoproteína (AFP) es una proteína sintetizada principalmente por el hígado del feto en desarrollo. Las concentraciones de AFP son altas en el recién nacido, aunque disminuyen rápidamente. Las lesiones hepáticas y ciertos tumores pueden ocasionar…"
+description: "La alfa-fetoproteína (AFP) es una proteína que fabrica sobre todo el hígado del feto y que apenas se encuentra en la sangre de los adultos. Su medida ayuda a estudiar y seguir algunos cánceres de hígado, testículo y ovario."
 general:
-  porQue: "Para el diagnóstico o seguimiento del cáncer hepático, testicular u ovárico."
-  cuando: "Cuando el médico sospecha que pueda existir un cáncer de hígado, testículos u ovarios; a intervalos regulares durante el tratamiento de estos cánceres; en ocasiones cuando existe alguna enfermedad que predisponga a tener cáncer de hígado, como pueden ser la hepatitis crónica o la cirrosis hepática."
-  muestra: "La determinación se realiza a partir de una muestra de sangre venosa del brazo."
-  preparacion: "Para esta prueba no se necesita ninguna preparación especial."
+  porQue: "Para ayudar a estudiar y, sobre todo, a seguir la evolución de algunos cánceres de hígado, testículo u ovario."
+  cuando: "Cuando se sospecha uno de estos cánceres, a intervalos regulares durante su tratamiento y después de él, y a veces en el seguimiento de enfermedades que predisponen al cáncer de hígado, como la hepatitis crónica o la cirrosis."
+  muestra: "Una muestra de sangre obtenida de una vena del brazo."
+  preparacion: "No se necesita ninguna preparación especial."
 relacionadas: ["ca-125","cea","hcg-marcador-tumoral","marcadores-tumorales"]
 enfermedades: ["Enfermedad hepática","Cáncer testicular","Cáncer de ovario","Hepatitis"]
 origen:
   fuente: "labtestsonline"
   url: "https://www.labtestsonline.es/tests/alfa-fetoproteina-marcador-tumoral"
   actualizado: 2021-04-17
+  adaptada: true
 revision:
-  autor: "Lab Tests Online España (SEMEDLAB)"
-  fecha: 2021-04-17
+  autor: "SALAC (borrador pendiente de revisión)"
+  fecha: 2026-12-06
+  estado: "pendiente"
   fuentes:
-    - titulo: "Lab Tests Online España"
+    - titulo: "Lab Tests Online España (SEMEDLAB): Alfa-fetoproteína marcador tumoral"
       url: "https://www.labtestsonline.es/tests/alfa-fetoproteina-marcador-tumoral"
+    - titulo: "MedlinePlus (National Library of Medicine, NIH): Alpha Fetoprotein (AFP) Tumor Marker Test"
+      url: "https://medlineplus.gov/lab-tests/alpha-fetoprotein-afp-tumor-marker-test/"
+    - titulo: "Lab Tests Online UK (Association for Laboratory Medicine): AFP tumour marker test"
+      url: "https://labtestsonline.org.uk/tests/afp-tumour-marker-test"
+    - titulo: "Manual MSD, versión para profesionales: Carcinoma hepatocelular"
+      url: "https://www.msdmanuals.com/es/professional/oncolog%C3%ADa/c%C3%A1nceres-hep%C3%A1ticos/carcinoma-hepatocelular"
 ---
 
-## ¿Qué es lo que se analiza?
+## Qué se analiza
 
-La alfa-fetoproteína (AFP) es una proteína sintetizada principalmente por el hígado del feto en desarrollo. Las concentraciones de AFP son altas en el recién nacido, aunque disminuyen rápidamente. Las lesiones hepáticas y ciertos tumores pueden ocasionar aumentos significativos de las concentraciones de AFP. Esta prueba mide la alfa-fetoproteína en sangre.
+La alfa-fetoproteína (AFP) es una proteína que fabrica sobre todo el hígado del feto. Al nacer su concentración en sangre es alta, pero baja con rapidez, y en la infancia y la edad adulta apenas queda una cantidad muy pequeña.
 
-La AFP se produce durante la regeneración de las células hepáticas (hepatocitos). En las enfermedades crónicas del hígado, como la hepatitis y la cirrosis, la AFP puede estar elevada de forma crónica. Por otra parte, es posible que ciertos tumores produzcan grandes cantidades de AFP. Esta característica convierte a la AFP en un buen [marcador tumoral](/recursos/pruebas-de-laboratorio/catalogo/marcadores-tumorales/). En muchos casos de carcinoma hepatocelular y de hepatoblastoma (un tipo de cáncer de hígado que se presenta en los niños) se detectan concentraciones elevadas de AFP, al igual que en las personas con cáncer testicular u ovárico.
+En los adultos, el hígado vuelve a producir AFP cuando sus células se están regenerando, como ocurre en la hepatitis crónica o en la cirrosis (la cicatrización del hígado tras un daño prolongado). También la producen algunos tumores, a veces en gran cantidad. Por eso se usa como [marcador tumoral](/recursos/pruebas-de-laboratorio/catalogo/marcadores-tumorales/), es decir, como una sustancia cuya medida aporta información sobre ciertos cánceres.
 
-Existen distintas variantes de la AFP. La prueba estándar para la AFP es la que detecta la AFP total, es decir, la que mide todas las posibles variantes de la AFP. Esta es la prueba que más se utiliza.
+La prueba habitual mide la AFP total. Existe otra menos extendida, la AFP-L3, que calcula qué parte de la AFP corresponde a una variante concreta, relacionada con el riesgo de cáncer de hígado.
 
-Una de las variantes de AFP se conoce como L3. La prueba AFP-L3% permite comparar la cantidad de AFP-L3 en relación a la AFP total. Un aumento del porcentaje de L3 se asocia a un aumento del riesgo de desarrollar carcinoma hepatocelular y se asocia a peor pronóstico, ya que los tumores asociados a L3 suelen ser más agresivos.
+## Para qué se solicita
 
-Si se tiene una concentración baja de AFP total, la AFP-L3 puede estar más aumentada en los casos de carcinoma hepatocelular que en las enfermedades hepáticas benignas. En Japón el uso de AFP total junto con el de AFP-L3 está bastante extendido, aunque en Europa puede solicitarse en algunos casos.
+La AFP no sirve por sí sola para saber si hay un cáncer y no se usa para el cribado en la población general, es decir, para buscar un cáncer en personas sin síntomas. Se valora siempre junto con la exploración, las pruebas de imagen (ecografía, TAC o resonancia) y, cuando hace falta, una biopsia. Los usos más habituales son:
 
-## Preguntas comunes
+- Estudio de una sospecha: cuando los síntomas o una prueba de imagen hacen pensar en un cáncer de hígado (carcinoma hepatocelular) o en ciertos tumores de testículo o de ovario, llamados de células germinales.
+- Seguimiento del tratamiento: si el tumor producía AFP, medirla de forma periódica ayuda a ver si el tratamiento funciona.
+- Vigilancia tras el tratamiento: para reconocer pronto una posible reaparición del cáncer.
+- Enfermedad hepática crónica: en personas con cirrosis o con hepatitis B o C crónica, que tienen más riesgo de cáncer de hígado, la vigilancia se basa en una ecografía periódica, a menudo cada seis meses. Muchos protocolos añaden la AFP, aunque las guías no coinciden sobre su utilidad en este caso.
 
-### ¿Cómo se utiliza?
+## Qué puede indicar el resultado
 
-La alfa-fetoproteína (AFP) se utiliza como marcador tumoral para detectar cáncer hepático, testicular u ovárico. Aunque se solicita la AFP con frecuencia en las personas con enfermedad hepática crónica, como cirrosis o hepatitis crónica, por presentar un mayor riesgo de desarrollar cáncer de hígado, las guías de práctica clínica más recientes no recomiendan la medida de la AFP con esta finalidad. Junto con la AFP, el médico puede solicitar pruebas de imagen para intentar detectar el cáncer de forma temprana y en estadios más tratables.
+Cada laboratorio indica en el informe sus valores de referencia. El resultado se valora junto con otras pruebas y con la situación de cada persona, y su interpretación corresponde al profesional que la ha solicitado.
 
-Cuando se diagnostica un carcinoma hepatocelular u otra forma de cáncer productor de AFP, la AFP puede solicitarse periódicamente, para evaluar la respuesta al tratamiento y detectar una posible recurrencia del cáncer.
+- Valores altos: pueden deberse a un cáncer de hígado, de testículo o de ovario, pero también a enfermedades del hígado que no son cáncer, como la hepatitis o la cirrosis. Con menos frecuencia aparecen en otros tumores. En general, las elevaciones muy marcadas o que aumentan con rapidez son las que más hacen pensar en un tumor y suelen llevar a pedir pruebas de imagen.
+- Valores dentro de la referencia: hacen menos probable un tumor productor de AFP, pero no permiten excluirlo, porque no todos los cánceres de hígado, testículo u ovario la producen.
+- Durante y después del tratamiento: lo que importa es la evolución. Un descenso sugiere que el tratamiento funciona; si la AFP no baja hasta valores cercanos a los de referencia, puede quedar tejido tumoral, y si vuelve a subir, puede indicar que el cáncer reaparece. A veces el cáncer reaparece sin que la AFP aumente, por lo que el seguimiento incluye otras pruebas.
 
-A veces se solicita la prueba AFP-L3% para comparar las cantidades relativas de una variante de AFP (la AFP-L3) respecto a la AFP total. Esta prueba no está todavía muy extendida en los países occidentales, pero tiene bastante aceptación en Japón. La prueba AFP-L3% se emplea para evaluar el riesgo de desarrollar carcinoma hepatocelular, especialmente en las personas con enfermedad hepática crónica, y para evaluar la respuesta de este tipo de carcinoma al tratamiento.
+Si la AFP no estaba elevada antes del tratamiento, no suele ser útil para el seguimiento.
 
-### ¿Cuándo se solicita?
+## Qué puede influir en el resultado
 
-El médico puede solicitar la determinación de alfa-fetoproteína (AFP) en las siguientes situaciones:
-
-- Sospecha de cáncer de hígado, testicular u ovárico. Se puede sospechar un cáncer si se palpan masas abdominales o si las pruebas de imagen dan resultados compatibles con la existencia de tumores.
-- Evaluación de la eficacia del tratamiento en las personas con cáncer de hígado, testículo u ovario.
-- Para controlar y detectar una posible recurrencia del cáncer.
-- Seguimiento de las personas con hepatitis crónica o cirrosis hepática.
-
-A veces se puede solicitar la AFP-L3% para evaluar el riesgo de desarrollar carcinoma hepatocelular cuando existe una enfermedad hepática crónica previa, o para verificar la eficacia del tratamiento o posibles recurrencias de un carcinoma hepatocelular.
-
-### ¿Qué significa el resultado?
-
-Las concentraciones elevadas de alfa-fetoproteína (AFP) pueden significar que existe un cáncer, ya sea hepático, testicular u ovárico. Sin embargo, no todos los tumores de hígado, ovario o testículos producen cantidades significativas de AFP.
-
-También se observan concentraciones elevadas de AFP en otros cánceres (estómago, colon, pulmón, mama, linfoma ), aunque raramente se solicita en estos casos. En otras enfermedades como la hepatitis crónica o la cirrosis hepática también se pueden observar aumentos de AFP.
-
-Cuando la AFP se utiliza para el seguimiento de los pacientes, una disminución de su concentración en la sangre indica una buena respuesta al tratamiento. Si las concentraciones después del tratamiento del cáncer no disminuyen de manera significativa, normalmente hasta rangos normales o próximos a la normalidad, es posible que no se hayan conseguido eliminar todas las células cancerosas.
-
-Si las concentraciones de AFP empiezan a aumentar, es probable que nos encontremos ante una recurrencia del cáncer. No obstante, al interpretar los resultados del análisis debe tenerse en cuenta que la AFP puede aumentar a consecuencia de hepatitis o de cirrosis. Si la AFP no estaba elevada antes del tratamiento del cáncer, la prueba generalmente no tiene interés para valorar la eficacia del tratamiento o una recurrencia del cáncer.
-
-En las personas con enfermedad hepática crónica, el hecho de que las concentraciones de AFP vayan aumentando a lo largo del tiempo supone un mayor riesgo de desarrollar un cáncer de hígado. Si están aumentadas las concentraciones, tanto de AFP total como de AFP-L3%, el riesgo de tener o de desarrollar al cabo de uno o dos años un carcinoma hepatocelular es elevado. Sin embargo, también se han descrito fluctuaciones y elevaciones de los valores de AFP total y de AFP-L3% en personas con hepatitis crónica o con cirrosis. En estos casos, un incremento marcado de la concentración de AFP reviste mayor relevancia que el valor numérico del resultado obtenido.
-
-### ¿Hay algo más que debería saber?
-
-No todas las personas con concentraciones elevadas de alfa-fetoproteína (AFP) y de AFP-L3% tienen o desarrollarán un cáncer de hígado. No se trata de pruebas diagnósticas, sino de indicadores. Deben utilizarse junto con la historia clínica, una correcta exploración física, con pruebas de imagen y una evaluación histopatológica ( biopsia ).
-
-Las pruebas pueden proporcionar información útil, pero no son tan sensibles o específicas como desearíamos. Se pueden observar incrementos transitorios de AFP siempre que existan lesiones o procesos de regeneración hepáticos, así como aumentos moderados de AFP en otros trastornos. Por esta razón, la AFP no debe utilizarse de forma aislada para diagnosticar un cáncer. Por otra parte, no todos los cánceres producen AFP, esto significa que una persona puede tener cáncer a pesar de que sus concentraciones de AFP sean normales. Por todas estas razones, no debe utilizarse la AFP para el cribado del cáncer en la población general.
-
-Debemos recordar que la AFP no se utiliza siempre como [marcador tumoral](/recursos/pruebas-de-laboratorio/catalogo/marcadores-tumorales/). Como el feto produce AFP, las concentraciones de AFP están aumentadas durante el embarazo y en los recién nacidos. Para más información sobre la AFP durante el embarazo, se puede consultar el [cribado del segundo trimestre del embarazo.](/recursos/pruebas-de-laboratorio/catalogo/cribado-del-segundo-trimestre-del-embarazo/)
-
-### ¿Cuáles son los factores de riesgo para el carcinoma hepatocelular?
-
-Este cáncer suele afectar a personas con cirrosis hepática, que consiste en la formación de cicatrices crónicas en el hígado. La causa de la cirrosis suele ser una infección por virus como el de la [hepatitis B](/recursos/pruebas-de-laboratorio/catalogo/hepatitis-b/) o la [hepatitis C](/recursos/pruebas-de-laboratorio/catalogo/hepatitis-c/). El alcoholismo también aumenta el riesgo de desarrollar cirrosis. Algunas enfermedades hereditarias, como la hemocromatosis, también pueden causar cirrosis y, con el tiempo, carcinoma hepatocelular. Lo mismo sucede con la esteatohepatitis no alcohólica, que consiste en el depósito de grasa en el hígado, combinado con la existencia de inflamación y lesión hepática.
-
-### ¿Son necesarias pruebas adicionales cuando la alfa-fetoproteína (AFP) es anormal?
-
-Si se padece una infección o lesión hepática crónica, una concentración elevada de AFP puede ser simplemente debida a la propia lesión. Si la AFP se eleva de forma súbita, o se encuentra muy elevada, el médico probablemente solicitará otras pruebas, como una ecografía, una TC (tomografía computarizada), una RM (resonancia magnética) o una biopsia. También se puede solicitar en sangre la determinación de la des-gamma-carboxi protrombina (DCP), también conocida como proteína inducida por ausencia de la vitamina K tipo 2 (PIVKA II).
-
-### ¿Puede determinarse la AFP en la propia consulta médica o en el domicilio particular?
-
-No. La determinación de AFP se realiza en laboratorios, ya sea el del propio hospital o en un laboratorio de referencia.
+- Enfermedades del hígado: la hepatitis crónica, la cirrosis y las lesiones agudas del hígado elevan la AFP, de forma mantenida o pasajera, sin que haya un tumor.
+- Embarazo: la AFP aumenta de forma natural, porque la produce el feto. En el embarazo se mide con otra finalidad, que no tiene relación con el cáncer.
+- Recién nacidos: sus valores son altos al nacer y bajan con rapidez.

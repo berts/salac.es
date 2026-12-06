@@ -2,97 +2,72 @@
 title: "Antitrombina"
 alias: ["antitrombina III funcional","AT III"]
 nombreSistematico: "antitrombina (actividad y antígeno)"
-description: "La antitrombina es una proteína producida por el hígado, que es necesaria para que el mecanismo de la coagulación sanguínea se produzca correctamente. La prueba de la antitrombina mide la actividad ( función ) y la cantidad ( antígeno ) de antitrombina…"
+description: "La antitrombina es una proteína fabricada por el hígado que frena la coagulación de la sangre. La prueba valora cómo funciona y, si hace falta, cuánta hay, para estudiar una tendencia a formar coágulos."
 general:
-  porQue: "Para estudiar la causa de la formación inadecuada de coágulos en la sangre; para diagnosticar las deficiencias de antitrombina."
-  cuando: "A los dos meses de haber sufrido un episodio trombótico o cuando no se responde adecuadamente al tratamiento anticoagulante con heparina."
-  muestra: "La determinación se realiza a partir de una muestra de sangre venosa del brazo."
-  preparacion: "Para esta prueba no se necesita ninguna preparación especial."
+  porQue: "Para estudiar la causa de coágulos que se forman sin motivo aparente o de forma repetida y para reconocer una deficiencia de antitrombina."
+  cuando: "Unos dos meses después de una trombosis, una vez tratada y resuelta, o cuando el tratamiento anticoagulante con heparina no produce el efecto esperado."
+  muestra: "Una muestra de sangre obtenida de una vena del brazo."
+  preparacion: "No se necesita ninguna preparación especial. Algunos medicamentos, sobre todo los anticoagulantes, pueden alterar el resultado; prevalecen las indicaciones del centro y del profesional que solicita la prueba."
 relacionadas: ["anticoagulante-lupico","dimero-d","mutacion-del-factor-v-leiden-y-mutacion-20210","factores-de-la-coagulacion","fibrinogeno","homocisteina","proteina-c-y-proteina-s","tiempo-de-protrombina-tp-y-ratio-internacional-normalizada-inr","tiempo-de-tromboplastina-parcial-ttp"]
 enfermedades: ["Estados de hipercoagulabilidad sanguínea","Trastornos hemorrágicos","Enfermedad hepática"]
 origen:
   fuente: "labtestsonline"
   url: "https://www.labtestsonline.es/tests/antitrombina"
   actualizado: 2020-11-12
+  adaptada: true
 revision:
-  autor: "Lab Tests Online España (SEMEDLAB)"
-  fecha: 2020-11-12
+  autor: "SALAC (borrador pendiente de revisión)"
+  fecha: 2026-12-06
+  estado: "pendiente"
   fuentes:
-    - titulo: "Lab Tests Online España"
+    - titulo: "Lab Tests Online España (SEMEDLAB): Antitrombina"
       url: "https://www.labtestsonline.es/tests/antitrombina"
+    - titulo: "Manual MSD, versión para profesionales: Deficiencia de antitrombina"
+      url: "https://www.msdmanuals.com/es/professional/hematolog%C3%ADa/trastornos-tromb%C3%B3ticos/deficiencia-de-antitrombina"
+    - titulo: "MedlinePlus (National Library of Medicine, NIH): Antithrombin III blood test"
+      url: "https://medlineplus.gov/ency/article/003661.htm"
+    - titulo: "Lab Tests Online UK (Association for Laboratory Medicine): Antithrombin"
+      url: "https://labtestsonline.org.uk/tests/antithrombin"
 ---
 
-## ¿Qué es lo que se analiza?
+## Qué se analiza
 
-La antitrombina es una proteína producida por el hígado, que es necesaria para que el mecanismo de la coagulación sanguínea se produzca correctamente. La prueba de la antitrombina mide la actividad ( función ) y la cantidad ( antígeno ) de antitrombina circulante y es de utilidad para evaluar si la sangre tiene tendencia a coagular en exceso.
+La antitrombina es una proteína que fabrica el hígado y que actúa como freno natural de la coagulación. Cuando un vaso sanguíneo se lesiona, se activan en cadena varias proteínas, los factores de la coagulación, hasta formar un coágulo que detiene el sangrado. La antitrombina bloquea algunos de esos factores ya activados, entre ellos la trombina, y evita así que el coágulo crezca más de lo necesario.
 
-Normalmente, cuando se produce una lesión en un vaso sanguíneo, el organismo pone en marcha un proceso complejo conocido como hemostasia, con la finalidad de formar un coágulo sanguíneo y prevenir cualquier posible pérdida de sangre adicional. Una parte de este proceso supone la activación consecutiva de una serie de proteínas conocidas como [factores de la coagulación](/recursos/pruebas-de-laboratorio/catalogo/factores-de-la-coagulacion/), en lo que se conoce como cascada de la coagulación. La antitrombina contribuye a regular este proceso inhibiendo la acción de varios factores de la coagulación activados, como por ejemplo la trombina y los factores Xa, IXa y XIa, para limitar el proceso y asegurar que la coagulación se produce de manera adecuada y no excesiva ( trombosis ).
+Si falta antitrombina o no funciona bien, aumenta el riesgo de trombosis, es decir, de que se formen coágulos donde no hacen falta. Lo más frecuente es que aparezcan en las venas profundas de las piernas, desde donde pueden desplazarse al pulmón (embolia pulmonar).
 
-Cuando existen estados de hipercoagulabilidad sanguínea debidos a una deficiencia de antitrombina, ya sea hereditaria o adquirida, se presenta un mayor riesgo de formar coágulos sanguíneos, especialmente en las venas profundas como las de las piernas, produciéndose una trombosis venosa profunda (TVP). Los déficits de antitrombina de tipo hereditario son raros (aproximadamente 1 de cada 5.000 personas). Si una persona ha heredado un gen defectuoso y el otro normal, entonces el individuo es heterocigoto, los episodios debidos a un proceso inadecuado de la coagulación empiezan sobre los 20 o 30 años de edad. Muy raramente una persona puede heredar los dos genes de la antitrombina defectuosos, y en consecuencia presentará problemas trombóticos graves poco después del nacimiento.
+La deficiencia puede ser hereditaria, que es poco frecuente, o adquirida, que aparece a cualquier edad a causa de otra enfermedad o de un tratamiento.
 
-Los déficits adquiridos de antitrombina se pueden presentar a cualquier edad. Se asocian a una serie de situaciones como la enfermedad hepática, trombosis extensa, coagulación intravascular diseminada (CID), pérdida de sangre, cáncer y síndrome nefrótico.
+Existen dos pruebas:
 
-Existen dos tipos de deficiencias de antitrombina. En la de tipo 1, la antitrombina producida funciona normalmente, aunque la cantidad producida es insuficiente. En la de tipo 2, la antitrombina es disfuncional a pesar de que la cantidad producida es normal. Pueden detectarse, diferenciarse y evaluarse estos dos tipos de situaciones mediante el uso de las dos pruebas siguientes para la antitrombina:
+- Actividad de antitrombina: valora si la antitrombina funciona. Es la que se hace primero.
+- Antígeno de antitrombina: mide la cantidad presente. Se añade cuando la actividad es baja.
 
-- Actividad de antitrombina, que evalúa cómo funciona la antitrombina.
-- Antitrombina-antígeno, que mide la cantidad de antitrombina presente.
+## Para qué se solicita
 
-## Preguntas comunes
+- Estudio de una trombosis: cuando se forman coágulos sin causa aparente o de forma repetida. Se pide junto con otras pruebas, como la [proteína C y la proteína S](/recursos/pruebas-de-laboratorio/catalogo/proteina-c-y-proteina-s/), el [anticoagulante lúpico](/recursos/pruebas-de-laboratorio/catalogo/anticoagulante-lupico/) o la [mutación del factor V Leiden](/recursos/pruebas-de-laboratorio/catalogo/mutacion-del-factor-v-leiden-y-mutacion-20210/).
+- Falta de respuesta a la heparina: este anticoagulante actúa potenciando la antitrombina. Si hacen falta dosis inusualmente altas para lograr el efecto buscado, la causa puede ser una deficiencia.
+- Estudio familiar: en ocasiones, en parientes cercanos de una persona con deficiencia.
 
-### ¿Cómo se utiliza?
+Lo habitual es hacer la prueba cuando el coágulo ya se ha tratado y resuelto, porque tanto la trombosis como su tratamiento modifican el resultado.
 
-El estudio de la antitrombina suele solicitarse, junto con otras pruebas dirigidas a evaluar los estados de hipercoagulabilidad sanguínea y conocer la causa de la aparición de los episodios trombóticos recurrentes. Suelen evaluarse la actividad ( función ) de la antitrombina y su cantidad ( antígeno ).
+## Qué puede indicar el resultado
 
-La prueba de actividad se realiza primero y permite evaluar si la antitrombina funciona correctamente. Si la actividad de la antitrombina es baja, se debe medir la cantidad de antitrombina en sangre. Estas dos pruebas permiten diferenciar entre los dos tipos de deficiencias de antitrombina, tipo 1 y tipo 2. Si se detecta un déficit, pueden repetirse ambas pruebas al cabo de un tiempo, para confirmar los resultados obtenidos en el primer estudio.
+Cada laboratorio indica en el informe sus valores de referencia, que cambian según el método. El resultado se valora junto con otras pruebas y con la situación de cada persona, y su interpretación corresponde al profesional que la ha solicitado.
 
-A veces se solicita un estudio de la antitrombina en las personas que no responden adecuadamente al tratamiento anticoagulante con heparina. La heparina es un fármaco anticoagulante que se administra a las personas que han desarrollado coágulos de sangre o a las que presentan mayor riesgo de formarlos. La heparina puede aumentar de manera significativa la actividad de la antitrombina, inhibiendo la formación de los coágulos de sangre. Debe tenerse en cuenta que las personas con una deficiencia de antitrombina son resistentes al tratamiento con heparina.
+- Actividad normal: orienta a que la antitrombina funciona de forma adecuada y a que la trombosis tiene otra causa. En ese caso no suele medirse el antígeno.
+- Actividad y antígeno bajos: sugieren una deficiencia de tipo 1, en la que la antitrombina es normal pero escasa.
+- Actividad baja con antígeno normal: sugiere una deficiencia de tipo 2, en la que hay cantidad suficiente pero no funciona bien.
+- Valores altos: no suelen considerarse un problema.
 
-### ¿Cuándo se solicita?
+Un resultado bajo suele repetirse más adelante para confirmarlo, porque muchas situaciones reducen la antitrombina de forma pasajera.
 
-La actividad de antitrombina se solicita junto a otras pruebas (como la [proteína C y la proteína S](/recursos/pruebas-de-laboratorio/catalogo/proteina-c-y-proteina-s/) y el [anticoagulante lúpico](/recursos/pruebas-de-laboratorio/catalogo/anticoagulante-lupico/) ) ante estados de hipercoagulabilidad sanguínea en los que se han presentado episodios trombóticos recurrentes. El estudio de la antitrombina debe realizarse después de que el coágulo formado se haya tratado adecuadamente y resuelto, ya que tanto el coágulo por sí mismo como el tratamiento pueden afectar a los resultados de la prueba.
+Una deficiencia confirmada aumenta el riesgo de trombosis, pero no permite saber si una persona concreta llegará a sufrirla. El riesgo crece cuando coinciden otros factores, como otra alteración hereditaria de la coagulación, los anticonceptivos orales, el tabaco, la obesidad o el sedentarismo. Es un dato que conviene que conozcan los profesionales sanitarios antes de una intervención quirúrgica o de otros procedimientos.
 
-A veces se solicita un estudio de la antitrombina en las personas que no responden adecuadamente al tratamiento anticoagulante con heparina, cuando se necesita administrar dosis inusualmente elevadas de heparina para alcanzar el nivel de anticoagulación deseado.
+## Qué puede influir en el resultado
 
-### ¿Qué significa el resultado?
-
-Una disminución de la actividad y del antígeno de la antitrombina sugieren una deficiencia de tipo 1. En este tipo de deficiencia, la actividad está disminuida porque existe menor cantidad de antitrombina disponible para regular la coagulación.
-
-Una actividad de antitrombina disminuida, pero con concentraciones normales de antígeno, son sugestivos de la deficiencia de tipo 2. Esto significa que existe suficiente antitrombina, pero no funciona adecuadamente. En los dos tipos de deficiencias está aumentado el riesgo de formar coágulos de sangre de manera inadecuada.
-
-Cuando el resultado de la actividad de la antitrombina es normal, no suele realizarse la otra parte del estudio (antígeno). En este caso, la antitrombina está funcionando correctamente, sugiriendo que los episodios trombóticos que padece el individuo son debidos a otra causa.
-
-Es posible detectar concentraciones de antitrombina disminuidas de manera transitoria o crónica en situaciones que afecten su producción o su consumo, como por ejemplo:
-
-- Coagulación intravascular diseminada: cuadro agudo caracterizado por un consumo de los [factores de la coagulación](/recursos/pruebas-de-laboratorio/catalogo/factores-de-la-coagulacion/); en esta situación, el individuo puede sangrar o formar trombos.
-- Trombosis venosa profunda: presencia de un coágulo, normalmente en una vena profunda de las extremidades inferiores.
-- Enfermedad hepática.
-- Síndrome nefrótico.
-- Situaciones que cursan con pérdidas de proteínas.
-- Tromboembolismo pulmonar.
-- Tratamiento con heparina: disminución transitoria de la concentración de antitrombina.
-- Durante los primeros días de la vida: la concentración en los bebés es aproximadamente la mitad que en los adultos.
-- Tratamiento con estrógenos.
-
-Una concentración elevada de antitrombina no suele constituir ningún problema.
-
-### ¿Hay algo más que debería saber?
-
-Si un individuo con deficiencia de antitrombina presenta también otros factores de riesgo relacionados con la coagulación, como la deficiencia de [proteína C y proteína S](/recursos/pruebas-de-laboratorio/catalogo/proteina-c-y-proteina-s/), [mutación del factor V Leiden](/recursos/pruebas-de-laboratorio/catalogo/mutacion-del-factor-v-leiden-y-mutacion-20210/), o bien si se utilizan contraceptivos orales, el riesgo de formar coágulos sanguíneos es significativamente mayor.
-
-El déficit de antitrombina puede aumentar el riesgo de tener abortos de repetición.
-
-Es posible que los individuos con deficiencias de antitrombina tengan que someterse a tratamientos anticoagulantes de manera preventiva, previamente a las intervenciones quirúrgicas o a ciertas exploraciones médicas.
-
-Para corregir transitoriamente las deficiencias agudas o crónicas de antitrombina, se dispone actualmente de concentrados de antitrombina y de antitrombina recombinante.
-
-### ¿Cómo puede conocerse el riesgo de desarrollar un coágulo sanguíneo?
-
-Si se tienen antecedentes personales o familiares de formación recurrente de coágulos ( trombosis ), el médico solicitará una serie de pruebas para establecer el riesgo de presentar algún estado de hipercoagulabilidad sanguínea. Cuantos más factores de riesgo hereditarios o adquiridos tenga el individuo ( [mutación del factor V Leiden](/recursos/pruebas-de-laboratorio/catalogo/mutacion-del-factor-v-leiden-y-mutacion-20210/), deficiencia de [proteína C y proteína S](/recursos/pruebas-de-laboratorio/catalogo/proteina-c-y-proteina-s/) ), mayor será el riesgo de desarrollar trombos. Este riesgo se incrementa si existen otros factores como la obesidad, el sedentarismo, la hipertensión, el hábito tabáquico o la toma de anticonceptivos orales. Es importante recordar que, a pesar de conocerse estos factores de riesgo y de estimar estadísticamente el riesgo que se padece, no puede conocerse con certeza si un individuo determinado presentará realmente episodios recurrentes de trombosis.
-
-### ¿Es necesario informar al dentista o a otros médicos acerca de un déficit de antitrombina?
-
-Sí. Se trata de una información muy importante que los profesionales sanitarios deben conocer, puesto que en el caso de presentar el déficit, puede afectarse la capacidad de coagulación antes o después del procedimiento médico.
-
-### ¿Se puede modificar la actividad o la cantidad de antitrombina?
-
-Normalmente no. En el caso de que exista un déficit adquirido asociado a un trastorno subyacente, como por ejemplo una enfermedad hepática, el tratamiento adecuado de la causa subyacente atenuará o eliminará el déficit. Es posible que el médico administre antitrombina (como tratamiento) para corregir transitoriamente la deficiencia.
+- Trombosis reciente: un coágulo extenso consume antitrombina y puede bajar su valor.
+- Anticoagulantes: la heparina la reduce de forma transitoria; los antivitamina K, como la warfarina, a veces la elevan.
+- Enfermedades que disminuyen su producción o aumentan su pérdida o consumo: las enfermedades del hígado, el síndrome nefrótico (una enfermedad renal en la que se pierden proteínas por la orina) y la coagulación intravascular diseminada (un trastorno grave en el que se consumen los factores de la coagulación).
+- Estrógenos: su uso puede disminuirla.
+- Primeros días de vida: los recién nacidos tienen valores más bajos que los adultos.
