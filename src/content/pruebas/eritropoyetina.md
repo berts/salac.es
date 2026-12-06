@@ -1,94 +1,67 @@
 ---
 title: "Eritropoyetina"
 alias: ["EPO"]
-description: "La eritropoyetina (EPO) es una hormona producida principalmente por los riñones. Juega una función primordial en la producción de las células de la serie roja (hematíes o eritrocitos), que son las células encargadas de transportar oxígeno desde los pulmones…"
+description: "La eritropoyetina (EPO) es una hormona, producida sobre todo por los riñones, que estimula la fabricación de glóbulos rojos en la médula ósea. Su medida en sangre ayuda a estudiar anemias y excesos de glóbulos rojos."
 general:
-  porQue: "Para diferenciar entre los distintos tipos de anemia; como ayuda en el diagnóstico de trastornos de la médula ósea o de otras enfermedades en las que se produce demasiada cantidad de hematíes o eritrocitos ( policitemia o eritrocitosis)."
-  cuando: "Cuando el médico cree que la anemia puede ser causada por una disminución de la producción del número de células de la serie roja; a veces, cuando una persona está produciendo demasiados hematíes."
-  muestra: "La determinación se realiza a partir de una muestra de sangre venosa."
-  preparacion: "Para esta prueba no se necesita ninguna preparación especial."
+  porQue: "Para ayudar a distinguir entre tipos de anemia y para estudiar trastornos de la médula ósea u otras situaciones en las que se producen demasiados glóbulos rojos (policitemia o eritrocitosis)."
+  cuando: "Cuando se sospecha que una anemia se debe a que se fabrican pocos glóbulos rojos y, a veces, cuando el hemograma muestra un exceso de glóbulos rojos."
+  muestra: "Una muestra de sangre obtenida de una vena del brazo."
+  preparacion: "No requiere una preparación especial."
 relacionadas: ["hematocrito","hemoglobina","hemograma","mutacion-jak2","recuento-de-hematies","reticulocitos"]
 enfermedades: ["Anemia","Enfermedad renal","Trastornos de la médula ósea"]
 origen:
   fuente: "labtestsonline"
   url: "https://www.labtestsonline.es/tests/eritropoyetina"
   actualizado: 2021-04-19
+  adaptada: true
 revision:
-  autor: "Lab Tests Online España (SEMEDLAB)"
-  fecha: 2021-04-19
+  autor: "SALAC (borrador pendiente de revisión)"
+  fecha: 2026-12-06
+  estado: "pendiente"
   fuentes:
-    - titulo: "Lab Tests Online España"
+    - titulo: "Lab Tests Online España (SEMEDLAB): Eritropoyetina"
       url: "https://www.labtestsonline.es/tests/eritropoyetina"
+    - titulo: "MedlinePlus Medical Encyclopedia (National Library of Medicine, NIH): Erythropoietin test"
+      url: "https://medlineplus.gov/ency/article/003683.htm"
+    - titulo: "Lab Tests Online UK (Association for Laboratory Medicine): Erythropoietin (EPO)"
+      url: "https://labtestsonline.org.uk/tests/erythropoietin-epo"
+    - titulo: "MSD Manual Professional Edition: Secondary Erythrocytosis"
+      url: "https://www.msdmanuals.com/professional/hematology/myeloproliferative-disorders/secondary-erythrocytosis"
 ---
 
-## ¿Qué es lo que se analiza?
+## Qué se analiza
 
-La eritropoyetina (EPO) es una hormona producida principalmente por los riñones. Juega una función primordial en la producción de las células de la serie roja (hematíes o eritrocitos), que son las células encargadas de transportar oxígeno desde los pulmones hacia el resto del organismo. Esta prueba determina la concentración de eritropoyetina en la sangre.
+La eritropoyetina (EPO) es una hormona que producen sobre todo los riñones. Ayuda a mantener estable la cantidad de glóbulos rojos, las células que llevan el oxígeno de los pulmones al resto del organismo.
 
-El cuerpo utiliza un sistema de retroalimentación dinámica, para ayudar a mantener una concentración suficiente de oxígeno y una cantidad relativamente estable de glóbulos rojos en la sangre.
+Cuando a los tejidos llega poco oxígeno, los riñones liberan más eritropoyetina. La hormona viaja por la sangre hasta la médula ósea y allí estimula la fabricación de glóbulos rojos. Cuando el oxígeno se recupera, la producción de la hormona disminuye.
 
-La EPO se sintetiza en los riñones y se libera a la circulación en respuesta a la disminución de la concentración de oxígeno en sangre (hipoxemia).
+La prueba mide la concentración de eritropoyetina en la sangre. Si los riñones están dañados y no producen la suficiente, se fabrican menos glóbulos rojos y aparece una anemia. Si se produce en exceso, el número de glóbulos rojos aumenta (policitemia o eritrocitosis) y la sangre se vuelve más espesa.
 
-Se transporta a la médula ósea, donde ejerce su función, estimulando la producción de hematíes. La hormona mantiene su actividad durante un período de tiempo relativamente corto, eliminándose posteriormente del organismo por la orina.
+## Para qué se solicita
 
-A medida que la concentración de oxígeno en sangre vuelve a la normalidad, los riñones reducen la producción de EPO.
+No es una prueba de rutina. Suele pedirse tras un [hemograma](/recursos/pruebas-de-laboratorio/catalogo/hemograma/) alterado:
 
-Sin embargo, si existe una lesión renal o si los riñones son incapaces de satisfacer la demanda de EPO, la cantidad de hematíes producidos será insuficiente y la persona desarrollará una anemia. De manera similar, si existe una falta de respuesta a la estimulación por parte de la EPO a nivel de la médula ósea, también se presentará una anemia. Esto puede acontecer en algunos trastornos de la médula ósea, así como en enfermedades crónicas como la artritis reumatoide.
+- Anemia sin causa aparente: cuando no se explica por falta de hierro, de [vitamina B12 o de folato](/recursos/pruebas-de-laboratorio/catalogo/vitamina-b12-y-folato/), por pérdidas de sangre ni por destrucción de glóbulos rojos, y los [reticulocitos](/recursos/pruebas-de-laboratorio/catalogo/reticulocitos/) (glóbulos rojos jóvenes) no aumentan como cabría esperar. La prueba ayuda a saber si la cantidad de hormona es la adecuada para el grado de anemia.
+- Enfermedad renal crónica: para valorar si los riñones siguen produciendo suficiente eritropoyetina.
+- Exceso de glóbulos rojos: para orientar si se debe a un exceso de eritropoyetina o a un trastorno de la médula ósea que no depende de la hormona.
 
-Cuando existe algún trastorno en el que se altera la cantidad de oxígeno inhalada, como en las enfermedades pulmonares, se produce más EPO para intentar aumentar la concentración de oxígeno en sangre. Las personas que viven a elevadas altitudes también suelen tener concentraciones más elevadas de EPO; se observa el mismo fenómeno en las personas fumadoras.
+No se utiliza para seguir el tratamiento con eritropoyetina sintética. La respuesta de la médula se sigue con la [hemoglobina](/recursos/pruebas-de-laboratorio/catalogo/hemoglobina/), el [hematocrito](/recursos/pruebas-de-laboratorio/catalogo/hematocrito/) y los reticulocitos.
 
-Cuando existe un exceso de producción de EPO, como puede ocurrir en algunos casos de tumores, tanto benignos como malignos de riñón y en algunos otros cánceres, se produce un exceso de células de la serie roja ( policitemia o eritrocitosis). Esto puede llevar a un aumento de la viscosidad de la sangre y a veces a hipertensión, a episodios de trombosis, infarto agudo de miocardio o accidente cerebrovascular. Más raramente la policitemia obedece a un trastorno de la médula ósea, conocido como policitemia vera, y no a aumentos de la EPO.
+## Qué puede indicar el resultado
 
-## Preguntas comunes
+Cada laboratorio indica en el informe sus valores de referencia. El resultado solo tiene sentido junto con el hemograma: un mismo valor significa cosas distintas según haya anemia o un exceso de glóbulos rojos. Su interpretación corresponde al profesional que ha solicitado la prueba.
 
-### ¿Cómo se utiliza?
+En términos generales:
 
-La prueba de la EPO se solicita principalmente para poder establecer la causa de una anemia. La EPO se suele pedir cuando se encuentran alteraciones en el [hemograma](/recursos/pruebas-de-laboratorio/catalogo/hemograma/), como una disminución del [recuento de hematíes](/recursos/pruebas-de-laboratorio/catalogo/recuento-de-hematies/), y disminución de [hemoglobina](/recursos/pruebas-de-laboratorio/catalogo/hemoglobina/) y [hematocrito](/recursos/pruebas-de-laboratorio/catalogo/hematocrito/). Estas pruebas permiten conocer tanto la presencia como la gravedad de la anemia, dando al médico pistas para determinar su origen. La eritropoyetina se solicita para comprobar si su déficit es el motivo de la anemia y de su gravedad.
+- Anemia con eritropoyetina baja o normal: puede indicar que los riñones no producen la hormona que haría falta, como ocurre en la enfermedad renal crónica. También se observa en la anemia que acompaña a algunas enfermedades crónicas.
+- Anemia con eritropoyetina alta: es la respuesta esperable de unos riñones que funcionan. Orienta a buscar la causa en otra parte, como una falta de hierro o de vitaminas o un trastorno de la médula ósea.
+- Exceso de glóbulos rojos con eritropoyetina alta: orienta a una policitemia secundaria. Suele deberse a una falta mantenida de oxígeno (enfermedades pulmonares o cardíacas, apnea del sueño, tabaco, vida a gran altitud) y, rara vez, a un tumor que produce la hormona.
+- Exceso de glóbulos rojos con eritropoyetina baja o normal: orienta a una causa que no depende de la hormona, como la policitemia vera, un trastorno de la médula ósea. Es un hallazgo poco específico y hacen falta otras pruebas.
 
-En las personas con enfermedad renal crónica, la EPO puede solicitarse periódicamente para evaluar la capacidad de síntesis de dicha hormona. Si la concentración de EPO está disminuida, el tratamiento con EPO ayudará a aumentar la producción de hematíes en la médula ósea.
+Cuando la anemia se debe a una falta de hierro, de vitamina B12 o de folato, persiste aunque la eritropoyetina sea adecuada, porque faltan los elementos necesarios para fabricar glóbulos rojos normales.
 
-Ocasionalmente, la EPO puede emplearse después de detectar aumentos del recuento de hematíes, para intentar determinar si el exceso de producción de hematíes ( policitemia o eritrocitosis) se debe a una sobreproducción de eritropoyetina o bien a alguna otra causa (por ejemplo: [mutación JAK2](/recursos/pruebas-de-laboratorio/catalogo/mutacion-jak2/), trastornos de la médula ósea ).
+## Qué puede influir en el resultado
 
-### ¿Cuándo se solicita?
-
-La determinación de EPO debe hacerse cuando una persona presenta una anemia que no parece tener como origen un déficit de hierro, vitamina B12 o de folato, una anemia hemolítica ( hemólisis, destrucción de las células de la serie roja) o pérdidas de sangre. Puede solicitarse cuando el [recuento de hematíes](/recursos/pruebas-de-laboratorio/catalogo/recuento-de-hematies/), la [hemoglobina](/recursos/pruebas-de-laboratorio/catalogo/hemoglobina/) y el [hematocrito](/recursos/pruebas-de-laboratorio/catalogo/hematocrito/) están disminuidos, y cuando el recuento de [reticulocitos](/recursos/pruebas-de-laboratorio/catalogo/reticulocitos/) es inadecuadamente normal o bajo.
-
-En las personas con enfermedad renal crónica, la EPO puede solicitarse cuando el médico sospeche que la disfunción renal afecta a la síntesis de la EPO.
-
-También puede solicitarse cuando en el [hemograma](/recursos/pruebas-de-laboratorio/catalogo/hemograma/) se detecta un aumento del número de hematíes, junto con aumentos de la hemoglobina y del hematocrito, o bien cuando se sospecha algún trastorno de la médula ósea, como trastornos mieloproliferativos o síndromes mielodisplásicos.
-
-### ¿Qué significa el resultado?
-
-Si existe una anemia y los valores de EPO son bajos o normales, los riñones no deben de estar produciendo la cantidad de hormona que el organismo necesita.
-
-Si existe una anemia y la EPO está aumentada, es posible que exista una anemia por déficit de hierro o de vitaminas, o bien puede ser que exista un trastorno de la médula ósea.
-
-Si una persona presenta un exceso de células de la serie roja (hematíes) y la concentración de EPO está aumentada, este aumento de células se deberá probablemente a la sobreproducción de EPO, ya sea por los riñones o por otros tejidos del organismo. En estos casos se habla de policitemia secundaria.
-
-Si una persona presenta un número de hematíes aumentado, pero la concentración de EPO es normal o baja, debería pensarse que la causa de la policitemia es independiente de la producción de EPO. Se habla entonces de policitemia primaria.
-
-### ¿Existe algún tratamiento para la EPO baja?
-
-Recientemente se ha desarrollado una forma sintética de la eritropoyetina (eritropoyetina humana recombinante o rh-EPO). Su función es la de favorecer la síntesis de hematíes en las personas con enfermedad renal crónica o con otras anemias relacionadas con disfunciones de la médula ósea, debidas por ejemplo, a irradiación o tratamiento quimioterápico en los cánceres. La forma de administrar es intravenosa o subcutánea, y se trata de un tratamiento caro; la estimulación de la médula ósea es solamente eficaz durante unas pocas horas. La utilización de esta forma sintética de la hormona resulta prometedora, ayudando a reducir el número de transfusiones y mejorando la calidad de vida de muchos individuos.
-
-En el mes de Junio del año 2011, la Food and Drug Administration (FDA) incluyó una serie de recomendaciones para ajustar la medicación con agentes estimulantes de la eritropoyesis en los pacientes con enfermedad renal, porque este tipo de población tiene mayor riesgo de desarrollar enfermedad cardiovascular, como infarto agudo de miocardio, un accidente cerebrovascular e incluso de muerte.
-
-Si se produce una forma anormal de hemoglobina, como puede ocurrir con la talasemia, o si se tiene un trastorno de la médula ósea, la terapia de reemplazo de EPO no ayudará a resolver la anemia.
-
-### ¿Puede recuperarse la capacidad normal de producción de eritropoyetina por parte del riñón?
-
-No de forma directa. Si la incapacidad es debida a una enfermedad renal transitoria, entonces se resolverá una vez resuelto el problema de base. En muchos casos el déficit de producción de eritropoyetina se debe a una enfermedad renal de tipo crónico, impidiendo que mejore a lo largo del tiempo. El médico trabajará con la persona afectada para abordar y minimizar al máximo los efectos de la anemia, siendo quizás necesario establecer un tratamiento con la forma sintética de la hormona (tratamiento sustitutivo con eritropoyetina).
-
-### ¿Por qué no se utiliza la determinación de eritropoyetina en el control del tratamiento con eritropoyetina?
-
-No se utiliza porque el dato más importante para demostrar que se ha resuelto el cuadro anémico es el efecto sobre la médula ósea, este viene reflejado por el incremento en el [recuento de hematíes](/recursos/pruebas-de-laboratorio/catalogo/recuento-de-hematies/) y en la producción de [reticulocitos,](/recursos/pruebas-de-laboratorio/catalogo/reticulocitos/) así como el aumento de la [hemoglobina](/recursos/pruebas-de-laboratorio/catalogo/hemoglobina/), y no la concentración de eritropoyetina en la sangre. La cantidad de eritropoyetina a administrar varía de persona a persona dependiendo de su enfermedad y de la capacidad de respuesta de la médula ósea.
-
-### A algunos atletas se les hace la prueba de EPO ¿por qué razón?
-
-Algunos atletas también utilizan eritropoyetina sintética como una forma de "dopaje sanguíneo". Quienes lo usan están tratando de aumentar su resistencia y capacidad de oxígeno, aumentando la cantidad de glóbulos rojos en la sangre. Este uso de la droga puede ser peligroso, resultando en hipertensión y aumentando la viscosidad de la sangre. Su uso ha sido prohibido por la mayoría de las organizaciones deportivas, incluida la International Association of Athletics Federations (IAAF), y ahora se está probando la eritropoyetina como parte del programa antidopaje de los Juegos Olímpicos. Para más información consultar el artículo [drogas de abuso](/recursos/pruebas-de-laboratorio/catalogo/drogas-de-abuso/).
-
-### ¿Hay algo más que debería saber?
-
-En el caso de una anemia por déficit de vitamina B12 y folato o por falta de hierro, la anemia persistirá aunque la concentración de eritropoyetina sea la adecuada. Las células rojas o hematíes formados en estas condiciones no son del tamaño ni forma adecuados, ni la cantidad de hemoglobina es la correcta.
-
-Las embarazadas, los fumadores crónicos, las personas con enfermedades pulmonares o las que viven a mucha altitud pueden presentar valores aumentados de eritropoyetina.
+- Altitud, tabaco y enfermedades pulmonares: se asocian a valores más altos, porque llega menos oxígeno a los tejidos.
+- Embarazo: los valores pueden estar aumentados.
+- Eritropoyetina sintética y otros fármacos: el tratamiento con esta hormona, la testosterona y algunos otros medicamentos pueden aumentar los glóbulos rojos, por lo que conviene que el profesional que solicita la prueba conozca los tratamientos en curso.

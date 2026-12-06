@@ -1,109 +1,71 @@
 ---
 title: "Albúmina"
 alias: ["ALB"]
-description: "La albúmina es una proteína sintetizada en el hígado. Representa alrededor del 60% de las proteínas en el plasma y desempeña funciones muy importantes en el organismo. Esta prueba mide la cantidad de albúmina en sangre."
+description: "La albúmina es la proteína más abundante de la sangre y se fabrica en el hígado. Su concentración orienta sobre el funcionamiento del hígado y de los riñones y, con cautela, sobre el estado nutricional."
 general:
-  porQue: "Para detectar y contribuir al diagnóstico de la enfermedad renal o de la enfermedad hepática; para evaluar el estado nutricional, especialmente en personas hospitalizadas."
-  cuando: "Habitualmente se solicita en la mayoría de las peticiones analíticas cuando el médico piensa que hay una enfermedad hepática o renal; a veces cuando se ha perdido peso involuntariamente, cuando se presentan signos o síntomas de malnutrición o antes de las intervenciones quirúrgicas."
-  muestra: "La determinación se realiza a partir de una muestra de sangre venosa del brazo."
-  preparacion: "Para esta prueba no se necesita ninguna preparación especial."
+  porQue: "Para ayudar a estudiar y seguir enfermedades del hígado y de los riñones y, con cautela, para valorar el estado nutricional, sobre todo en personas hospitalizadas."
+  cuando: "Se incluye en muchas analíticas generales. También cuando hay signos que hacen pensar en una enfermedad hepática o renal, ante una pérdida de peso involuntaria o signos de desnutrición y antes de algunas intervenciones quirúrgicas."
+  muestra: "Una muestra de sangre obtenida de una vena del brazo."
+  preparacion: "No necesita preparación especial. Si se hacen otras pruebas a la vez, el centro puede pedir ayuno. Prevalecen las indicaciones del centro."
 relacionadas: ["albumina-en-orina-y-cociente-albuminacreatinina-en-orina","creatinina","perfil-hepatico","perfil-renal","proteinas-en-orina-y-cociente-proteinacreatinina-en-orina","urianalisis","urea"]
 enfermedades: ["Enfermedad renal","Enfermedad hepática","Malnutrición","Proteinuria"]
 origen:
   fuente: "labtestsonline"
   url: "https://www.labtestsonline.es/tests/albumina"
   actualizado: 2020-11-11
+  adaptada: true
 revision:
-  autor: "Lab Tests Online España (SEMEDLAB)"
-  fecha: 2020-11-11
+  autor: "SALAC (borrador pendiente de revisión)"
+  fecha: 2026-12-06
+  estado: "pendiente"
   fuentes:
-    - titulo: "Lab Tests Online España"
+    - titulo: "Lab Tests Online España (SEMEDLAB): Albúmina"
       url: "https://www.labtestsonline.es/tests/albumina"
+    - titulo: "MedlinePlus (National Library of Medicine, NIH): Albumin Blood Test"
+      url: "https://medlineplus.gov/lab-tests/albumin-blood-test/"
+    - titulo: "Lab Tests Online UK (Association for Laboratory Medicine): Albumin"
+      url: "https://labtestsonline.org.uk/tests/albumin"
 ---
 
-## ¿Qué es lo que se analiza?
+## Qué se analiza
 
-La albúmina es una proteína sintetizada en el hígado. Representa alrededor del 60% de las proteínas en el plasma y desempeña funciones muy importantes en el organismo. Esta prueba mide la cantidad de albúmina en sangre.
+La albúmina es una proteína que fabrica el hígado. Es la más abundante del plasma, la parte líquida de la sangre.
 
-La albúmina evita que el fluido se escape de los vasos sanguíneos, nutre a los tejidos y transporta las hormonas, vitaminas, fármacos, e iones como el calcio por todo el organismo. La concentración sanguínea de albúmina disminuye cuando se reduce su síntesis hepática, cuando aumenta la destrucción proteica, si se pierde por los riñones o cuando aumenta el volumen de plasma (la parte líquida de la sangre).
+Cumple dos funciones principales. Por un lado, retiene el líquido dentro de los vasos sanguíneos: cuando falta, el líquido se escapa a los tejidos y aparece hinchazón. Por otro, transporta por la sangre hormonas, vitaminas, medicamentos y minerales como el [calcio](/recursos/pruebas-de-laboratorio/catalogo/calcio/).
 
-Entre las causas de tener una albúmina baja se incluyen:
+Los riñones sanos impiden que la albúmina pase a la orina. Por eso su concentración en sangre depende tanto de que el hígado la fabrique como de que los riñones la conserven.
 
-- Enfermedad hepática grave: como la albúmina se produce en el hígado, la pérdida de la función hepática puede hacerla disminuir. Esto ocurre en los casos en que el hígado está muy afectado.
-- Enfermedad renal: una de las funciones de los riñones es conservar las proteínas plasmáticas como la albúmina, de forma que no sean arrastradas junto con los desechos hacia la orina. La albúmina está presente en concentraciones muy elevadas en la sangre, pero unos riñones sanos evitan que prácticamente no salga nada a la orina. Sin embargo, si los riñones comienzan a fallar, pierden esta capacidad de conservar la albúmina y otras proteínas. Es frecuente encontrar esta situación en las enfermedades crónicas como la diabetes o la hipertensión. En el síndrome nefrótico se pierden grandes cantidades de albúmina a través de los riñones.
+## Para qué se solicita
 
-## Preguntas comunes
+Rara vez se pide sola. Forma parte de muchas analíticas generales y del [perfil hepático](/recursos/pruebas-de-laboratorio/catalogo/perfil-hepatico/), y a menudo acompaña a las pruebas de función renal, como la [creatinina](/recursos/pruebas-de-laboratorio/catalogo/creatinina/) y la [urea](/recursos/pruebas-de-laboratorio/catalogo/urea/). Los usos más frecuentes son:
 
-### ¿Cómo se utiliza?
+- Estudio y seguimiento de enfermedades del hígado: cuando hay signos como ictericia (piel y ojos amarillentos), cansancio, orina oscura o hinchazón abdominal.
+- Estudio de enfermedades del riñón: sobre todo cuando hay hinchazón u orina espumosa, que pueden indicar que se pierden proteínas por la orina.
+- Valoración del estado nutricional: en personas hospitalizadas, tras una pérdida de peso involuntaria o antes de una intervención quirúrgica.
 
-La albúmina es una prueba que se incluye habitualmente en las peticiones analíticas de rutina para evaluar el estado de salud general. Esto permite diagnosticar las enfermedades o realizar el seguimiento de diversas patologías o valorar la respuesta a los tratamientos. La concentración de albúmina puede ser baja en diversas situaciones, por lo que un resultado anormal será indicativo de la necesidad de realizar más pruebas.
+## Qué puede indicar el resultado
 
-Además, la albúmina puede solicitarse como parte de un [perfil hepático](/recursos/pruebas-de-laboratorio/catalogo/perfil-hepatico/), para evaluar la función del hígado, junto con la [creatinina](/recursos/pruebas-de-laboratorio/catalogo/creatinina/), la [urea](/recursos/pruebas-de-laboratorio/catalogo/urea/) o un [perfil renal](/recursos/pruebas-de-laboratorio/catalogo/perfil-renal/) para evaluar la función de los riñones. Esta prueba también se puede utilizar para valorar el estado nutricional de un individuo.
+Cada laboratorio indica en el informe sus valores de referencia. La albúmina no basta por sí sola para identificar una enfermedad: se valora con las demás pruebas y con la situación de cada persona, y su interpretación corresponde al profesional que la ha solicitado.
 
-### ¿Cuándo se solicita?
+Los valores bajos son, con diferencia, los más frecuentes. Pueden deberse a que se fabrica menos albúmina, a que se pierde o a que la sangre está más diluida:
 
-La determinación de albúmina se solicita habitualmente en las peticiones analíticas. Puede solicitarse junto con muchas otras pruebas cuando una persona presenta signos o síntomas de tener una enfermedad hepática como:
+- Enfermedad del hígado: la albúmina baja sobre todo cuando el daño es extenso y de larga evolución, como en la cirrosis. En otras enfermedades hepáticas puede seguir cerca de lo normal.
+- Enfermedad del riñón: en particular el síndrome nefrótico, en el que los riñones dejan pasar grandes cantidades de proteínas a la orina. En esos casos suele medirse también la [albúmina en orina](/recursos/pruebas-de-laboratorio/catalogo/albumina-en-orina-y-cociente-albuminacreatinina-en-orina/).
+- Inflamación, infecciones graves, quemaduras extensas y cirugía.
+- Problemas de absorción o pérdida de proteínas por el intestino: como en la enfermedad de Crohn o la enfermedad celíaca.
+- Desnutrición: sobre todo por falta de proteínas en la dieta.
+- Otras situaciones: insuficiencia cardíaca, enfermedades del tiroides y embarazo, en el que la albúmina baja de forma natural porque aumenta el volumen de sangre.
 
-- Piel y ojos amarillentos ( ictericia ).
-- Debilidad, fatiga.
-- Pérdida de peso sin razón aparente.
-- Pérdida de apetito.
-- Hinchazón o dolor abdominal.
-- Orina oscura o heces blanquecinas.
-- Picores (prurito).
+Al ser tantas las causas, como indicador del estado nutricional se interpreta con prudencia.
 
-Esta prueba también se realiza cuando aparece signos o síntomas de síndrome nefrótico como:
+Los valores altos son poco frecuentes y suelen deberse a deshidratación: al haber menos agua en la sangre, la albúmina queda más concentrada.
 
-- Hinchazón del cuerpo, sobre todo alrededor de los ojos, en la cara, en las muñecas, en los muslos, en los tobillos o en el abdomen.
-- Orina espumosa, sanguinolenta o color café.
-- Disminución de la cantidad de orina emitida (oliguria).
-- Problemas al orinar, como quemazón, secreciones anormales o cambios en la frecuencia, sobre todo de noche.
-- Dolor en los flancos, debajo de las costillas, donde se localizan los riñones.
-- Hipertensión arterial.
+Un valor dentro de la referencia no asegura que el hígado y los riñones estén sanos.
 
-Los médicos también pueden solicitar la albúmina para evaluar el estado nutricional de un individuo. No obstante, las concentraciones de albúmina se alteran por otras causas además de la malnutrición, por lo que el resultado se debe evaluar con prudencia.
+## Qué puede influir en el resultado
 
-### ¿Qué significa el resultado?
-
-Una concentración baja de albúmina indica la necesidad de realizar pruebas adicionales. Pueden reflejar un trastorno transitorio que se resuelva por sí mismo o bien pueden ser sugestivos de un trastorno agudo o crónico que requiera una intervención médica.
-
-La albúmina puede descender más o menos acusadamente cuando se altera su producción, aumenta su destrucción, hay pérdida de proteínas o se aumenta el volumen plasmático. En función de la historia clínica, los signos, síntomas y exploración física del paciente, se realizarán unas pruebas u otras, para poner los resultados en el contexto adecuado.
-
-Una disminución de la concentración de albúmina puede sugerir que se padezca una enfermedad hepática. Para determinar exactamente el tipo de enfermedad que afecta al hígado se pueden solicitar otras pruebas, como los enzimas hepáticos dentro de un [perfil hepático](/recursos/pruebas-de-laboratorio/catalogo/perfil-hepatico/). Sin embargo, es posible que la disminución de la albúmina no sea marcada hasta que el trastorno hepático no haya evolucionado lo suficiente. Por ejemplo, en las personas con cirrosis la albúmina está disminuida, pero en otras enfermedades crónicas hepáticas es posible que la concentración se mantenga cercana a la normalidad.
-
-Una concentración baja de albúmina puede estar reflejando que exista alguna enfermedad renal, en la que los riñones no pueden evitar la pérdida de albúmina desde la sangre hacia la orina. En estos casos, también puede medirse la cantidad de albúmina o [proteínas en orina](/recursos/pruebas-de-laboratorio/catalogo/proteinas-en-orina-y-cociente-proteinacreatinina-en-orina/), la [creatinina](/recursos/pruebas-de-laboratorio/catalogo/creatinina/), la [urea](/recursos/pruebas-de-laboratorio/catalogo/urea/) o la realización de un [perfil renal](/recursos/pruebas-de-laboratorio/catalogo/perfil-renal/).
-
-También pueden observarse concentraciones bajas de albúmina en la inflamación, en los estados de malnutrición y de shock. Asimismo, las concentraciones disminuidas de albúmina pueden sugerir que el organismo no absorbe ni digiere correctamente las proteínas, como puede suceder en la enfermedad de Crohn o en la enfermedad celíaca, en los que se pierde gran cantidad de proteínas por el intestino.
-
-Las concentraciones bajas de albúmina también se pueden ver en situaciones como:
-
-- Infecciones.
-- Quemaduras.
-- Cirugía.
-- Enfermedades crónicas.
-- Cáncer.
-- Diabetes.
-- Hipotiroidismo.
-- Síndrome carcinoide.
-- Insuficiencia cardiaca congestiva.
-- Embarazo.
-
-En los estados de deshidratación pueden observarse concentraciones elevadas de albúmina, aunque esta prueba no suele solicitarse para el diagnóstico o el seguimiento de estos casos.
-
-### ¿Existen factores de riesgo para desarrollar concentraciones bajas de albúmina?
-
-Las personas con una enfermedad renal o una enfermedad hepática son las que tienen mayor riesgo de tener una albúmina baja. Además, las personas con un aparato digestivo que no absorbe los nutrientes correctamente o los pacientes con una diarrea prolongada, también pueden tener valores bajos de albúmina.
-
-### ¿Existe una prueba para determinar la concentración de albúmina que se pueda realizar a domicilio?
-
-En el caso de la albúmina en sangre, no. No obstante sí se puede conocer cuál es la excreción de albúmina en orina mediante unas tiras reactivas que pueden comprarse en las farmacias.
-
-### ¿Cuál es la diferencia entre albúmina plasmática o sérica, prealbúmina y albúmina en orina?
-
-A pesar de que los nombres de las pruebas son similares, la prealbúmina y la albúmina son moléculas totalmente distintas. Ambas se producen en el hígado y se han utilizado en la evaluación del estado nutricional. La albúmina se solicita más frecuentemente para investigar si existe una enfermedad renal o una enfermedad hepática, y en estos casos se mide en sangre. También se puede medir la [albúmina en orina](/recursos/pruebas-de-laboratorio/catalogo/albumina-en-orina-y-cociente-albuminacreatinina-en-orina/) y en estos casos la proteína constituye un indicador precoz de enfermedad renal.
-
-### ¿Hay algo más que debería saber?
-
-Ciertos fármacos como los esteroides anabolizantes, andrógenos, [hormona de crecimiento](/recursos/pruebas-de-laboratorio/catalogo/gh/) e [insulina](/recursos/pruebas-de-laboratorio/catalogo/insulina/) contribuyen a aumentar la albúmina en sangre.
-
-Si se están administrando grandes cantidades de fluidos intravenosos los resultados de la prueba pueden ser inexactos.
+- Medicamentos: los esteroides anabolizantes, los andrógenos, la hormona de crecimiento y la insulina pueden aumentarla; los anticonceptivos orales pueden disminuirla. Conviene que el profesional que solicita la prueba conozca los tratamientos en curso.
+- Sueros por vía intravenosa: en grandes cantidades diluyen la sangre y dan valores más bajos, que pueden no reflejar la situación real.
+- Ayuno prolongado: pasar uno o dos días sin comer puede reducirla.
+- Postura: es algo más alta de pie que en posición tumbada.
+- Embarazo y edad avanzada: se asocian a valores algo más bajos.
