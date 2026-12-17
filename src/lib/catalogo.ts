@@ -20,6 +20,12 @@ export function letraInicial(texto: string): string {
   return /[a-zñ]/.test(primera) ? primera.toLocaleUpperCase('es') : '#';
 }
 
+/** Letras de la barra A–Z, en orden; «#» agrupa cifras y símbolos. */
+export const ABECEDARIO = [...'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ', '#'] as const;
+
+/** Identificador del grupo de una letra en la página (destino de la barra A–Z). */
+export const anclaDeLetra = (letra: string): string => `letra-${letra === '#' ? 'num' : letra}`;
+
 const colador = new Intl.Collator('es', { sensitivity: 'base', numeric: true });
 
 export function ordenarEs<T>(lista: readonly T[], clave: (x: T) => string): T[] {

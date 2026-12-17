@@ -21,3 +21,9 @@ export function indiceDeEnfermedades<T extends ConEnfermedades>(pruebas: readonl
     pruebas: ordenarEs(v.pruebas, (p) => p.data.title),
   }));
 }
+
+/** Una enfermedad con una sola prueba publicada no orienta: no entra en el índice ni se enlaza. */
+export const MIN_PRUEBAS_POR_ENFERMEDAD = 2;
+
+export const conPruebasSuficientes = <E extends { pruebas: readonly unknown[] }>(indice: readonly E[]): E[] =>
+  indice.filter(({ pruebas }) => pruebas.length >= MIN_PRUEBAS_POR_ENFERMEDAD);

@@ -3,7 +3,7 @@
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { COMMIT_BASE, PANORAMICAS, origenDe, validarFicha } from './fichas/validar.mjs';
+import { COMMIT_BASE, CORRECCIONES, PANORAMICAS, origenDe, validarFicha } from './fichas/validar.mjs';
 
 const CARPETA = 'src/content/pruebas';
 
@@ -27,7 +27,7 @@ const original = (ruta) => {
 };
 
 const incumplimientos = adaptadas.flatMap(({ id, ruta, texto }) =>
-  validarFicha({ id, texto, original: original(ruta), publicadas, panoramicas: PANORAMICAS }).map((motivo) => `${id}: ${motivo}`),
+  validarFicha({ id, texto, original: original(ruta), publicadas, panoramicas: PANORAMICAS, correcciones: CORRECCIONES }).map((motivo) => `${id}: ${motivo}`),
 );
 
 for (const linea of incumplimientos) console.error(linea);

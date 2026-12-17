@@ -22,7 +22,7 @@ const datosSolicitud = [
 const asunto = encodeURIComponent('Solicitud de incorporación a SALAC');
 ---
 
-<Base titulo="Hazte socio" descripcion="Información y solicitud de incorporación a SALAC.">
+<Base titulo="Hazte socio" descripcion="Quién puede formar parte de la Sociedad Aragonesa de Laboratorio Clínico (SALAC) y cómo solicitar la incorporación como socio.">
   <EncabezadoPagina
     titulo="Hazte socio"
     entradilla="Formar parte de SALAC permite participar en una red profesional cercana, contribuir a sus actividades y colaborar en el desarrollo del laboratorio clínico en Aragón."
@@ -46,7 +46,7 @@ const asunto = encodeURIComponent('Solicitud de incorporación a SALAC');
 
     <aside class="solicitud" aria-labelledby="solicitud-titulo">
       <h2 id="solicitud-titulo">Solicitar la incorporación</h2>
-      <p>Escríbenos indicando:</p>
+      <p>{SITIO.email ? 'Escríbenos indicando:' : 'La solicitud incluirá estos datos:'}</p>
       <ul>
         {datosSolicitud.map((d) => <li>{d}</li>)}
       </ul>

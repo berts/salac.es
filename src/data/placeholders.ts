@@ -8,8 +8,6 @@ import celulasFluorescencia from '../assets/placeholders/celulas-fluorescencia.j
 import laboratorioInterior from '../assets/placeholders/laboratorio-interior.jpg';
 import cuentagotas from '../assets/placeholders/cuentagotas.jpg';
 
-const unsplash = (id: string) => `https://unsplash.com/photos/${id}`;
-
 export const IMAGENES = {
   celulas: {
     src: celulasFluorescencia,

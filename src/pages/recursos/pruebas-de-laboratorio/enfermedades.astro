@@ -2,9 +2,16 @@
 import { pruebasVisibles } from '../../../lib/pruebas';
 import Base from '../../../layouts/Base.astro';
 import EncabezadoPagina from '../../../components/ui/EncabezadoPagina.astro';
-import { indiceDeEnfermedades } from '../../../lib/enfermedades';
+import Buscador from '../../../components/divulgacion/Buscador.astro';
+import IndiceLetras from '../../../components/divulgacion/IndiceLetras.astro';
+import { agruparPorLetra, anclaDeLetra, normalizar } from '../../../lib/catalogo';
+import { conPruebasSuficientes, indiceDeEnfermedades } from '../../../lib/enfermedades';
 
-const indice = indiceDeEnfermedades(await pruebasVisibles());
+const indice = conPruebasSuficientes(indiceDeEnfermedades(await pruebasVisibles()));
+const grupos = agruparPorLetra(indice, (e) => e.nombre);
+const letras = new Set(grupos.map((g) => g.letra));
+// Se busca por el nombre de la enfermedad y por el de sus pruebas
+const textoBusqueda = (e: (typeof indice)[number]) => normalizar([e.nombre, ...e.pruebas.map((p) => p.data.title)].join(' '));
 ---
 
 <Base
@@ -22,29 +29,69 @@ const indice = indiceDeEnfermedades(await pruebasVisibles());
     ]}
   />
 
-  <div class="contenedor">
-    <dl class="indice">
-      {
-        indice.map(({ id, nombre, pruebas }) => (
-          <div id={id} class="indice__fila">
-            <dt>{nombre}</dt>
-            <dd>
-              <ul>
-                {pruebas.map((p) => (
-                  <li><a href={`/recursos/pruebas-de-laboratorio/catalogo/${p.id}/`}>{p.data.title}</a></li>
-                ))}
-              </ul>
-            </dd>
-          </div>
-        ))
-      }
-    </dl>
+  <div class="contenedor" data-listado data-singular="enfermedad encontrada" data-plural="enfermedades encontradas">
+    <Buscador etiqueta="Buscar una enfermedad" ejemplo="anemia, diabetes, colesterol" accion="/recursos/pruebas-de-laboratorio/enfermedades/" />
+    <IndiceLetras letras={letras} />
+
+    {
+      grupos.map(({ letra, elementos }) => (
+        <section class="grupo" id={anclaDeLetra(letra)} aria-labelledby={`t-${anclaDeLetra(letra)}`} data-grupo>
+          <h2 id={`t-${anclaDeLetra(letra)}`}>{letra === '#' ? '0–9' : letra}</h2>
+          <dl class="indice">
+            {elementos.map(({ id, nombre, pruebas }) => (
+              <div id={id} class="indice__fila" data-busqueda={textoBusqueda({ id, nombre, pruebas })}>
+                <dt>{nombre}</dt>
+                <dd>
+                  <ul>
+                    {pruebas.map((p) => (
+                      <li><a href={`/recursos/pruebas-de-laboratorio/catalogo/${p.id}/`}>{p.data.title}</a></li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))
+    }
+    <p class="sin-resultados" data-sin-resultados hidden>
+      No hay ninguna enfermedad con ese nombre. Prueba con otra palabra o consulta el índice alfabético.
+    </p>
   </div>
 </Base>
 
+<script>
+  import { iniciarFiltro } from '../../../lib/filtro-lista';
+
+  iniciarFiltro();
+</script>
+
 <style>
+  .grupo {
+    padding-block: var(--esp-6) var(--esp-2);
+    scroll-margin-top: 6rem;
+  }
+
+  .grupo[hidden],
+  .indice__fila[hidden] {
+    display: none;
+  }
+
+  .grupo h2 {
+    font-size: var(--texto-2xl);
+    line-height: 1;
+    color: var(--color-acento);
+    margin-bottom: var(--esp-4);
+  }
+
   .indice {
     margin: 0;
+  }
+
+  .sin-resultados {
+    padding: var(--esp-6);
+    background: var(--color-superficie);
+    border-radius: var(--radio-md);
   }
 
   .indice__fila {

@@ -5,10 +5,10 @@ import Icono from '../components/ui/Icono.astro';
 import { SITIO } from '../data/site';
 ---
 
-<Base titulo="Contacto" descripcion="Cómo contactar con la Sociedad Aragonesa de Laboratorio Clínico.">
+<Base titulo="Contacto" descripcion="Cómo contactar con la Sociedad Aragonesa de Laboratorio Clínico (SALAC): consultas sobre la Sociedad, sus actividades, la incorporación de socios o la web.">
   <EncabezadoPagina
     titulo="Contacto"
-    entradilla="Escríbenos para cuestiones sobre la Sociedad, sus actividades o la web."
+    entradilla={SITIO.email ? 'Escríbenos para cuestiones sobre la Sociedad, sus actividades o la web.' : 'Vías de contacto para cuestiones sobre la Sociedad, sus actividades o la web.'}
     icono="sobre"
     migas={[{ href: '/contacto/', texto: 'Contacto' }]}
   />

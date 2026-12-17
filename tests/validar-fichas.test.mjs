@@ -173,6 +173,18 @@ describe('validarFicha', () => {
       expect(motivos({ frontmatter: con(cambios) })).toContain(campo);
     });
 
+    test('admite corregir una errata del original en un campo declarado como corrección', () => {
+      const entrada = {
+        id: 'ferritina',
+        texto: ficha(con({ alias: ['Ferritina en suero'] })),
+        original: ORIGINAL,
+        publicadas: new Set(['ferritina', 'hemograma']),
+        panoramicas: new Set(),
+      };
+      expect(validarFicha(entrada).join(' | ')).toContain('alias');
+      expect(validarFicha({ ...entrada, correcciones: new Map([['ferritina', ['alias']]]) })).toEqual([]);
+    });
+
     test('rechaza un aspecto general que el original no tenía', () => {
       const general = { ...FRONTMATTER_BASE.general, preparacion: 'Ayuno.' };
       expect(motivos({ frontmatter: con({ general }) })).toContain('general');

@@ -1,0 +1,53 @@
+---
+// Barra A–Z de un listado: enlaza las letras que tienen entradas (#letra-X).
+import { ABECEDARIO, anclaDeLetra } from '../../lib/catalogo';
+
+interface Props {
+  letras: ReadonlySet<string>;
+}
+
+const { letras } = Astro.props;
+---
+
+<nav class="letras" aria-label="Índice alfabético">
+  <ul>
+    {ABECEDARIO.map((letra) => <li>{letras.has(letra) ? <a href={`#${anclaDeLetra(letra)}`}>{letra}</a> : <span aria-hidden="true">{letra}</span>}</li>)}
+  </ul>
+</nav>
+
+<style>
+  .letras ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--esp-1);
+    list-style: none;
+    margin: 0 0 var(--esp-8);
+    padding: 0;
+  }
+
+  .letras a,
+  .letras span {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--radio-sm);
+    font-weight: 700;
+  }
+
+  .letras a {
+    background: var(--color-superficie);
+    box-shadow: inset 0 0 0 1px var(--color-linea);
+    color: var(--color-tinta);
+    text-decoration: none;
+  }
+
+  .letras a:hover {
+    background: var(--color-tinta);
+    color: #fff;
+  }
+
+  .letras span {
+    color: var(--color-linea-fuerte);
+  }
+</style>

@@ -11,17 +11,22 @@ import { TUBOS } from '../../../../data/tubos';
 import { ATRIBUCION_LTO } from '../../../../data/atribucion';
 import { formatearFecha } from '../../../../lib/fechas';
 import { primeraFrase, slugificar } from '../../../../lib/catalogo';
+import { conPruebasSuficientes, indiceDeEnfermedades } from '../../../../lib/enfermedades';
 
 export async function getStaticPaths() {
   const pruebas = await pruebasVisibles();
-  return pruebas.map((prueba) => ({ params: { id: prueba.id }, props: { prueba } }));
+  // Solo se enlazan las enfermedades que tienen entrada en el índice
+  const indexadas = conPruebasSuficientes(indiceDeEnfermedades(pruebas)).map(({ id }) => id);
+  return pruebas.map((prueba) => ({ params: { id: prueba.id }, props: { prueba, indexadas } }));
 }
 
 interface Props {
   prueba: CollectionEntry<'pruebas'>;
+  indexadas: string[];
 }
 
-const { prueba } = Astro.props;
+const { prueba, indexadas } = Astro.props;
+const enfermedadesIndexadas = new Set(indexadas);
 const d = prueba.data;
 const { Content, headings } = await render(prueba);
 // Solo se enlazan las relacionadas que tienen página (en desarrollo, todas)
@@ -207,7 +212,13 @@ const migas = [
             <h3>Enfermedades y situaciones</h3>
             <ul class="etiquetas">
               {d.enfermedades.map((e) => (
-                <li><a href={`/recursos/pruebas-de-laboratorio/enfermedades/#${slugificar(e)}`}>{e}</a></li>
+                <li>
+                  {enfermedadesIndexadas.has(slugificar(e)) ? (
+                    <a href={`/recursos/pruebas-de-laboratorio/enfermedades/#${slugificar(e)}`}>{e}</a>
+                  ) : (
+                    <span>{e}</span>
+                  )}
+                </li>
               ))}
             </ul>
           </div>
@@ -559,7 +570,8 @@ const migas = [
     padding: 0;
   }
 
-  .etiquetas a {
+  .etiquetas a,
+  .etiquetas span {
     display: inline-block;
     padding: 0.3rem 0.75rem;
     border-radius: 999px;
@@ -569,6 +581,12 @@ const migas = [
     font-size: var(--texto-sm);
     text-decoration: none;
     transition: box-shadow var(--duracion-rapida) ease, background var(--duracion-rapida) ease;
+  }
+
+  /* Enfermedad sin entrada en el índice: etiqueta sin enlace */
+  .etiquetas span {
+    box-shadow: inset 0 0 0 1px var(--color-linea);
+    color: var(--color-tinta-suave);
   }
 
   .etiquetas a:hover {

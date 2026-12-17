@@ -5,6 +5,12 @@ import { parse } from 'yaml';
 
 export const COMMIT_BASE = 'bb35624';
 /** Fichas que tratan un tema y no una prueba concreta: encabezados libres y más extensión. */
+/**
+ * Erratas del original corregidas a propósito: ficha → campos conservados que pueden
+ * diferir. Sin esto, una errata heredada de LTO no se podría arreglar nunca.
+ */
+export const CORRECCIONES = new Map([['tiempo-de-tromboplastina-parcial-ttp', ['alias']]]);
+
 export const PANORAMICAS = new Set(['marcadores-tumorales', 'riesgo-cardiaco']);
 
 const OBLIGATORIOS = ['Qué se analiza', 'Para qué se solicita', 'Qué puede indicar el resultado'];
@@ -86,8 +92,8 @@ function fuentes({ datos }) {
   ];
 }
 
-function conservados({ datos, original }) {
-  const cambiados = CONSERVADOS.filter((ruta) => !igual(leer(datos, ruta), leer(original, ruta))).map(
+function conservados({ datos, original, corregidos }) {
+  const cambiados = CONSERVADOS.filter((ruta) => !corregidos.includes(ruta) && !igual(leer(datos, ruta), leer(original, ruta))).map(
     (ruta) => `${ruta}: no puede cambiar respecto al original`,
   );
   const inventados = Object.keys(datos.general ?? {})
@@ -122,12 +128,12 @@ export function origenDe(texto) {
 }
 
 /**
- * @param {{ id: string, texto: string, original: string, publicadas: Set<string>, panoramicas: Set<string> }} entrada
+ * @param {{ id: string, texto: string, original: string, publicadas: Set<string>, panoramicas: Set<string>, correcciones?: Map<string, string[]> }} entrada
  *   `texto` y `original` son el Markdown completo (el actual y el del commit base).
  * @returns {string[]} incumplimientos; vacío si la ficha es válida
  */
-export function validarFicha({ id, texto, original, publicadas, panoramicas }) {
+export function validarFicha({ id, texto, original, publicadas, panoramicas, correcciones = new Map() }) {
   const { datos, cuerpo } = separar(texto);
-  const contexto = { datos, cuerpo, original: separar(original).datos, publicadas, esPanoramica: panoramicas.has(id) };
+  const contexto = { datos, cuerpo, original: separar(original).datos, publicadas, esPanoramica: panoramicas.has(id), corregidos: correcciones.get(id) ?? [] };
   return [encabezados, longitud, tono, fuentes, conservados, estado, enlaces].flatMap((regla) => regla(contexto));
 }

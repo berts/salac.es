@@ -1,6 +1,6 @@
 ---
 title: "Tiempo de tromboplastina parcial (TTP, aTTP)"
-alias: ["tiempo de tromboplastina tarcial tctivada","TTP","aPTT","tiempo de cefalina","TTPA"]
+alias: ["tiempo de tromboplastina parcial activada","TTP","aPTT","tiempo de cefalina","TTPA"]
 nombreSistematico: "tiempo de tromboplastina parcial"
 description: "El tiempo de tromboplastina parcial (TTP) mide cuánto tarda en formarse un coágulo en una muestra de plasma. Orienta sobre el funcionamiento de una parte de los factores de la coagulación y se usa para controlar el tratamiento con heparina."
 general:

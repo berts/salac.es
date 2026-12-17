@@ -64,6 +64,17 @@ describe('indiceDeEnfermedades', () => {
   });
 });
 
+import { conPruebasSuficientes } from '../src/lib/enfermedades';
+
+describe('conPruebasSuficientes', () => {
+  const entrada = (id: string, pruebas: number) => ({ id, nombre: id, pruebas: Array.from({ length: pruebas }, (_, i) => ({ id: `${id}-${i}` })) });
+
+  test('deja fuera las enfermedades con una sola prueba publicada', () => {
+    const indice = [entrada('anemia', 3), entrada('bioterrorismo', 1), entrada('diabetes', 2)];
+    expect(conPruebasSuficientes(indice).map((e) => e.id)).toEqual(['anemia', 'diabetes']);
+  });
+});
+
 import { primeraFrase } from '../src/lib/catalogo';
 
 describe('primeraFrase', () => {

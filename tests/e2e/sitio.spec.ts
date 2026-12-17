@@ -207,3 +207,39 @@ test('al compartir la portada se muestra el nombre de la Sociedad, no «Inicio»
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', /Sociedad Aragonesa de Laboratorio Clínico/);
 });
 
+const ENFERMEDADES = '/recursos/pruebas-de-laboratorio/enfermedades/';
+
+test('el índice de enfermedades se puede filtrar y tiene salto por letra', async ({ page }) => {
+  await page.goto(ENFERMEDADES);
+  const fila = (nombre: string) => page.locator('.indice__fila', { has: page.locator('dt', { hasText: new RegExp(`^${nombre}$`) }) });
+  await expect(fila('Anemia')).toBeVisible();
+  await page.getByLabel('Buscar una enfermedad').fill('diabetes');
+  await expect(fila('Diabetes')).toBeVisible();
+  await expect(fila('Anemia')).toBeHidden();
+  await expect(page.getByText(/enfermedades? encontradas?/)).toBeVisible();
+  await page.getByLabel('Buscar una enfermedad').fill('');
+  await page.getByRole('navigation', { name: 'Índice alfabético' }).getByRole('link', { name: 'D', exact: true }).click();
+  await expect(page).toHaveURL(/#letra-D$/);
+});
+
+test('las enfermedades con una sola prueba no están en el índice ni se enlazan desde la ficha', async ({ page }) => {
+  await page.goto(ENFERMEDADES);
+  await expect(page.locator('dt', { hasText: 'Agentes de bioterrorismo' })).toHaveCount(0);
+  await page.goto(`${CATALOGO}tincion-de-gram/`);
+  const etiqueta = page.locator('#relacionado').getByText('Agentes de bioterrorismo', { exact: true });
+  await expect(etiqueta).toBeVisible();
+  await expect(page.locator('#relacionado').getByRole('link', { name: 'Agentes de bioterrorismo' })).toHaveCount(0);
+});
+
+test('con el correo pendiente, ninguna página invita a escribir a una dirección que no existe', async ({ page }) => {
+  for (const ruta of ['/contacto/', '/socios/', '/accesibilidad/', '/privacidad/']) {
+    await page.goto(ruta);
+    await expect(page.locator('main')).not.toContainText(/Escríbenos|se dirige a \[/);
+  }
+});
+
+test('la descripción de la portada no anuncia secciones que no existen', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('meta[name="description"]')).not.toHaveAttribute('content', /actualidad/i);
+});
+

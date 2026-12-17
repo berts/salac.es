@@ -96,7 +96,7 @@ const tratamientos = [
     la licitud del tratamiento anterior.
   </p>
   <p>
-    La solicitud se dirige a <Correo /> o por correo postal al domicilio de la
+    La solicitud se dirige {SITIO.email ? <>a <Correo /> o</> : 'por correo electrónico, a la dirección que se publicará aquí cuando esté confirmada, o'} por correo postal al domicilio de la
     Sociedad, indicando el derecho que se ejerce. La Sociedad puede pedir que se acredite la identidad. La respuesta se
     da en el plazo de un mes, prorrogable dos meses más cuando la complejidad o el número de solicitudes lo requiera,
     informando de la prórroga dentro del primer mes.
